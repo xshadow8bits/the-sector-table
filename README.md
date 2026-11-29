@@ -1,0 +1,96 @@
+# The Sector Table: autopost
+
+This project makes and posts stock market charts with no manual work.
+GitHub runs it on a timer. It gets prices, draws the charts, writes the
+captions, and posts to Instagram and a Facebook Page.
+
+## Posting plan (New York time, US market days only)
+
+| Day | 4:30 PM ET | 7:00 PM ET |
+|---|---|---|
+| Monday | Market weather (feed + story) | Distance from the top |
+| Tuesday | Market weather (feed + story) | Shopping cart index |
+| Wednesday | Market weather (feed + story) | The $1,000 scoreboard |
+| Thursday | Market weather (feed + story) | The year in squares |
+| Friday | Market weather (feed + story) | Sector league table |
+
+Change the plan in `config.py` (`SCHEDULE`). The script skips market holidays by itself.
+
+## Safety rules built in
+
+- The script posts nothing if prices are missing, old, or show a one-day move
+  that is too big to believe (15% for funds, 40% for single stocks).
+- The script saves each post right after it succeeds. A crash or a second run
+  never posts the same item twice.
+- If a post fails, the run turns red and GitHub sends you an email.
+  The next run tries only the failed platform again.
+- Nothing is posted until you set `POSTING` to `live` (step 12 below).
+
+## Setup: things only you can do
+
+Before you start: you need a GitHub account, an Instagram account, and a Facebook Page.
+
+### A. Instagram and Facebook
+
+1. Open the Instagram app and go to **Settings**.
+2. Switch the account to a **Professional account** (Business or Creator).
+3. Link the Instagram account to your Facebook Page.
+
+### B. Meta keys
+
+A Meta app is a free developer project that lets a program post for you.
+
+4. Go to developers.facebook.com and create an app of type **Business**.
+5. Add the permissions `instagram_basic`, `instagram_content_publish`,
+   `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`.
+6. Create a long-lived **Page access token** for your Page.
+   This is the `META_PAGE_TOKEN`.
+7. Find the ID of your Facebook Page. This is the `FB_PAGE_ID`.
+8. Find the ID of the Instagram account linked to the Page. This is the `IG_USER_ID`.
+
+Not verified: the exact menu labels in the Meta developer site. Meta changes them often.
+If a label is different, send a screenshot and ask for the next step.
+
+### C. GitHub
+
+9. Create a new **public** repository and upload all files from this folder.
+   It must be public, so Instagram can fetch the images from it.
+10. In the repository, open **Settings > Secrets and variables > Actions**.
+11. On the **Secrets** tab, add `META_PAGE_TOKEN`, `IG_USER_ID` and `FB_PAGE_ID`.
+12. On the **Variables** tab, add `POSTING` with the value `live`.
+    Leave this out for a test: the run then only prints what it would post.
+
+### D. Test
+
+13. Open the **Actions** tab, select **Autopost**, and click **Run workflow**.
+    The run posts only if a post is due at that time.
+
+## Try it on your computer
+
+```
+python run.py preview weather 2026-11-25
+```
+
+The image goes to the `preview` folder and the caption prints on screen.
+Jobs: `weather`, `league`, `scoreboard`, `cart`, `distance`, `squares`.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `config.py` | Brand, hashtags, tickers, posting plan, safety limits |
+| `market_data.py` | Gets daily closing prices |
+| `posts.py` | Works out the numbers, titles and captions |
+| `charts.py` | Draws the images |
+| `publish.py` | Posts to Instagram and Facebook |
+| `run.py` | Decides what is due, builds it, posts it, records it |
+| `.github/workflows/autopost.yml` | The GitHub timer |
+
+## Known limits
+
+- Prices come from Yahoo Finance's free feed. Yahoo allows personal use only.
+  Move to a licensed data provider before the account earns money.
+  Only `fetch_series()` in `market_data.py` must change.
+- X and TikTok are not included yet. X charges for its posting API.
+  TikTok must approve an app before it can post publicly.
+- Stories use the same 4:5 image as the feed post. Instagram adds space above and below it.

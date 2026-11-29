@@ -1,0 +1,58 @@
+name: Autopost
+
+# GitHub timers use UTC. These runs cover 4:30 PM and 7:00 PM New York time
+# in both summer (EDT) and winter (EST). run.py decides what is really due.
+on:
+  schedule:
+    - cron: "*/30 20-23 * * 1-5"   # 20:00-23:59 UTC, Mon-Fri
+    - cron: "*/30 0-1 * * 2-6"     # 00:00-01:59 UTC, the next UTC day
+  workflow_dispatch: {}            # "Run workflow" button for a manual test
+
+permissions:
+  contents: write                  # needed to save images and state
+
+concurrency:
+  group: autopost                  # never two runs at the same time
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install fonts and packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-ibm-plex
+          pip install -q -r requirements.txt
+
+      - name: Build the posts that are due
+        run: python run.py due
+
+      - name: Save images so Instagram can fetch them
+        run: |
+          git config user.name "autopost-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A posts state
+          git diff --cached --quiet || (git commit -q -m "Build posts" && git push -q)
+
+      - name: Publish
+        env:
+          POSTING: ${{ vars.POSTING }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/
+        run: python run.py publish
+
+      - name: Save what was posted
+        if: always()
+        run: |
+          git add -A state
+          git diff --cached --quiet || (git commit -q -m "Record posts" && git push -q)

@@ -1,0 +1,171 @@
+"""The Sector Table autopost.
+
+  python run.py due        Build every post that is due now (New York time).
+  python run.py publish    Post everything that `due` built. Dry run unless POSTING=live.
+  python run.py preview JOB [YYYY-MM-DD]
+                           Build one post into preview/ and print its caption.
+                           JOB: weather, league, scoreboard, cart, distance, squares
+
+Options for testing:  --now "2026-11-25 16:40"  pretends it is that New York time.
+
+Safety rules:
+- Posts only on days the US market was open (the S&P 500 fund has a price for today).
+- Posts nothing if prices are missing, stale or show an unbelievable one-day move.
+- Saves each platform post to state/posted.json right after it succeeds,
+  so a crash or a second run never posts the same item twice.
+"""
+import datetime as dt
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import config as cfg
+import market_data as md
+import posts
+import publish
+
+ROOT = Path(__file__).resolve().parent
+STATE = ROOT / "state"
+POSTED = STATE / "posted.json"
+PENDING = STATE / "pending.json"
+POSTS_DIR = ROOT / "posts"
+NY = ZoneInfo("America/New_York")
+KEEP_DAYS = 14  # images older than this are deleted from the repository
+
+
+def load(path, default):
+    return json.loads(path.read_text()) if path.exists() else default
+
+
+def save(path, data):
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, sort_keys=True))
+
+
+def now_ny(argv):
+    if "--now" in argv:
+        return dt.datetime.fromisoformat(argv[argv.index("--now") + 1]).replace(tzinfo=NY)
+    return dt.datetime.now(NY)
+
+
+def due_jobs(now, posted, pending):
+    out = []
+    for entry in cfg.SCHEDULE:
+        if now.weekday() not in entry["days"]:
+            continue
+        h, m = map(int, entry["time"].split(":"))
+        start = now.replace(hour=h, minute=m, second=0, microsecond=0)
+        if not (start <= now < start + dt.timedelta(minutes=cfg.LATE_WINDOW_MIN)):
+            continue
+        key = f"{now.date()}:{entry['job']}"
+        done = posted.get(key, {})
+        if key in pending or all(t in done for t in publish.targets(entry["kind"])):
+            continue
+        out.append((key, entry))
+    return out
+
+
+def get_prices(jobs, day):
+    need = {cfg.MARKET[1]} | {t for j in jobs for t in posts.tickers_for(j)}
+    prices = md.fetch_all(sorted(need))
+    prices = {t: [x for x in s if x[0] <= day] for t, s in prices.items()}
+    if prices[cfg.MARKET[1]][-1][0] != day:
+        return None  # market closed today (weekend day or holiday)
+    funds = [t for _, t in cfg.SECTORS] + [cfg.MARKET[1]]
+    md.check_daily_moves({t: prices[t] for t in funds if t in prices}, cfg.MAX_DAILY_MOVE)
+    md.check_daily_moves({t: s for t, s in prices.items() if t not in funds}, 0.40)
+    return prices
+
+
+def clean_old_images(today):
+    if not POSTS_DIR.exists():
+        return
+    for folder in POSTS_DIR.iterdir():
+        try:
+            if (today - dt.date.fromisoformat(folder.name)).days > KEEP_DAYS:
+                shutil.rmtree(folder)
+        except ValueError:
+            pass
+
+
+def cmd_due(argv):
+    now = now_ny(argv)
+    posted, pending = load(POSTED, {}), load(PENDING, {})
+    jobs = due_jobs(now, posted, pending)
+    clean_old_images(now.date())
+    if not jobs:
+        print(f"{now:%Y-%m-%d %H:%M} ET: nothing due.")
+        return
+    prices = get_prices([e["job"] for _, e in jobs], now.date())
+    if prices is None:
+        print(f"{now:%Y-%m-%d} ET: US market closed today. Nothing posted.")
+        return
+    out_dir = POSTS_DIR / str(now.date())
+    for key, entry in jobs:
+        images, caption = posts.build(entry["job"], prices, now.date(), out_dir)
+        pending[key] = {"job": entry["job"], "kind": entry["kind"], "caption": caption,
+                        "images": [p.relative_to(ROOT).as_posix() for p in images]}
+        print(f"Built {key}: {', '.join(pending[key]['images'])}")
+    save(PENDING, pending)
+
+
+def cmd_publish(argv):
+    posted, pending = load(POSTED, {}), load(PENDING, {})
+    if not pending:
+        print("Nothing to publish.")
+        return
+    is_live = publish.live()
+    base = os.environ.get("IMAGE_BASE_URL", "")
+    failures = 0
+    for key, item in list(pending.items()):
+        urls = [base + p for p in item["images"]]
+        done = posted.setdefault(key, {})
+        for target in publish.targets(item["kind"]):
+            if target in done:
+                continue
+            if not is_live:
+                print(f"[dry run] {key} -> {target}: {urls}")
+                continue
+            try:
+                done[target] = {"id": publish.send(target, urls, item["caption"]),
+                                "at": dt.datetime.now(NY).isoformat(timespec="seconds")}
+                print(f"Posted {key} -> {target}: {done[target]['id']}")
+            except publish.PublishError as e:
+                failures += 1
+                print(f"FAILED {key} -> {target}: {e}")
+            save(POSTED, posted)  # save after every attempt, never lose a success
+        if not is_live:
+            posted.pop(key, None)
+        if not is_live or all(t in done for t in publish.targets(item["kind"])):
+            del pending[key]
+    save(PENDING, pending)
+    if failures:
+        sys.exit(1)  # makes the workflow run red, so GitHub emails you
+
+
+def cmd_preview(argv):
+    job = argv[1]
+    day = dt.date.fromisoformat(argv[2]) if len(argv) > 2 and not argv[2].startswith("--") \
+        else now_ny(argv).date()
+    prices = md.fetch_all(sorted(set(posts.tickers_for(job)) | {cfg.MARKET[1]}))
+    prices = {t: [x for x in s if x[0] <= day] for t, s in prices.items()}
+    if prices[cfg.MARKET[1]][-1][0] != day:
+        sys.exit(f"The US market has no close for {day}. Pick a trading day.")
+    images, caption = posts.build(job, prices, day, ROOT / "preview")
+    print("\n".join(str(p) for p in images))
+    print("-" * 60)
+    print(caption)
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    commands = {"due": cmd_due, "publish": cmd_publish, "preview": cmd_preview}
+    if not args or args[0] not in commands:
+        sys.exit(__doc__)
+    try:
+        commands[args[0]](args)
+    except md.DataError as e:
+        sys.exit(f"STOPPED, nothing posted. Data problem: {e}")
