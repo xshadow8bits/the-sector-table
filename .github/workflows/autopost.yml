@@ -6,7 +6,13 @@ on:
   schedule:
     - cron: "*/30 20-23 * * 1-5"   # 20:00-23:59 UTC, Mon-Fri
     - cron: "*/30 0-1 * * 2-6"     # 00:00-01:59 UTC, the next UTC day
-  workflow_dispatch: {}            # "Run workflow" button for a manual test
+  workflow_dispatch:               # "Run workflow" button for a manual test
+    inputs:
+      mode:
+        description: "post = normal run; check = test the Meta keys, post nothing"
+        type: choice
+        options: [post, check]
+        default: post
 
 permissions:
   contents: write                  # needed to save images and state
@@ -32,10 +38,20 @@ jobs:
           sudo apt-get install -y -qq fonts-ibm-plex
           pip install -q -r requirements.txt
 
+      - name: Test the Meta keys (check mode only)
+        if: inputs.mode == 'check'
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+        run: python run.py check
+
       - name: Build the posts that are due
+        if: inputs.mode != 'check'
         run: python run.py due
 
       - name: Save images so Instagram can fetch them
+        if: inputs.mode != 'check'
         run: |
           git config user.name "autopost-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -43,6 +59,7 @@ jobs:
           git diff --cached --quiet || (git commit -q -m "Build posts" && git push -q)
 
       - name: Publish
+        if: inputs.mode != 'check'
         env:
           POSTING: ${{ vars.POSTING }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
@@ -52,7 +69,7 @@ jobs:
         run: python run.py publish
 
       - name: Save what was posted
-        if: always()
+        if: always() && inputs.mode != 'check'
         run: |
           git add -A state
           git diff --cached --quiet || (git commit -q -m "Record posts" && git push -q)

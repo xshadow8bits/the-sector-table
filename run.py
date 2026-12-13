@@ -2,6 +2,7 @@
 
   python run.py due        Build every post that is due now (New York time).
   python run.py publish    Post everything that `due` built. Dry run unless POSTING=live.
+  python run.py check      Test the Meta token and IDs. Reads only, posts nothing.
   python run.py preview JOB [YYYY-MM-DD]
                            Build one post into preview/ and print its caption.
                            JOB: weather, league, scoreboard, cart, distance, squares
@@ -146,6 +147,16 @@ def cmd_publish(argv):
         sys.exit(1)  # makes the workflow run red, so GitHub emails you
 
 
+def cmd_check(argv):
+    missing = [k for k in ("META_PAGE_TOKEN", "IG_USER_ID", "FB_PAGE_ID") if not os.environ.get(k)]
+    if missing:
+        sys.exit(f"Missing GitHub secrets: {', '.join(missing)}")
+    try:
+        print("\n".join(publish.check()))
+    except publish.PublishError as e:
+        sys.exit(f"CHECK FAILED: {e}")
+
+
 def cmd_preview(argv):
     job = argv[1]
     day = dt.date.fromisoformat(argv[2]) if len(argv) > 2 and not argv[2].startswith("--") \
@@ -162,7 +173,8 @@ def cmd_preview(argv):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    commands = {"due": cmd_due, "publish": cmd_publish, "preview": cmd_preview}
+    commands = {"due": cmd_due, "publish": cmd_publish, "preview": cmd_preview,
+                "check": cmd_check}
     if not args or args[0] not in commands:
         sys.exit(__doc__)
     try:

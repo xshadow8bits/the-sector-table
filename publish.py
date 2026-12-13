@@ -8,7 +8,7 @@ Settings come from environment variables (GitHub Secrets in the workflow):
   IG_USER_ID       ID of the Instagram professional account linked to the Page
   FB_PAGE_ID       ID of the Facebook Page
   IMAGE_BASE_URL   Public web address of the repository files, ending in "/"
-  GRAPH_VERSION    Optional. Default v23.0
+  GRAPH_VERSION    Optional. Default v27.0 (the version the Graph API Explorer showed on 2026-12-13)
 """
 import json
 import os
@@ -27,7 +27,7 @@ def live():
 
 
 def _graph():
-    return f"https://graph.facebook.com/{os.environ.get('GRAPH_VERSION', 'v23.0')}"
+    return f"https://graph.facebook.com/{os.environ.get('GRAPH_VERSION') or 'v27.0'}"
 
 
 def _call(method, path, params):
@@ -94,6 +94,23 @@ def facebook(urls, caption):
     for i, m in enumerate(media):
         params[f"attached_media[{i}]"] = json.dumps({"media_fbid": m})
     return _call("POST", f"{page}/feed", params)["id"]
+
+
+def check():
+    """Read-only test of the token and IDs. Posts nothing. Returns lines to print."""
+    ig, page = os.environ["IG_USER_ID"], os.environ["FB_PAGE_ID"]
+    me = _call("GET", "me", {"fields": "id,name"})
+    if me.get("id") != page:
+        raise PublishError(f"META_PAGE_TOKEN belongs to '{me.get('name')}', not to FB_PAGE_ID. "
+                           "Use the Page token from me/accounts, not the user token.")
+    acct = _call("GET", ig, {"fields": "username"})
+    limit = _call("GET", f"{ig}/content_publishing_limit", {"fields": "quota_usage,config"})
+    quota = (limit.get("data") or [{}])[0]
+    return [f"Facebook Page: {me['name']} ({page})",
+            f"Instagram account: @{acct.get('username')} ({ig})",
+            f"Instagram posts used in the last 24 hours: {quota.get('quota_usage')} "
+            f"of {quota.get('config', {}).get('quota_total')}",
+            "Connection OK. Nothing was posted."]
 
 
 def targets(kinds):
