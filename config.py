@@ -7,6 +7,11 @@ BRAND = {
     "theme": "paper",         # "paper" (light) or "dark"
 }
 
+# The daily market weather post: "glass" (frosted cards on a lit backdrop) or "theme"
+# (the brand theme above). Glass suits glanceable cards only, so the ranked lists
+# and tables keep the brand theme.
+WEATHER_STYLE = "glass"
+
 # Hashtags added to every caption. Instagram allows 30 at most; 5 to 8 is enough.
 HASHTAGS = "#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance"
 

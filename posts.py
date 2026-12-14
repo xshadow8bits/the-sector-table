@@ -10,6 +10,7 @@ from pathlib import Path
 
 import charts as C
 import config as cfg
+import glass as G
 from market_data import DataError, close_on_or_before, high_52w, year_start_close
 
 T = C.THEMES[cfg.BRAND["theme"]]
@@ -70,9 +71,14 @@ def weather(prices, day, out):
     title = (f"{best['name']} had the sunniest day" if best["value"] > 0
              else "No sunshine on Wall Street today")
     deck = f"S&P 500 {C.pct(mkt['value'])} today. {n_up} of {len(secs)} sectors went up."
-    p = new_post("Market weather", day, title, deck)
     path = out / f"weather_{day}.png"
-    C.weather_map(p, [mkt] + secs, path)
+    if cfg.WEATHER_STYLE == "glass":
+        p = C.Post(G.THEME, cfg.BRAND, "Market weather", label(day), day.isocalendar()[1],
+                   title, deck)
+        G.weather_map(p, [mkt] + secs, path)
+    else:
+        p = new_post("Market weather", day, title, deck)
+        C.weather_map(p, [mkt] + secs, path)
     cap = caption([
         f"Market weather for {day:%A}, {label(day)}.",
         "",
@@ -255,4 +261,14 @@ BUILDERS = {"weather": weather, "league": league, "scoreboard": scoreboard,
 def build(job, prices, day, out_dir):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    return BUILDERS[job](prices, day, out)
+    images, cap = BUILDERS[job](prices, day, out)
+    return [_to_jpeg(p) for p in images], cap
+
+
+def _to_jpeg(png):
+    """Instagram's posting API officially accepts JPEG only. Keep the PNG out of the repo."""
+    from PIL import Image
+    jpg = png.with_suffix(".jpg")
+    Image.open(png).convert("RGB").save(jpg, "JPEG", quality=93, optimize=True, subsampling=0)
+    png.unlink()
+    return jpg
