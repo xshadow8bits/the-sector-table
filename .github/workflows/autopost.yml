@@ -1,12 +1,14 @@
 name: Autopost
 
-# GitHub timers use UTC. These runs cover 4:30 PM and 7:00 PM New York time
-# in both summer (EDT) and winter (EST). run.py decides what is really due.
+# Main timer: cron-job.org starts this workflow through the GitHub API
+# (workflow_dispatch) at the posting times. See README, "The timer".
+# GitHub's own schedule below is only a backup: GitHub often starts it hours late.
+# run.py decides what is really due, and never posts the same item twice.
 on:
   schedule:
-    - cron: "*/30 20-23 * * 1-5"   # 20:00-23:59 UTC, Mon-Fri
-    - cron: "*/30 0-1 * * 2-6"     # 00:00-01:59 UTC, the next UTC day
-  workflow_dispatch:               # "Run workflow" button for a manual test
+    - cron: "*/30 20-23 * * 1-5"   # backup: 20:00-23:59 UTC, Mon-Fri
+    - cron: "*/30 0-1 * * 2-6"     # backup: 00:00-01:59 UTC, the next UTC day
+  workflow_dispatch:               # cron-job.org, or the "Run workflow" button
     inputs:
       mode:
         description: "post = normal run; check = test the Meta keys, post nothing"

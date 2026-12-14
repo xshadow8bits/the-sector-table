@@ -65,6 +65,31 @@ If a label is different, send a screenshot and ask for the next step.
 13. Open the **Actions** tab, select **Autopost**, and click **Run workflow**.
     The run posts only if a post is due at that time.
 
+## The timer
+
+GitHub's own timer (the `schedule` in the workflow) is not reliable.
+From Nov 30 to Dec 12, 2026 it started only about 2 runs a day, often 5 to 17 hours late.
+So the free service cron-job.org starts the workflow at the posting times instead.
+GitHub's schedule stays in the workflow as a backup only.
+
+cron-job.org sends this request (4 jobs, New York time, Monday to Friday:
+4:32 PM, 4:50 PM, 7:02 PM, 7:20 PM ET):
+
+- Method: `POST`
+- URL: `https://api.github.com/repos/xshadow8bits/the-sector-table/actions/workflows/autopost.yml/dispatches`
+- Headers: `Accept: application/vnd.github+json`,
+  `X-GitHub-Api-Version: 2022-11-28`, `Authorization: Bearer <GitHub key>`
+- Body: `{"ref":"main","inputs":{"mode":"post"}}`
+
+The GitHub key is a fine-grained personal access token for this repository only,
+with the permission **Actions: Read and write** and nothing else.
+GitHub answers `204` when the start works.
+The second start of each pair (4:50 PM, 7:20 PM ET) is a retry.
+It does nothing if the first start already posted.
+
+Warning: the GitHub key has an end date. Make a new one before it ends,
+and paste it into the 4 cron-job.org jobs.
+
 ## Try it on your computer
 
 ```
