@@ -106,6 +106,11 @@ class Post:
         txt(ax, W - M, 1300, self.brand["handle"], 17, t["accent"], SANS_BOLD, ha="right")
 
     def save(self, path):
+        if self.t.get("glass"):  # one large frosted plate behind the chart body
+            import glass
+            glass.compose(self.fig, [((M - 30, self.body_top - 58, W - M + 30, 1190), "plate")],
+                          path)
+            return
         self.fig.savefig(path, dpi=100, facecolor=self.t["bg"])
         plt.close(self.fig)
 

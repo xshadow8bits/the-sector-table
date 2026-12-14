@@ -20,7 +20,7 @@ W, H, M = C.W, C.H, C.M
 THEME = dict(bg="#140F2E", ink="#FFFFFF", muted="#C3C6DA", faint="#FFFFFF33",
              accent="#F2C46D", accent_ink="#1A1430", pos="#7FE3B4", neg="#FF9A94",
              cloud="#DCDFF0", rain="#8FB8FF", panel="#FFFFFF22", bar="#FFFFFF55",
-             pos_light="#7FE3B455", neg_light="#FF9A9455", glass=True)
+             pos_light="#7FE3B48C", neg_light="#FF9A948C", glass=True)
 
 
 def _backdrop(seed=7):
@@ -52,7 +52,15 @@ def _mask(w, h, r):
 
 
 def _frost(img, box, hot, r=26):
-    """Frosted card: shadow, blurred backdrop crop, light fill, rim lit from top-left."""
+    """Frosted card: shadow, blurred backdrop crop, light fill, rim lit from top-left.
+
+    hot: False = normal card, True = story card (denser, gold rim),
+    "plate" = large reading surface for lists and tables: a smoked tint under the
+    white fill keeps white text readable over the bright glows (skill: stabilized plate).
+    """
+    plate = hot == "plate"
+    if plate:
+        hot = False
     x0, y0, x1, y1 = map(int, box)
     w, h = x1 - x0, y1 - y0
     shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -61,7 +69,9 @@ def _frost(img, box, hot, r=26):
     img = Image.alpha_composite(img, shadow.filter(ImageFilter.GaussianBlur(22)))
 
     crop = img.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(26))
-    fill = Image.new("RGBA", (w, h), (255, 255, 255, 46 if hot else 30))
+    if plate:
+        crop = Image.alpha_composite(crop, Image.new("RGBA", (w, h), (16, 12, 36, 110)))
+    fill = Image.new("RGBA", (w, h), (255, 255, 255, 46 if hot else 30 if not plate else 20))
     crop = Image.alpha_composite(crop, fill)
     # light from the top-left: a soft sheen that fades toward the bottom-right
     yy, xx = np.mgrid[0:h, 0:w]
@@ -102,10 +112,14 @@ def weather_map(p, tiles, out):
         C.txt(ax, x + tw - 22, y + th - 34, tl["sub"], 11, t["muted"], C.NUM, ha="right")
     p.footer(["Sunny = up 1% or more. Partly sunny = up 0.2% to 1%. Cloudy = flat.",
               "Rain = down 0.2% to 1%. Storm = down 1% or more. Not investment advice."])
+    compose(p.fig, boxes, out)
 
+
+def compose(fig, boxes, out):
+    """Backdrop, then the frosted panels, then the chart drawn on a transparent layer."""
     buf = io.BytesIO()
-    p.fig.savefig(buf, dpi=100, transparent=True)
-    C.plt.close(p.fig)
+    fig.savefig(buf, dpi=100, transparent=True)
+    C.plt.close(fig)
     buf.seek(0)
     ink = Image.open(buf).convert("RGBA")
 

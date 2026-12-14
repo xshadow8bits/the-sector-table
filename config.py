@@ -4,12 +4,11 @@ BRAND = {
     "name": "The Sector Table",
     "letter": "T",            # letter in the small logo square
     "handle": "@thesectortable",
-    "theme": "paper",         # "paper" (light) or "dark"
+    "theme": "glass",         # "glass" (frosted panels on a lit backdrop), "paper" or "dark"
 }
 
-# The daily market weather post: "glass" (frosted cards on a lit backdrop) or "theme"
-# (the brand theme above). Glass suits glanceable cards only, so the ranked lists
-# and tables keep the brand theme.
+# The daily market weather post: "glass" (frosted cards, one per sector) or "theme"
+# (drawn with the brand theme above, like the other posts).
 WEATHER_STYLE = "glass"
 
 # Hashtags added to every caption. Instagram allows 30 at most; 5 to 8 is enough.

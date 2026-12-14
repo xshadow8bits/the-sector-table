@@ -13,7 +13,7 @@ import config as cfg
 import glass as G
 from market_data import DataError, close_on_or_before, high_52w, year_start_close
 
-T = C.THEMES[cfg.BRAND["theme"]]
+T = G.THEME if cfg.BRAND["theme"] == "glass" else C.THEMES[cfg.BRAND["theme"]]
 
 
 def label(day):
