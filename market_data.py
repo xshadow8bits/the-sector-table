@@ -30,6 +30,9 @@ def fetch_series(ticker, rng="2y", tries=3):
             closes = result["indicators"]["quote"][0]["close"]
             series = [(dt.datetime.utcfromtimestamp(s).date(), round(c, 4))
                       for s, c in zip(stamps, closes) if c is not None]
+            gaps = [(b[0] - a[0]).days for a, b in zip(series[-30:], series[-29:])]
+            if gaps and max(gaps) > 7:
+                raise DataError(f"{ticker}: prices are not daily (gap of {max(gaps)} days)")
             if len(series) < 30:
                 raise DataError(f"{ticker}: only {len(series)} prices returned")
             return series
@@ -39,8 +42,21 @@ def fetch_series(ticker, rng="2y", tries=3):
     raise DataError(f"{ticker}: could not get prices ({last_err})")
 
 
-def fetch_all(tickers):
-    return {t: fetch_series(t) for t in dict.fromkeys(tickers)}
+# Month-by-month history needs decades of daily prices. Do not use range "max":
+# Yahoo then returns about one price every 3 months, not daily prices.
+LONG_HISTORY = {"^GSPC"}
+
+
+def fetch_all(tickers, optional=()):
+    """Prices for every ticker. A ticker in `optional` that fails is skipped, not fatal."""
+    out = {}
+    for t in dict.fromkeys(tickers):
+        try:
+            out[t] = fetch_series(t, "40y" if t in LONG_HISTORY else "2y")
+        except DataError:
+            if t not in optional:
+                raise
+    return out
 
 
 def close_on_or_before(series, day):

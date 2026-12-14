@@ -6,13 +6,15 @@ captions, and posts to Instagram and a Facebook Page.
 
 ## Posting plan (New York time, US market days only)
 
-| Day | 4:30 PM ET | 7:00 PM ET |
-|---|---|---|
-| Monday | Market weather (feed + story) | Distance from the top |
-| Tuesday | Market weather (feed + story) | Shopping cart index |
-| Wednesday | Market weather (feed + story) | The $1,000 scoreboard |
-| Thursday | Market weather (feed + story) | The year in squares |
-| Friday | Market weather (feed + story) | Sector league table |
+| Day | 4:30 PM ET | 5:30 PM ET | 7:00 PM ET |
+|---|---|---|---|
+| Monday | Market weather (feed + story) | The everything board | Distance from the top |
+| Tuesday | Market weather (feed + story) | Podium of the day | Shopping cart index |
+| Wednesday | Market weather (feed + story) | Mood meter | The $1,000 scoreboard |
+| Thursday | Market weather (feed + story) | Streak counter | The year in squares |
+| Friday | Market weather (feed + story) | Is this month usually good? | Sector league table |
+
+cron-job.org starts the workflow at 4:32, 4:50, 5:32, 5:50, 7:02 and 7:20 PM ET.
 
 Change the plan in `config.py` (`SCHEDULE`). The script skips market holidays by itself.
 

@@ -29,6 +29,11 @@ def tickers_for(job):
         "scoreboard": [t for _, ts in cfg.SCOREBOARD for t in ts],
         "cart": [t for _, t in cfg.SHOPPING_CART],
         "squares": [cfg.MARKET[1]],
+        "podium": [t for _, t in cfg.BIG_COMPANIES],
+        "everything": [t for _, t, _ in cfg.EVERYTHING],
+        "mood": [cfg.VIX],
+        "streak": [cfg.INDEX],
+        "season": [cfg.INDEX],
     }[job]
 
 
@@ -254,8 +259,204 @@ def squares(prices, day, out):
     return [path], cap
 
 
+# ---------------------------------------------------------------------- podium
+def podium(prices, day, out):
+    rows = []
+    for name, t in cfg.BIG_COMPANIES:
+        s = prices.get(t)
+        if not s or s[-1][0] != day:
+            continue  # skipped: renamed ticker or no price today
+        rows.append({"name": name, "sub": t, "value": s[-1][1] / s[-2][1] - 1})
+    if len(rows) < 30:
+        raise DataError(f"podium: only {len(rows)} companies have a price for {day}")
+    rows.sort(key=lambda r: -r["value"])
+    ups, downs = rows[:3], rows[::-1][:3]
+    n_up = sum(r["value"] > 0 for r in rows)
+    b = ups[0]
+    title = (f"{b['name']} jumped {C.pct(b['value'])[1:]} today" if b["value"] > 0
+             else "No big name rose today")
+    deck = f"{n_up} of {len(rows)} large US companies rose. {downs[0]['name']} fell the most."
+    p = new_post("Podium of the day", day, title, deck)
+    path = out / f"podium_{day}.png"
+    C.podium(p, ups, downs, n_up, len(rows), path)
+    cap = caption([
+        f"Podium of the day, {label(day)}. 50 large US companies.",
+        "",
+        "Biggest gains:",
+        *[f"{i + 1}. {r['name']} {C.pct(r['value'])}" for i, r in enumerate(ups)],
+        "",
+        "Biggest drops:",
+        *[f"{i + 1}. {r['name']} {C.pct(r['value'])}" for i, r in enumerate(downs)],
+        "",
+        f"{n_up} of {len(rows)} rose today.",
+    ])
+    return [path], cap
+
+
+# ------------------------------------------------------------------ everything
+def _fmt(v, unit):
+    return {"index": f"{v:,.2f}" if v < 1000 else f"{v:,.0f}", "yield": f"{v:.2f}%",
+            "usd_oz": f"${v:,.0f}", "usd_bbl": f"${v:,.2f}", "usd": f"${v:,.0f}"}[unit]
+
+
+def everything(prices, day, out):
+    tiles = []
+    for name, t, unit in cfg.EVERYTHING:
+        s = [x for x in prices[t] if x[0] <= day]
+        if (day - s[-1][0]).days > 4:
+            raise DataError(f"{t}: last price is from {s[-1][0]}")
+        v, prev = s[-1][1], s[-2][1]
+        if unit == "yield":
+            ch = v - prev
+            ch_text = f"{ch:+.2f} pts".replace("-", "−")
+            rel = ch / 10  # 0.1 point in the yield counts like a 1% move
+        else:
+            ch = v / prev - 1
+            ch_text = C.pct(ch)
+            rel = ch
+        tiles.append({"name": name, "value_text": _fmt(v, unit), "change_text": ch_text,
+                      "change": ch, "rel": rel, "spark": [c for _, c in s[-22:]]})
+    big = max(tiles, key=lambda x: abs(x["rel"]))
+    big["hot"] = True
+    if abs(big["rel"]) < 0.005:
+        title = "A quiet day for everything"
+    else:
+        verb = "rose" if big["change"] > 0 else "fell"
+        if big["name"].startswith("10-year"):
+            title = f"The 10-year yield {verb} to {big['value_text']}"
+        else:
+            title = f"{big['name']} {verb} {big['change_text'].lstrip('+−')} today"
+    deck = "Stocks, bonds, gold, oil, Bitcoin and the dollar in one look."
+    p = new_post("The everything board", day, title, deck)
+    path = out / f"everything_{day}.png"
+    C.everything(p, tiles, path)
+    cap = caption([f"The everything board, {label(day)}.", "",
+                   *[f"{x['name']}: {x['value_text']} ({x['change_text']})" for x in tiles]])
+    return [path], cap
+
+
+# ------------------------------------------------------------------------ mood
+def mood(prices, day, out):
+    s = [x for x in prices[cfg.VIX] if x[0] <= day]
+    if s[-1][0] != day:
+        raise DataError(f"{cfg.VIX}: no close for {day}")
+    v = s[-1][1]
+    week = s[-6][1]
+    year = [c for _, c in s[-252:]]
+    zone = C.mood_zone(v)
+    word = {"Calm": "calm", "Normal": "relaxed", "Nervous": "nervous", "Scared": "scared"}[zone]
+    title = f"Wall Street is {word} today"
+    direction = "up from" if v > week else "down from" if v < week else "the same as"
+    deck = f"The fear index is at {v:.1f}, {direction} {week:.1f} a week ago."
+    p = new_post("Mood meter", day, title, deck)
+    path = out / f"mood_{day}.png"
+    C.mood(p, v, week, min(year), max(year), [c for _, c in s[-63:]], path)
+    cap = caption([
+        f"Mood meter, {label(day)}: {zone}.",
+        "",
+        f"The fear index (VIX) closed at {v:.1f}. A week ago it was {week:.1f}.",
+        f"1-year range: {min(year):.1f} to {max(year):.1f}.",
+        "",
+        "The VIX shows how big the market expects S&P 500 swings to be over the next 30 days.",
+        "Calm below 15. Scared above 30.",
+    ])
+    return [path], cap
+
+
+# ---------------------------------------------------------------------- streak
+def _runs(series):
+    """[(start_date, end_date, length, up)] for runs of same-direction daily moves."""
+    out = []
+    for (d0, c0), (d1, c1) in zip(series, series[1:]):
+        up = c1 >= c0
+        if out and out[-1][3] == up:
+            out[-1] = (out[-1][0], d1, out[-1][2] + 1, up)
+        else:
+            out.append((d1, d1, 1, up))
+    return out
+
+
+def _span(r):
+    a, b = r[0], r[1]
+    return f"{a:%b} {a.day} to {b:%b} {b.day}" if a != b else f"{a:%b} {a.day}"
+
+
+def streak(prices, day, out):
+    s = [x for x in prices[cfg.INDEX] if x[0] <= day]
+    if s[-1][0] != day:
+        raise DataError(f"{cfg.INDEX}: no close for {day}")
+    runs = _runs(s[-400:])
+    now = runs[-1]
+    n, up = now[2], now[3]
+    this_year = [r for r in runs if r[1].year == day.year]
+    best_up = max((r for r in this_year if r[3]), key=lambda r: r[2])
+    best_dn = max((r for r in this_year if not r[3]), key=lambda r: r[2])
+    last = [b / a - 1 for (_, a), (_, b) in zip(s[-31:], s[-30:])]
+    move = "rose" if up else "fell"
+    if n == 1:
+        prev = runs[-2]
+        title = f"The S&P 500 {move} today after {prev[2]} {'up' if prev[3] else 'down'} day{'s' if prev[2] > 1 else ''}"
+    else:
+        title = f"The S&P 500 {move} {n} days in a row"
+    deck = (f"Longest streaks in {day.year}: {best_up[2]} days up, {best_dn[2]} days down.")
+    p = new_post("Streak counter", day, title, deck)
+    path = out / f"streak_{day}.png"
+    C.streak(p, n, up, last, {"n": best_up[2], "dates": _span(best_up)},
+             {"n": best_dn[2], "dates": _span(best_dn)}, path)
+    cap = caption([
+        f"Streak counter, {label(day)}.",
+        "",
+        f"{title}.",
+        f"Longest up streak in {day.year}: {best_up[2]} days ({_span(best_up)}).",
+        f"Longest down streak in {day.year}: {best_dn[2]} days ({_span(best_dn)}).",
+    ])
+    return [path], cap
+
+
+# ---------------------------------------------------------------------- season
+def season(prices, day, out, n_years=30):
+    s = [x for x in prices[cfg.INDEX] if x[0] <= day]
+    if s[-1][0] != day:
+        raise DataError(f"{cfg.INDEX}: no close for {day}")
+    m = day.month
+
+    def month_ret(year):
+        start = close_on_or_before(s, dt.date(year, m, 1) - dt.timedelta(days=1))[1]
+        end_day = dt.date(year + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
+        return close_on_or_before(s, min(end_day, day))[1] / start - 1
+
+    years = [(y, month_ret(y)) for y in range(day.year - n_years, day.year + 1)]
+    past = [r for _, r in years[:-1]]
+    avg = sum(past) / len(past)
+    n_up = sum(r > 0 for r in past)
+    so_far = years[-1][1]
+    name = calendar.month_name[m]
+    quality = "good" if avg > 0.005 and n_up > len(past) * 0.6 else (
+        "weak" if avg < 0 else "mixed")
+    title = f"{name} is usually {quality}: up in {n_up} of {len(past)} years"
+    deck = f"Average {name} since {years[0][0]}: {C.pct(avg)}. This {name} so far: {C.pct(so_far)}."
+    p = new_post("Is this month usually good?", day, title, deck)
+    path = out / f"season_{day}.png"
+    C.season(p, years, avg, n_up, so_far, name, path)
+    cap = caption([
+        f"Is {name} usually good for stocks?",
+        "",
+        f"S&P 500 in {name}, {years[0][0]} to {years[-2][0]}:",
+        f"Average: {C.pct(avg)}",
+        f"Up in {n_up} of {len(past)} years",
+        f"Best: {max(past) * 100:+.1f}%  Worst: {min(past) * 100:+.1f}%",
+        "",
+        f"{name} {day.year} so far: {C.pct(so_far)}",
+        "",
+        "Past patterns do not predict the future.",
+    ])
+    return [path], cap
+
+
 BUILDERS = {"weather": weather, "league": league, "scoreboard": scoreboard,
-            "cart": cart, "distance": distance, "squares": squares}
+            "cart": cart, "distance": distance, "squares": squares,
+            "podium": podium, "everything": everything, "mood": mood,
+            "streak": streak, "season": season}
 
 
 def build(job, prices, day, out_dir):

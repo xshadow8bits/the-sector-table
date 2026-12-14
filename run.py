@@ -71,13 +71,15 @@ def due_jobs(now, posted, pending):
 
 def get_prices(jobs, day):
     need = {cfg.MARKET[1]} | {t for j in jobs for t in posts.tickers_for(j)}
-    prices = md.fetch_all(sorted(need))
+    prices = md.fetch_all(sorted(need), optional={t for _, t in cfg.BIG_COMPANIES})
     prices = {t: [x for x in s if x[0] <= day] for t, s in prices.items()}
     if prices[cfg.MARKET[1]][-1][0] != day:
         return None  # market closed today (weekend day or holiday)
-    funds = [t for _, t in cfg.SECTORS] + [cfg.MARKET[1]]
+    funds = [t for _, t in cfg.SECTORS] + [cfg.MARKET[1], cfg.INDEX]
     md.check_daily_moves({t: prices[t] for t in funds if t in prices}, cfg.MAX_DAILY_MOVE)
-    md.check_daily_moves({t: s for t, s in prices.items() if t not in funds}, 0.40)
+    # The fear index (VIX) can jump more than 40% in a day, so it is not checked.
+    md.check_daily_moves({t: s for t, s in prices.items() if t not in funds and t != cfg.VIX},
+                         0.40)
     return prices
 
 
@@ -161,7 +163,8 @@ def cmd_preview(argv):
     job = argv[1]
     day = dt.date.fromisoformat(argv[2]) if len(argv) > 2 and not argv[2].startswith("--") \
         else now_ny(argv).date()
-    prices = md.fetch_all(sorted(set(posts.tickers_for(job)) | {cfg.MARKET[1]}))
+    prices = md.fetch_all(sorted(set(posts.tickers_for(job)) | {cfg.MARKET[1]}),
+                          optional={t for _, t in cfg.BIG_COMPANIES})
     prices = {t: [x for x in s if x[0] <= day] for t, s in prices.items()}
     if prices[cfg.MARKET[1]][-1][0] != day:
         sys.exit(f"The US market has no close for {day}. Pick a trading day.")

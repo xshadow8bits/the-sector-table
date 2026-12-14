@@ -58,12 +58,47 @@ SHOPPING_CART = [
     ("Disney", "DIS"),
 ]
 
+# Podium of the day: 50 large US companies. A ticker that the price feed cannot
+# find is skipped, so one renamed company does not stop the post.
+BIG_COMPANIES = [
+    ("Apple", "AAPL"), ("Microsoft", "MSFT"), ("Nvidia", "NVDA"), ("Amazon", "AMZN"),
+    ("Alphabet (Google)", "GOOGL"), ("Meta", "META"), ("Broadcom", "AVGO"), ("Tesla", "TSLA"),
+    ("Berkshire Hathaway", "BRK-B"), ("JPMorgan", "JPM"), ("Eli Lilly", "LLY"), ("Visa", "V"),
+    ("Mastercard", "MA"), ("UnitedHealth", "UNH"), ("Exxon Mobil", "XOM"), ("Costco", "COST"),
+    ("Walmart", "WMT"), ("Home Depot", "HD"), ("Procter & Gamble", "PG"),
+    ("Johnson & Johnson", "JNJ"), ("Netflix", "NFLX"), ("Oracle", "ORCL"), ("AbbVie", "ABBV"),
+    ("Bank of America", "BAC"), ("Coca-Cola", "KO"), ("Salesforce", "CRM"), ("Chevron", "CVX"),
+    ("AMD", "AMD"), ("PepsiCo", "PEP"), ("Merck", "MRK"), ("Adobe", "ADBE"),
+    ("Thermo Fisher", "TMO"), ("Cisco", "CSCO"), ("McDonald's", "MCD"), ("Accenture", "ACN"),
+    ("Wells Fargo", "WFC"), ("Disney", "DIS"), ("IBM", "IBM"), ("GE Aerospace", "GE"),
+    ("Qualcomm", "QCOM"), ("Intuit", "INTU"), ("Caterpillar", "CAT"), ("Amgen", "AMGN"),
+    ("Texas Instruments", "TXN"), ("Philip Morris", "PM"), ("ServiceNow", "NOW"),
+    ("Goldman Sachs", "GS"), ("Uber", "UBER"), ("Pfizer", "PFE"), ("Nike", "NKE"),
+]
+
+# The everything board: (name, ticker, unit). Unit picks the number format.
+EVERYTHING = [
+    ("S&P 500", "^GSPC", "index"),
+    ("10-year US yield", "^TNX", "yield"),
+    ("Gold", "GC=F", "usd_oz"),
+    ("Oil (WTI)", "CL=F", "usd_bbl"),
+    ("Bitcoin", "BTC-USD", "usd"),
+    ("US dollar index", "DX-Y.NYB", "index"),
+]
+VIX = "^VIX"          # the "fear index": expected S&P 500 swings over the next 30 days
+INDEX = "^GSPC"       # S&P 500 index, with history back to 1927, for streaks and months
+
 # ---------------------------------------------------------------- posting plan
 # Times are New York time (ET). Days: 0 = Monday ... 4 = Friday.
 # Each post runs only on days the US market was open.
 # "kind": feed = normal post, story = 24-hour story, carousel = several images.
 SCHEDULE = [
     {"job": "weather",  "days": [0, 1, 2, 3, 4], "time": "16:30", "kind": ["feed", "story"]},
+    {"job": "everything", "days": [0],           "time": "17:30", "kind": ["feed"]},
+    {"job": "podium",   "days": [1],             "time": "17:30", "kind": ["feed"]},
+    {"job": "mood",     "days": [2],             "time": "17:30", "kind": ["feed"]},
+    {"job": "streak",   "days": [3],             "time": "17:30", "kind": ["feed"]},
+    {"job": "season",   "days": [4],             "time": "17:30", "kind": ["feed"]},
     {"job": "distance", "days": [0],             "time": "19:00", "kind": ["feed"]},
     {"job": "cart",     "days": [1],             "time": "19:00", "kind": ["feed"]},
     {"job": "scoreboard", "days": [2],           "time": "19:00", "kind": ["feed"]},

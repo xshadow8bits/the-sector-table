@@ -6,6 +6,7 @@ Design rules:
 - Serif title, clean sans text, and a number font with even-width digits.
 """
 import logging
+import math
 
 import matplotlib
 
@@ -106,10 +107,11 @@ class Post:
         txt(ax, W - M, 1300, self.brand["handle"], 17, t["accent"], SANS_BOLD, ha="right")
 
     def save(self, path):
-        if self.t.get("glass"):  # one large frosted plate behind the chart body
+        if self.t.get("glass"):  # frosted cards if the chart set them, else one large plate
             import glass
-            glass.compose(self.fig, [((M - 30, self.body_top - 58, W - M + 30, 1190), "plate")],
-                          path)
+            boxes = getattr(self, "panels", None) or [
+                ((M - 30, self.body_top - 58, W - M + 30, 1190), "plate")]
+            glass.compose(self.fig, boxes, path)
             return
         self.fig.savefig(path, dpi=100, facecolor=self.t["bg"])
         plt.close(self.fig)
@@ -353,4 +355,205 @@ def year_squares(p, months, out):
         x += 150
     p.footer(["One square = one trading day. Right column = change for the month.",
               "The S&P 500 is measured by the SPY fund. Price change only. Not investment advice."])
+    p.save(out)
+
+
+# =================================================================== new daily posts
+def _card(p, box, hot=False):
+    """A tile: a glass card in the glass theme, a filled panel otherwise."""
+    x0, y0, x1, y1 = box
+    if p.t.get("glass"):
+        p.panels = getattr(p, "panels", []) + [(box, hot)]
+    else:
+        rounded(p.ax, x0, y0, x1 - x0, y1 - y0, p.t["panel"], r=14)
+
+
+def _spark(ax, x0, y0, w, h, values, color, lw=2.2):
+    lo, hi = min(values), max(values)
+    span = (hi - lo) or 1
+    xs = [x0 + w * i / (len(values) - 1) for i in range(len(values))]
+    ys = [y0 + h - h * (v - lo) / span for v in values]
+    ax.plot(xs, ys, color=color, lw=lw, solid_capstyle="round", solid_joinstyle="round")
+    ax.add_patch(Circle((xs[-1], ys[-1]), 5, fc=color, ec="none"))
+
+
+# ------------------------------------------------------------------- podium of the day
+def podium(p, ups, downs, n_up, n_total, out):
+    """ups/downs: 3 dicts each with name, sub, value (daily change)."""
+    t, ax = p.t, p.ax
+    top = p.body_top
+    rh = 96
+
+    def block(y, title, rows, col):
+        txt(ax, M, y, title, 13, t["muted"], SANS_BOLD)
+        for i, r in enumerate(rows):
+            cy = y + 62 + i * rh
+            first = i == 0
+            ax.add_patch(Circle((M + 28, cy), 28, fc=col if first else "none",
+                                ec=col, lw=2))
+            txt(ax, M + 28, cy, str(i + 1), 22, t["bg"] if first else col, NUM, ha="center")
+            txt(ax, M + 84, cy - 12, r["name"], 25 if first else 22, t["ink"],
+                SANS_BOLD if first else SANS)
+            txt(ax, M + 84, cy + 20, r["sub"], 12, t["muted"], NUM)
+            txt(ax, W - M, cy, pct(r["value"]), 34 if first else 28, col, NUM, ha="right")
+        return y + 62 + len(rows) * rh
+
+    y = block(top + 4, "BIGGEST GAINS TODAY", ups, t["pos"])
+    hline(ax, y - 30, t["faint"])
+    y = block(y + 8, "BIGGEST DROPS TODAY", downs, t["neg"])
+
+    # how the whole group did
+    yb = y + 10
+    txt(ax, M, yb, f"{n_up} of {n_total} rose today", 18, t["ink"], SANS_BOLD)
+    frac = n_up / n_total
+    rounded(ax, M, yb + 30, W - 2 * M, 16, t["neg"], r=8)
+    rounded(ax, M, yb + 30, max((W - 2 * M) * frac, 8), 16, t["pos"], r=8)
+    p.footer(["Daily price change of 50 large US companies (list in the caption).",
+              "Price change only. Not investment advice."])
+    p.save(out)
+
+
+# --------------------------------------------------------------- the everything board
+def everything(p, tiles, out):
+    """tiles: dicts with name, value_text, change_text, change (sign), spark (list)."""
+    t, ax = p.t, p.ax
+    top = p.body_top - 10
+    cols, gap = 2, 20
+    tw = (W - 2 * M - gap) / cols
+    th = (1176 - top - gap * 2) / 3
+    for i, tl in enumerate(tiles):
+        x = M + (i % cols) * (tw + gap)
+        y = top + (i // cols) * (th + gap)
+        _card(p, (x, y, x + tw, y + th), tl.get("hot", False))
+        col = t["pos"] if tl["change"] > 0 else t["neg"] if tl["change"] < 0 else t["muted"]
+        txt(ax, x + 26, y + 38, tl["name"].upper(), 13, t["muted"], SANS_BOLD)
+        txt(ax, x + 26, y + 92, tl["value_text"], 38, t["ink"], NUM)
+        txt(ax, x + 26, y + 140, tl["change_text"], 19, col, NUM)
+        _spark(ax, x + tw - 190, y + 112, 160, 52, tl["spark"], col)
+        txt(ax, x + tw - 26, y + th - 26, "LAST 30 DAYS", 10, t["muted"], SANS_BOLD, ha="right")
+    p.footer(["Change from the previous close. Gold and oil are futures prices.",
+              "The 10-year yield change is in percentage points. Not investment advice."])
+    p.save(out)
+
+
+# ------------------------------------------------------------------------ mood meter
+MOOD_ZONES = [(0, 15, "Calm"), (15, 20, "Normal"), (20, 30, "Nervous"), (30, 50, "Scared")]
+
+
+def mood_zone(v):
+    for lo, hi, name in MOOD_ZONES:
+        if v < hi:
+            return name
+    return "Scared"
+
+
+def mood(p, vix, week_ago, low, high, hist, out):
+    from matplotlib.patches import Wedge
+    t, ax = p.t, p.ax
+    cx, cy, r = W / 2, p.body_top + 330, 270
+    zone_cols = [t["pos"], t["bar"], t["accent"], t["neg"]]
+    for (lo, hi, name), col in zip(MOOD_ZONES, zone_cols):
+        a0, a1 = 180 + 180 * lo / 50, 180 + 180 * hi / 50
+        ax.add_patch(Wedge((cx, cy), r, a0 + 0.6, a1 - 0.6, width=44, fc=col, ec="none",
+                           alpha=1 if name == mood_zone(vix) else 0.45))
+        mid = math.radians((a0 + a1) / 2)
+        txt(ax, cx + math.cos(mid) * (r + 34), cy + math.sin(mid) * (r + 34), name.upper(),
+            12, t["muted"], SANS_BOLD, ha="center")
+    ang = math.radians(180 + 180 * min(vix, 50) / 50)
+    ax.add_line(plt.Line2D([cx, cx + math.cos(ang) * (r - 60)], [cy, cy + math.sin(ang) * (r - 60)],
+                           color=t["ink"], lw=5, solid_capstyle="round"))
+    ax.add_patch(Circle((cx, cy), 16, fc=t["ink"], ec="none"))
+    txt(ax, cx, cy + 70, f"{vix:.1f}", 60, t["ink"], NUM, ha="center")
+    txt(ax, cx, cy + 128, mood_zone(vix).upper(), 18, t["accent"], SANS_BOLD, ha="center")
+
+    y = cy + 200
+    stats = [("1 WEEK AGO", f"{week_ago:.1f}"), ("1-YEAR LOW", f"{low:.1f}"),
+             ("1-YEAR HIGH", f"{high:.1f}")]
+    w3 = (W - 2 * M) / 3
+    for i, (k, v) in enumerate(stats):
+        x = M + i * w3 + w3 / 2
+        txt(ax, x, y, k, 12, t["muted"], SANS_BOLD, ha="center")
+        txt(ax, x, y + 40, v, 30, t["ink"], NUM, ha="center")
+    txt(ax, M, y + 100, "LAST 3 MONTHS", 12, t["muted"], SANS_BOLD)
+    _spark(ax, M, y + 120, W - 2 * M, 80, hist, t["accent"], lw=2.6)
+    p.footer(["The fear index (VIX) shows how big the market expects S&P 500 swings to be",
+              "over the next 30 days. Calm below 15, scared above 30. Not investment advice."])
+    p.save(out)
+
+
+# --------------------------------------------------------------------- streak counter
+def streak(p, n, up, last, best_up, best_down, out):
+    """last: list of the last 30 daily returns; n: current streak length."""
+    t, ax = p.t, p.ax
+    top = p.body_top
+    col = t["pos"] if up else t["neg"]
+    txt(ax, M, top + 70, str(n), 150, col, NUM)
+    txt(ax, M + 40 + 95 * len(str(n)), top + 40,
+        f"{'up' if up else 'down'} day{'s' if n > 1 else ''}", 34, t["ink"], SANS_BOLD)
+    txt(ax, M + 40 + 95 * len(str(n)), top + 92, "in a row for the S&P 500", 24, t["muted"])
+
+    y = top + 230
+    txt(ax, M, y, "THE LAST 30 TRADING DAYS", 12, t["muted"], SANS_BOLD)
+    pitch = (W - 2 * M) / 30
+    for i, r in enumerate(last):
+        in_streak = i >= len(last) - n
+        c = t["pos"] if r >= 0 else t["neg"]
+        if not in_streak:
+            c = t["pos_light"] if r >= 0 else t["neg_light"]
+        h = 26 + min(abs(r) / 0.02, 1) * 74
+        rounded(ax, M + i * pitch + 3, y + 150 - (h if r >= 0 else 0), pitch - 6, h, c, r=4)
+    hline(ax, y + 150, t["muted"])
+    txt(ax, W - M, y + 280, "TODAY", 11, t["muted"], SANS_BOLD, ha="right")
+
+    y2 = y + 340
+    gap = 20
+    cw = (W - 2 * M - gap) / 2
+    for i, (label, s) in enumerate([("LONGEST UP STREAK THIS YEAR", best_up),
+                                    ("LONGEST DOWN STREAK THIS YEAR", best_down)]):
+        x = M + i * (cw + gap)
+        _card(p, (x, y2, x + cw, y2 + 190))
+        txt(ax, x + 26, y2 + 40, label, 12, t["muted"], SANS_BOLD)
+        txt(ax, x + 26, y2 + 100, f"{s['n']} days", 40, t["pos"] if i == 0 else t["neg"], NUM)
+        txt(ax, x + 26, y2 + 150, s["dates"], 16, t["muted"])
+    if getattr(p, "panels", None):  # the streak cards are glass; add a plate for the top part
+        p.panels = [((M - 30, top - 58, W - M + 30, y2 - 24), "plate")] + p.panels
+    p.footer(["A streak counts closes in a row in the same direction. Bar height = size of the move.",
+              "The S&P 500 index. Price change only. Not investment advice."])
+    p.save(out)
+
+
+# ------------------------------------------------------------ is this month usually good
+def season(p, years, avg, n_up, so_far, month_name, out):
+    """years: list of (year, return) for this month; the last one is this year so far."""
+    t, ax = p.t, p.ax
+    top = p.body_top
+    stats = [(f"AVERAGE {month_name.upper()}", pct(avg)),
+             ("YEARS IT ROSE", f"{n_up} of {len(years) - 1}"),
+             (f"{month_name.upper()} {years[-1][0]} SO FAR", pct(so_far))]
+    w3 = (W - 2 * M) / 3
+    for i, (k, v) in enumerate(stats):
+        x = M + i * w3
+        txt(ax, x, top + 10, k, 12, t["muted"], SANS_BOLD)
+        c = t["ink"] if i == 1 else (t["pos"] if (avg if i == 0 else so_far) >= 0 else t["neg"])
+        txt(ax, x, top + 58, v, 38, c, NUM)
+
+    y0, y1 = top + 150, 1110
+    hi = max(abs(r) for _, r in years) or 0.01
+    zero = (y0 + y1) / 2
+    scale = (y1 - y0) / 2 / hi
+    pitch = (W - 2 * M) / len(years)
+    for i, (yr, r) in enumerate(years):
+        last = i == len(years) - 1
+        c = t["accent"] if last else (t["pos"] if r >= 0 else t["neg"])
+        h = max(abs(r) * scale, 3)
+        rounded(ax, M + i * pitch + 2, zero - h if r >= 0 else zero, pitch - 4, h, c, r=3)
+        if last or i % 5 == 0:
+            txt(ax, M + i * pitch + pitch / 2, y1 + 34, str(yr), 11,
+                t["accent"] if last else t["muted"], NUM, ha="center")
+    hline(ax, zero, t["muted"])
+    ax.add_line(plt.Line2D([M, W - M], [zero - avg * scale] * 2, color=t["ink"], lw=1.2,
+                           ls=(0, (3, 4)), alpha=0.8))
+    txt(ax, W - M, zero - avg * scale - 16, "AVERAGE", 10, t["ink"], SANS_BOLD, ha="right")
+    p.footer([f"S&P 500 index change in {month_name} of each year (price only, from the last close",
+              "of the previous month). The gold bar is this year so far. Not investment advice."])
     p.save(out)
