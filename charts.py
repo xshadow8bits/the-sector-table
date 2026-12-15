@@ -74,8 +74,9 @@ class Post:
         self.fig.patch.set_facecolor(t["bg"])
         self.brand = brand
         # masthead
-        rounded(ax, M, 58, 30, 30, t["accent"], r=6)
-        txt(ax, M + 15, 73, brand["letter"], 13, t["accent_ink"], SANS_BOLD, ha="center")
+        import brand as B  # the logo mark: white box on dark themes, navy box on light ones
+        dark = t.get("glass") or t is THEMES["dark"]
+        B.draw_mark(ax, M, 56, 34, **({"box": "#FFFFFF", "rest": B.NAVY} if dark else {}))
         txt(ax, M + 46, 73, f"{series.upper()}   ·   WEEK {week}", 14, t["muted"], SANS_BOLD)
         txt(ax, W - M, 73, date_label.upper(), 14, t["muted"], SANS_BOLD, ha="right")
         hline(ax, 108, t["faint"])

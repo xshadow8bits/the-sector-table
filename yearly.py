@@ -128,7 +128,7 @@ BOLD = ["Source Sans Pro", "IBM Plex Sans", "DejaVu Sans"]
 REG = ["Source Sans Pro", "IBM Plex Sans", "DejaVu Sans"]
 
 
-def _fit(name, limit=19):
+def _fit(name, limit=18):
     """Shorten long names at a whole word: 'Canadian Natural Resources' -> 'Canadian Natural'."""
     if len(name) <= limit:
         return name
@@ -154,8 +154,10 @@ def _static_layer(index, year, day):
     fig, ax = _canvas()
     fig.patch.set_facecolor(BG)
     r = fig.canvas.get_renderer()
-    ax.text(M, 205, f"THE SECTOR TABLE   {cfg.BRAND['handle']}", fontsize=17, color=MUTED,
-            family=BOLD, weight=700, va="baseline")
+    import brand as B
+    end = B.draw_wordmark(ax, M, 170, 48, ink=INK)  # the logo stamp
+    ax.text(end + 22, 194, cfg.BRAND["handle"], fontsize=19, color=MUTED, family=BOLD,
+            weight=700, va="center")
     a = ax.text(M, 300, "Top 10 stocks of", fontsize=58, color=INK, family=LIGHT,
                 weight=300, va="baseline")
     ax.text(M, 375, "the ", fontsize=58, color=INK, family=LIGHT, weight=300, va="baseline")
@@ -217,9 +219,9 @@ def render(days, bars, index, day, out):
     n = len(bars)
     rows_top, row = 480, 86           # inside the Reels safe area
     bar_h = 54
-    label_r = M + 280
-    badge_x = label_r + 42
-    bar_x0 = badge_x + 40
+    label_r = M + 245                 # names end here (right-aligned)
+    badge_x = label_r + 14            # ticker badges start here (left-aligned column)
+    bar_x0 = badge_x + 104 + 14       # widest badge (5 letters) + gap
     right = W - 140                   # the Reels buttons cover the right edge
     bar_max = right - 140
     labels = ["Jan 1"] + [calendar.month_name[d.month] for d in days[1:]]
@@ -252,10 +254,15 @@ def render(days, bars, index, day, out):
             y = rows_top + (pos[b] + (0.3 if ref else 0)) * row
             cy = y + bar_h / 2
             v = vals[b]
-            ax.text(label_r, cy, _fit(bar["label"]), fontsize=23, color=MUTED if ref else INK,
+            ax.text(label_r, cy, _fit(bar["label"]), fontsize=22, color=MUTED if ref else INK,
                     family=REG, ha="right", va="center")
-            ax.add_patch(C.Circle((badge_x, cy), 20, fc="white", ec=FAINT, lw=1.5))
-            ax.text(badge_x, cy + 1, (bar["ticker"] or "•")[:1], fontsize=17, color=INK,
+            # ticker badge: the full ticker in a rounded pill (index row: "INDEX")
+            tk = bar["ticker"] or "INDEX"
+            bw = 30 + 14.5 * len(tk)
+            ax.add_patch(C.FancyBboxPatch((badge_x, cy - 19), bw, 38,
+                                          boxstyle="round,pad=0,rounding_size=19",
+                                          fc=FAINT if ref else INK, ec="none"))
+            ax.text(badge_x + bw / 2, cy + 1, tk, fontsize=15, color=INK if ref else "white",
                     family=HEAVY, weight=900, ha="center", va="center")
             L = max(v, 0) * scale
             ax.add_patch(C.FancyBboxPatch((bar_x0, y), max(L, 3), bar_h,
