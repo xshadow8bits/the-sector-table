@@ -1,1 +1,22 @@
-{}
+{
+  "2026-12-14:distance": {
+    "caption": "How far is each sector below its highest close of the last 52 weeks?\n\nEveryday goods: -3.9%\nReal estate: -5.4%\nHealth care: -5.9%\nShopping and cars: -7.3%\nMining and materials: -8.9%\nMedia and telecom: -9.4%\nBanks and finance: -9.4%\nPower and water: -11.7%\nFactories and transport: -13.1%\nOil and gas: -16.8%\nTech: -24.2%\n\nFollow @thesectortable for the stock market in plain English.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-14/distance_2026-12-14.jpg"
+    ],
+    "job": "distance",
+    "kind": [
+      "feed"
+    ]
+  },
+  "2026-12-14:everything": {
+    "caption": "The everything board, Dec 14, 2026.\n\nS&P 500: 6,985 (-1.2%)\n10-year US yield: 4.86% (-0.02 pts)\nGold: $3,744 (-0.1%)\nOil (WTI): $77.20 (-5.8%)\nBitcoin: $47,586 (-0.0%)\nUS dollar index: 105.93 (+0.4%)\n\nFollow @thesectortable for the stock market in plain English.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-14/everything_2026-12-14.jpg"
+    ],
+    "job": "everything",
+    "kind": [
+      "feed"
+    ]
+  }
+}
