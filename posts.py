@@ -11,6 +11,7 @@ from pathlib import Path
 import charts as C
 import config as cfg
 import glass as G
+import yearly
 from market_data import DataError, close_on_or_before, high_52w, year_start_close
 
 T = G.THEME if cfg.BRAND["theme"] == "glass" else C.THEMES[cfg.BRAND["theme"]]
@@ -21,6 +22,8 @@ def label(day):
 
 
 def tickers_for(job):
+    if job in yearly.JOBS:
+        return []  # the yearly video fetches its own prices
     sectors = [t for _, t in cfg.SECTORS]
     return {
         "weather": sectors + [cfg.MARKET[1]],
@@ -462,8 +465,11 @@ BUILDERS = {"weather": weather, "league": league, "scoreboard": scoreboard,
 def build(job, prices, day, out_dir):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    if job in yearly.JOBS:  # yearly video: gets its own prices for every index member
+        files, lines = yearly.build(job, day, out)
+        return files, caption(lines)
     images, cap = BUILDERS[job](prices, day, out)
-    return [_to_jpeg(p) for p in images], cap
+    return [_to_jpeg(p) if p.suffix == ".png" else p for p in images], cap
 
 
 def _to_jpeg(png):

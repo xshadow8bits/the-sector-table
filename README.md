@@ -16,6 +16,15 @@ captions, and posts to Instagram and a Facebook Page.
 
 cron-job.org starts the workflow at 4:32, 4:50, 5:32, 5:50, 7:02 and 7:20 PM ET.
 
+### Yearly videos (last trading day of the year, 7:00 PM ET)
+
+Four bar-race videos (Instagram Reels and Facebook videos): the top 10 stocks of the
+year in the S&P 500, Nasdaq-100, Dow Jones and TSX 60, racing day by day from Jan 1.
+Code: `yearly.py`. Member lists: `indexes.json`.
+
+Before you start: in December, refresh the member lists with
+`python update_indexes.py` (needs `pip install pandas lxml`), then commit `indexes.json`.
+
 Change the plan in `config.py` (`SCHEDULE`). The script skips market holidays by itself.
 
 ## Safety rules built in

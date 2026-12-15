@@ -104,6 +104,15 @@ SCHEDULE = [
     {"job": "scoreboard", "days": [2],           "time": "19:00", "kind": ["feed"]},
     {"job": "squares",  "days": [3],             "time": "19:00", "kind": ["feed"]},
     {"job": "league",   "days": [4],             "time": "19:00", "kind": ["feed"]},
+    # Yearly videos: on the last trading day of the year only, as Reels and Facebook videos.
+    {"job": "year_sp500",  "days": [0, 1, 2, 3, 4], "time": "19:00", "kind": ["reel"],
+     "when": "last_trading_day"},
+    {"job": "year_nasdaq", "days": [0, 1, 2, 3, 4], "time": "19:00", "kind": ["reel"],
+     "when": "last_trading_day"},
+    {"job": "year_dow",    "days": [0, 1, 2, 3, 4], "time": "19:00", "kind": ["reel"],
+     "when": "last_trading_day"},
+    {"job": "year_tsx",    "days": [0, 1, 2, 3, 4], "time": "19:00", "kind": ["reel"],
+     "when": "last_trading_day"},
 ]
 # A due post is still sent if the scheduled run starts late, up to this many minutes.
 LATE_WINDOW_MIN = 120

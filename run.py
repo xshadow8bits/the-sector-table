@@ -27,6 +27,7 @@ import config as cfg
 import market_data as md
 import posts
 import publish
+import yearly
 
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "state"
@@ -56,6 +57,8 @@ def due_jobs(now, posted, pending):
     out = []
     for entry in cfg.SCHEDULE:
         if now.weekday() not in entry["days"]:
+            continue
+        if entry.get("when") == "last_trading_day" and not yearly.is_last_trading_day(now.date()):
             continue
         h, m = map(int, entry["time"].split(":"))
         start = now.replace(hour=h, minute=m, second=0, microsecond=0)

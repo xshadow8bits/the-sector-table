@@ -24,24 +24,30 @@ THEME = dict(bg="#140F2E", ink="#FFFFFF", muted="#C3C6DA", faint="#FFFFFF33",
 
 
 def _backdrop(seed=7):
-    """Diagonal gradient (deep indigo top-left to deep teal bottom-right) plus glow shapes."""
-    y, x = np.mgrid[0:H, 0:W]
-    t = ((x / W) + (y / H)) / 2
+    return _backdrop_size(W, H, seed)
+
+
+def _backdrop_size(w, h, seed=7):
+    """Diagonal gradient (deep indigo top-left to deep teal bottom-right) plus glow shapes.
+    The glow positions are set for 1080 x 1350 and stretched to other heights."""
+    y, x = np.mgrid[0:h, 0:w]
+    t = ((x / w) + (y / h)) / 2
     a, b = np.array([28, 20, 66]), np.array([8, 40, 58])
     base = (a * (1 - t[..., None]) + b * t[..., None]).astype(np.float32)
     img = Image.fromarray(base.clip(0, 255).astype("uint8"), "RGB").convert("RGBA")
 
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sy = h / 1350
+    glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(glow)
-    d.ellipse((-160, 120, 560, 760), fill=(242, 160, 70, 200))     # warm sun glow, top-left
-    d.ellipse((560, 520, 1300, 1180), fill=(40, 190, 170, 170))    # teal, right
-    d.ellipse((120, 860, 760, 1460), fill=(120, 80, 230, 170))     # violet, bottom-left
+    d.ellipse((-160, 120 * sy, 560, 760 * sy), fill=(242, 160, 70, 200))     # warm glow, top-left
+    d.ellipse((560, 520 * sy, 1300, 1180 * sy), fill=(40, 190, 170, 170))    # teal, right
+    d.ellipse((120, 860 * sy, 760, 1460 * sy), fill=(120, 80, 230, 170))     # violet, bottom-left
     glow = glow.filter(ImageFilter.GaussianBlur(150))
     img = Image.alpha_composite(img, glow)
 
     rng = np.random.default_rng(seed)  # static grain, a few percent
     arr = np.asarray(img).astype(np.int16)
-    arr[..., :3] += rng.integers(-5, 6, size=(H, W, 1), dtype=np.int16)
+    arr[..., :3] += rng.integers(-5, 6, size=(h, w, 1), dtype=np.int16)
     return Image.fromarray(arr.clip(0, 255).astype("uint8"), "RGBA")
 
 

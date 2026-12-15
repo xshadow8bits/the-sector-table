@@ -113,6 +113,20 @@ def check():
             "Connection OK. Nothing was posted."]
 
 
+def instagram_reel(url, caption):
+    """Video as a Reel, also shown in the main feed. Video processing can take minutes."""
+    ig = os.environ["IG_USER_ID"]
+    cid = _call("POST", f"{ig}/media", {"media_type": "REELS", "video_url": url,
+                                         "caption": caption, "share_to_feed": "true"})["id"]
+    _wait_ready(cid, timeout=600)
+    return _call("POST", f"{ig}/media_publish", {"creation_id": cid})["id"]
+
+
+def facebook_video(url, caption):
+    page = os.environ["FB_PAGE_ID"]
+    return _call("POST", f"{page}/videos", {"file_url": url, "description": caption})["id"]
+
+
 def targets(kinds):
     """Which platform posts one schedule entry makes."""
     out = []
@@ -120,6 +134,8 @@ def targets(kinds):
         out += ["instagram_feed", "facebook"]
     if "story" in kinds:
         out.append("instagram_story")
+    if "reel" in kinds:
+        out += ["instagram_reel", "facebook_video"]
     return out
 
 
@@ -130,4 +146,8 @@ def send(target, urls, caption):
         return instagram_story(urls[0])
     if target == "facebook":
         return facebook(urls, caption)
+    if target == "instagram_reel":
+        return instagram_reel(urls[0], caption)
+    if target == "facebook_video":
+        return facebook_video(urls[0], caption)
     raise ValueError(target)
