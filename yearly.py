@@ -107,20 +107,86 @@ def paths(top, ref_series, ref_label, day):
 
 
 # ---------------------------------------------------------------------- render
-def render(days, bars, index, day, out):
-    t = G.THEME
-    year = day.year
-    top, bottom = 430, 1680
-    bg = G._frost(G._backdrop_size(W, H), (M - 30, top, W - M + 30, bottom), "plate")
+# Editorial style (after Statista charts): calm light background, a light-and-heavy
+# title, one strong bar colour, round badges, bold values at the bar ends, and the
+# current month large at the bottom right with the next month faded below it.
+BG = "#EEF2F7"
+INK = "#0E2240"
+MUTED = "#5B6B82"
+FAINT = "#C9D3E0"
+BAR = "#E0301E"
+BAR_REF = "#9AA8BA"
+LIGHT = ["Source Sans Pro Light", "IBM Plex Sans", "DejaVu Sans"]
+HEAVY = ["Source Sans Pro Black", "IBM Plex Sans", "DejaVu Sans"]
+BOLD = ["Source Sans Pro", "IBM Plex Sans", "DejaVu Sans"]
+REG = ["Source Sans Pro", "IBM Plex Sans", "DejaVu Sans"]
 
+
+def _fit(name, limit=19):
+    """Shorten long names at a whole word: 'Canadian Natural Resources' -> 'Canadian Natural'."""
+    if len(name) <= limit:
+        return name
+    words, out = name.split(), ""
+    for w in words:
+        if len((out + " " + w).strip()) > limit:
+            break
+        out = (out + " " + w).strip()
+    return out or name[:limit]
+
+
+def _canvas():
+    fig = C.plt.figure(figsize=(W / 100, H / 100), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(H, 0)
+    ax.axis("off")
+    return fig, ax
+
+
+def _static_layer(index, year, day):
+    """Everything that does not move: background, title, footer."""
+    fig, ax = _canvas()
+    fig.patch.set_facecolor(BG)
+    r = fig.canvas.get_renderer()
+    ax.text(M, 205, f"THE SECTOR TABLE   {cfg.BRAND['handle']}", fontsize=17, color=MUTED,
+            family=BOLD, weight=700, va="baseline")
+    a = ax.text(M, 300, "Top 10 stocks of", fontsize=58, color=INK, family=LIGHT,
+                weight=300, va="baseline")
+    ax.text(M, 375, "the ", fontsize=58, color=INK, family=LIGHT, weight=300, va="baseline")
+    w_the = ax.texts[-1].get_window_extent(r).width
+    ax.text(M + w_the, 375, f"{index}", fontsize=58, color=INK, family=HEAVY, weight=900,
+            va="baseline")
+    w_idx = ax.texts[-1].get_window_extent(r).width
+    ax.text(M + w_the + w_idx, 375, f" in {year}", fontsize=58, color=INK, family=HEAVY,
+            weight=900, va="baseline")
+    ax.text(M, 428, "Change in share price since Jan 1, day by day", fontsize=24, color=MUTED,
+            family=REG, va="baseline")
+    ax.text(M, 1712, f"Top 10 {index} members (list of {day:%b} {day.day}, {year}) by price "
+            "change. Dividends not included.", fontsize=15, color=MUTED, family=REG)
+    ax.text(M, 1740, "Source: daily closing prices. Not investment advice.", fontsize=15,
+            color=MUTED, family=REG)
+    ax.add_patch(C.Circle((M + 14, 1878), 0, fc="none"))
+    buf = io.BytesIO()
+    fig.savefig(buf, dpi=100, facecolor=BG)
+    C.plt.close(fig)
+    buf.seek(0)
+    return Image.open(buf).convert("RGBA")
+
+
+def render(days, bars, index, day, out):
+    year = day.year
+    static = _static_layer(index, year, day)
     n = len(bars)
-    rows_top, rows_bottom = top + 30, bottom - 190
-    row = (rows_bottom - rows_top) / n
-    bar_x0, bar_w = M + 10, W - 2 * M - 210
+    rows_top, row = 480, 86           # inside the Reels safe area
+    bar_h = 54
+    label_r = M + 280                 # names end here (right-aligned)
+    badge_x = label_r + 42
+    bar_x0 = badge_x + 40
+    right = W - 140                   # the Reels buttons cover the right edge
+    bar_max = right - 140             # room for the value label at the bar end
     total = len(days) * SUB
-    order = list(range(n - 1))           # current ranking of the stocks (with hysteresis)
+    order = list(range(n - 1))
     pos = {i: float(i) for i in range(n)}
-    pos[n - 1] = float(n - 1)            # reference bar stays last
     import imageio_ffmpeg
     writer = imageio_ffmpeg.write_frames(str(out), (W, H), fps=FPS, codec="libx264",
                                          pix_fmt_out="yuv420p", quality=8, macro_block_size=1,
@@ -133,63 +199,51 @@ def render(days, bars, index, day, out):
         w = f / SUB
         vals = [b["vals"][i] * (1 - w) + b["vals"][j] * w for b in bars]
         d = days[i]
-        hi = max(0.05, max(abs(v) for v in vals) * 1.06)
-        # swap neighbours only when one is clearly ahead: no flicker for near-ties
-        margin = 0.0 if final else 0.01 * hi  # the first and last frames use the exact order
+        hi = max(0.05, max(vals) * 1.02)
         if final:
             order.sort(key=lambda b: -vals[b])
+        margin = 0.0 if final else 0.01 * hi
         for _ in range(n):
             for a in range(len(order) - 1):
                 if vals[order[a + 1]] > vals[order[a]] + margin:
                     order[a], order[a + 1] = order[a + 1], order[a]
         for rank, b in enumerate(order):
             pos[b] += (rank - pos[b]) * (1 if final else 0.18)
-        neg = max(0.0, -min(vals))
-        zero = bar_x0 + bar_w * neg / (hi + neg)
-        scale = bar_w / (hi + neg)
+        scale = (bar_max - bar_x0) / hi
 
-        fig = C.plt.figure(figsize=(W / 100, H / 100), dpi=100)
-        ax = fig.add_axes([0, 0, 1, 1])
-        ax.set_xlim(0, W)
-        ax.set_ylim(H, 0)
-        ax.axis("off")
-        C.rounded(ax, M, 70, 34, 34, t["accent"], r=7)
-        C.txt(ax, M + 17, 87, cfg.BRAND["letter"], 15, t["accent_ink"], C.SANS_BOLD, ha="center")
-        C.txt(ax, M + 50, 87, f"THE YEAR IN STOCKS   ·   {year}", 16, t["muted"], C.SANS_BOLD)
-        C.hline(ax, 130, t["faint"])
-        C.txt(ax, M, 210, f"Top 10 stocks of {year}", 52, t["ink"], C.SERIF, weight="bold")
-        C.txt(ax, M, 282, f"in the {index}", 52, t["ink"], C.SERIF, weight="bold")
-        C.txt(ax, M, 350, "Change since Jan 1, day by day. Price only.", 22, t["muted"])
-
+        fig, ax = _canvas()
         for b in range(n):
             bar = bars[b]
-            y = rows_top + pos[b] * row
+            ref = bar.get("ref")
+            y = rows_top + (pos[b] + (0.3 if ref else 0)) * row
+            cy = y + bar_h / 2
             v = vals[b]
-            if bar.get("ref"):
-                C.hline(ax, y - 6, t["faint"], x0=M, x1=W - M)
-            L = abs(v) * scale
-            x = zero if v >= 0 else zero - L
-            label = bar["label"] + (f"  {bar['ticker']}" if bar["ticker"] else "")
-            C.txt(ax, M + 10, y + 22, label, 20, t["muted"] if bar.get("ref") else t["ink"],
-                  C.SANS_BOLD)
-            C.rounded(ax, x, y + 42, max(L, 6), 30, bar["color"], r=9)
-            C.txt(ax, W - M - 10, y + 56, C.pct(v), 26,
-                  t["pos"] if v >= 0 else t["neg"], C.NUM, ha="right")
-        C.txt(ax, W - M - 10, bottom - 95, calendar.month_abbr[d.month].upper(), 110,
-              t["ink"], C.NUM, ha="right", alpha=0.9)
-        C.txt(ax, W - M - 10, bottom - 25, f"{d.day} {calendar.month_name[d.month]} {year}",
-              18, t["muted"], C.SANS_BOLD, ha="right")
-        C.hline(ax, 1720, t["faint"])
-        C.txt(ax, M, 1758, f"Top 10 by price change since Jan 1 among {index} members on "
-              f"{day:%b} {day.day}, {year}.", 15, t["muted"])
-        C.txt(ax, M, 1788, "Price change only, dividends not included. Not investment advice.",
-              15, t["muted"])
-        C.txt(ax, W - M, 1850, cfg.BRAND["handle"], 22, t["accent"], C.SANS_BOLD, ha="right")
+            ax.text(label_r, cy, _fit(bar["label"]), fontsize=23, color=INK if not ref else MUTED,
+                    family=REG, ha="right", va="center")
+            # round badge: the ticker's first letter (no company logos)
+            ax.add_patch(C.Circle((badge_x, cy), 20, fc="white", ec=FAINT, lw=1.5))
+            ax.text(badge_x, cy + 1, (bar["ticker"] or "•")[:1], fontsize=17, color=INK,
+                    family=HEAVY, weight=900, ha="center", va="center")
+            L = max(v, 0) * scale
+            ax.add_patch(C.FancyBboxPatch((bar_x0, y), max(L, 3), bar_h,
+                                          boxstyle="square,pad=0", fc=BAR_REF if ref else BAR,
+                                          ec="none"))
+            ax.text(bar_x0 + max(L, 3) + 14, cy, C.pct(v), fontsize=25, color=INK,
+                    family=HEAVY, weight=900, va="center")
+        # current month bold, next month faded below (like the year labels in the example)
+        mx, my = right, 1575
+        nxt = calendar.month_name[d.month % 12 + 1]
+        ax.text(mx, my, calendar.month_name[d.month], fontsize=76, color=INK, family=HEAVY,
+                weight=900, ha="right", va="baseline")
+        ax.text(mx, my + 84, nxt if d.month < 12 else str(year + 1), fontsize=76,
+                color="#DCE3EC", family=HEAVY, weight=900, ha="right", va="baseline")
+        ax.text(mx, my - 92, f"{d.day} {calendar.month_abbr[d.month]} {year}", fontsize=22,
+                color=MUTED, family=BOLD, weight=700, ha="right", va="baseline")
         buf = io.BytesIO()
         fig.savefig(buf, dpi=100, transparent=True)
         C.plt.close(fig)
         buf.seek(0)
-        img = Image.alpha_composite(bg, Image.open(buf).convert("RGBA")).convert("RGB")
+        img = Image.alpha_composite(static, Image.open(buf).convert("RGBA")).convert("RGB")
         return np.asarray(img)
 
     first = frame(0, final=True)
