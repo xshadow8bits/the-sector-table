@@ -1,1 +1,23 @@
-{}
+{
+  "2026-12-15:podium": {
+    "caption": "Podium of the day, Dec 15, 2026. 50 large US companies.\n\nBiggest gains:\n1. Oracle +9.9%\n2. AMD +1.8%\n3. Tesla +1.0%\n\nBiggest drops:\n1. Pfizer -4.9%\n2. Uber -4.3%\n3. Nvidia -3.6%\n\n4 of 50 rose today.\n\nFollow @thesectortable for the stock market in plain English.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-15/podium_2026-12-15.jpg"
+    ],
+    "job": "podium",
+    "kind": [
+      "feed"
+    ]
+  },
+  "2026-12-15:weather": {
+    "caption": "Market weather for Tuesday, Dec 15, 2026.\n\nSunniest: Real estate -0.1% (Cloudy)\nStormiest: Oil and gas -2.3% (Storm)\nWhole market (S&P 500): -1.3%\n\n0 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-15/weather_2026-12-15.jpg"
+    ],
+    "job": "weather",
+    "kind": [
+      "feed",
+      "story"
+    ]
+  }
+}
