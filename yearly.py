@@ -21,10 +21,11 @@ import glass as G
 import market_data as md
 
 W, H, M = 1080, 1920, 80
-FPS = 24
-SUB = 2              # frames per trading day (smooth movement)
+FPS = 30
+SECONDS_PER_MONTH = 1.6   # one monthly step, eased in and out
+SLOWDOWN = 1.8            # a month in which the leader changes plays slower
 HOLD_START = 1.5     # seconds on the first frame
-HOLD_END = 4.0       # seconds on the final ranking
+HOLD_END = 3.5       # seconds on the final ranking
 TOP_N = 10
 PALETTE = ["#F2C46D", "#7FE3B4", "#8FB8FF", "#FF9A94", "#C9A7FF",
            "#6FD3E8", "#F7A86B", "#B8E07A", "#E8A0D8", "#A0B4FF"]
@@ -91,12 +92,17 @@ def short_name(name):
 
 
 def paths(top, ref_series, ref_label, day):
-    """Daily change since Jan 1 for every bar, on the reference index's trading days."""
-    days = [d for d, _ in ref_series if d.year == day.year and d <= day]
+    """Change since Jan 1 for every bar at monthly keyframes: Jan 1 (0%), then the last
+    trading day of each month up to `day`. Monthly steps are calm; daily data flickers."""
+    trading = [d for d, _ in ref_series if d.year == day.year and d <= day]
+    month_ends = {}
+    for d in trading:
+        month_ends[d.month] = d  # the last trading day seen in each month
+    days = [dt.date(day.year - 1, 12, 31)] + [month_ends[m] for m in sorted(month_ends)]
 
     def series_on(s):
         base = _ytd_base(s, day.year)
-        return [md.close_on_or_before(s, d)[1] / base - 1 for d in days]
+        return [0.0] + [md.close_on_or_before(s, d)[1] / base - 1 for d in days[1:]]
 
     bars = [{"label": short_name(n), "ticker": t.replace(".TO", ""),
              "color": PALETTE[i % len(PALETTE)], "vals": series_on(s)}
@@ -173,42 +179,70 @@ def _static_layer(index, year, day):
     return Image.open(buf).convert("RGBA")
 
 
+FADED = "#DCE3EC"
+
+
+def _mix(c1, c2, t):
+    a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(a, b))
+
+
+def _ease(t):
+    """Ease in-out: each monthly move starts and stops gently."""
+    return 2 * t * t if t < 0.5 else 1 - (-2 * t + 2) ** 2 / 2
+
+
+def _timeline(days, bars):
+    """(segment index, eased progress) for every frame between monthly keyframes.
+    A segment in which the leader changes plays slower, so the viewer sees the overtake."""
+    stocks = range(len(bars) - 1)
+    leader = [max(stocks, key=lambda b: bars[b]["vals"][k]) for k in range(len(days))]
+    plan, notes = [], {}
+    for s in range(len(days) - 1):
+        change = s > 0 and leader[s + 1] != leader[s]
+        secs = SECONDS_PER_MONTH * (SLOWDOWN if change else 1)
+        if change:
+            notes[s] = f"{calendar.month_name[days[s + 1].month]}: " \
+                       f"{bars[leader[s + 1]]['label']} takes the lead"
+        n = max(2, round(secs * FPS))
+        plan += [(s, _ease(j / n)) for j in range(n)]
+    plan.append((len(days) - 2, 1.0))
+    return plan, notes
+
+
 def render(days, bars, index, day, out):
     year = day.year
     static = _static_layer(index, year, day)
     n = len(bars)
     rows_top, row = 480, 86           # inside the Reels safe area
     bar_h = 54
-    label_r = M + 280                 # names end here (right-aligned)
+    label_r = M + 280
     badge_x = label_r + 42
     bar_x0 = badge_x + 40
     right = W - 140                   # the Reels buttons cover the right edge
-    bar_max = right - 140             # room for the value label at the bar end
-    total = len(days) * SUB
-    order = list(range(n - 1))
-    pos = {i: float(i) for i in range(n)}
+    bar_max = right - 140
+    labels = ["Jan 1"] + [calendar.month_name[d.month] for d in days[1:]]
+    plan, notes = _timeline(days, bars)
+    final_order = sorted(range(n - 1), key=lambda b: -bars[b]["vals"][-1])
+    ranks = []
+    for k in range(len(days)):
+        order_k = final_order if k == 0 else sorted(range(n - 1), key=lambda b: -bars[b]["vals"][k])
+        ranks.append({b: r for r, b in enumerate(order_k)} | {n - 1: n - 1})
     import imageio_ffmpeg
     writer = imageio_ffmpeg.write_frames(str(out), (W, H), fps=FPS, codec="libx264",
                                          pix_fmt_out="yuv420p", quality=8, macro_block_size=1,
                                          output_params=["-movflags", "+faststart"])
     writer.send(None)
+    note_alpha = {"text": "", "a": 0.0}
 
-    def frame(k, final=False):
-        i, f = divmod(k, SUB)
-        j = min(i + 1, len(days) - 1)
-        w = f / SUB
-        vals = [b["vals"][i] * (1 - w) + b["vals"][j] * w for b in bars]
-        d = days[i]
-        hi = max(0.05, max(vals) * 1.02)
-        if final:
-            order.sort(key=lambda b: -vals[b])
-        margin = 0.0 if final else 0.01 * hi
-        for _ in range(n):
-            for a in range(len(order) - 1):
-                if vals[order[a + 1]] > vals[order[a]] + margin:
-                    order[a], order[a + 1] = order[a + 1], order[a]
-        for rank, b in enumerate(order):
-            pos[b] += (rank - pos[b]) * (1 if final else 0.18)
+    def frame(s, f):
+        vals = [b["vals"][s] + (b["vals"][s + 1] - b["vals"][s]) * f for b in bars]
+        hi = max(0.05, max(vals) * 1.02)  # leader-relative scale: the top bar fills the width
+        # two phases per month: bars grow in place, then swap places quickly at the end,
+        # so crossing bars overlap only for a moment
+        g = _ease(min(1.0, max(0.0, (f - 0.6) / 0.4)))
+        pos = {b: ranks[s][b] + (ranks[s + 1][b] - ranks[s][b]) * g for b in range(n)}
         scale = (bar_max - bar_x0) / hi
 
         fig, ax = _canvas()
@@ -218,9 +252,8 @@ def render(days, bars, index, day, out):
             y = rows_top + (pos[b] + (0.3 if ref else 0)) * row
             cy = y + bar_h / 2
             v = vals[b]
-            ax.text(label_r, cy, _fit(bar["label"]), fontsize=23, color=INK if not ref else MUTED,
+            ax.text(label_r, cy, _fit(bar["label"]), fontsize=23, color=MUTED if ref else INK,
                     family=REG, ha="right", va="center")
-            # round badge: the ticker's first letter (no company logos)
             ax.add_patch(C.Circle((badge_x, cy), 20, fc="white", ec=FAINT, lw=1.5))
             ax.text(badge_x, cy + 1, (bar["ticker"] or "•")[:1], fontsize=17, color=INK,
                     family=HEAVY, weight=900, ha="center", va="center")
@@ -230,15 +263,33 @@ def render(days, bars, index, day, out):
                                           ec="none"))
             ax.text(bar_x0 + max(L, 3) + 14, cy, C.pct(v), fontsize=25, color=INK,
                     family=HEAVY, weight=900, va="center")
-        # current month bold, next month faded below (like the year labels in the example)
-        mx, my = right, 1575
-        nxt = calendar.month_name[d.month % 12 + 1]
-        ax.text(mx, my, calendar.month_name[d.month], fontsize=76, color=INK, family=HEAVY,
-                weight=900, ha="right", va="baseline")
-        ax.text(mx, my + 84, nxt if d.month < 12 else str(year + 1), fontsize=76,
-                color="#DCE3EC", family=HEAVY, weight=900, ha="right", va="baseline")
-        ax.text(mx, my - 92, f"{d.day} {calendar.month_abbr[d.month]} {year}", fontsize=22,
-                color=MUTED, family=BOLD, weight=700, ha="right", va="baseline")
+
+        # rolling month label: the current month slides up and fades, the next one arrives
+        mx, my, step = right, 1575, 84
+        cur, nxt = labels[s], labels[s + 1]
+        after = labels[s + 2] if s + 2 < len(labels) else str(year + 1)
+        e = _ease(min(1.0, max(0.0, (f - 0.35) / 0.3)))
+        if e > 0:
+            ax.text(mx, my - e * step, cur, fontsize=76, color=INK, family=HEAVY, weight=900,
+                    ha="right", va="baseline", alpha=1 - e)
+        ax.text(mx, my + step - e * step, nxt, fontsize=76, family=HEAVY, weight=900,
+                ha="right", va="baseline", color=_mix(FADED, INK, e))
+        ax.text(mx, my + 2 * step - e * step, after, fontsize=76, color=FADED,
+                family=HEAVY, weight=900, ha="right", va="baseline", alpha=e)
+        if e == 0:
+            ax.text(mx, my, cur, fontsize=76, color=INK, family=HEAVY, weight=900,
+                    ha="right", va="baseline")
+        ax.text(mx, my - 92, str(year), fontsize=22, color=MUTED, family=BOLD, weight=700,
+                ha="right", va="baseline")
+
+        # one short note when the lead changes, then it fades
+        if s in notes:
+            note_alpha["text"], note_alpha["a"] = notes[s], min(1.0, note_alpha["a"] + 0.12)
+        else:
+            note_alpha["a"] = max(0.0, note_alpha["a"] - 0.04)
+        if note_alpha["a"] > 0:
+            ax.text(M, 1480, note_alpha["text"], fontsize=24, color=BAR, family=BOLD, weight=700,
+                    va="baseline", alpha=note_alpha["a"])
         buf = io.BytesIO()
         fig.savefig(buf, dpi=100, transparent=True)
         C.plt.close(fig)
@@ -246,12 +297,12 @@ def render(days, bars, index, day, out):
         img = Image.alpha_composite(static, Image.open(buf).convert("RGBA")).convert("RGB")
         return np.asarray(img)
 
-    first = frame(0, final=True)
+    first = frame(0, 0.0)
     for _ in range(int(HOLD_START * FPS)):
         writer.send(first)
-    for k in range(total):
-        writer.send(frame(k))
-    last = frame(total - 1, final=True)
+    for s, f in plan[:-1]:
+        writer.send(frame(s, f))
+    last = frame(len(days) - 2, 1.0)  # exact final ranking (positions come from keyframe ranks)
     for _ in range(int(HOLD_END * FPS)):
         writer.send(last)
     writer.close()
