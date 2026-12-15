@@ -58,7 +58,8 @@ def due_jobs(now, posted, pending):
     for entry in cfg.SCHEDULE:
         if now.weekday() not in entry["days"]:
             continue
-        if entry.get("when") == "last_trading_day" and not yearly.is_last_trading_day(now.date()):
+        when = entry.get("when", "")
+        if when.startswith("end_of_") and not yearly.is_period_end(now.date(), when[7:]):
             continue
         h, m = map(int, entry["time"].split(":"))
         start = now.replace(hour=h, minute=m, second=0, microsecond=0)
@@ -74,15 +75,17 @@ def due_jobs(now, posted, pending):
 
 def get_prices(jobs, day):
     need = {cfg.MARKET[1]} | {t for j in jobs for t in posts.tickers_for(j)}
-    prices = md.fetch_all(sorted(need), optional={t for _, t in cfg.BIG_COMPANIES})
+    stocks = {t for _, t in cfg.BIG_COMPANIES} | {
+        t for k in cfg.INDEXES for t, _ in posts.index_members(k)[1]}
+    prices = md.fetch_all(sorted(need), optional=stocks)
     prices = {t: [x for x in s if x[0] <= day] for t, s in prices.items()}
     if prices[cfg.MARKET[1]][-1][0] != day:
         return None  # market closed today (weekend day or holiday)
-    funds = [t for _, t in cfg.SECTORS] + [cfg.MARKET[1], cfg.INDEX]
+    # Funds and indices move slowly: a big one-day move there is more likely a data error.
+    # Single stocks are not checked: a real +100% day happens (Moderna, Aug 19, 2026).
+    funds = [t for _, t in cfg.SECTORS] + [cfg.MARKET[1], cfg.INDEX] + [
+        v[1] for v in cfg.INDEXES.values()]
     md.check_daily_moves({t: prices[t] for t in funds if t in prices}, cfg.MAX_DAILY_MOVE)
-    # The fear index (VIX) can jump more than 40% in a day, so it is not checked.
-    md.check_daily_moves({t: s for t, s in prices.items() if t not in funds and t != cfg.VIX},
-                         0.40)
     return prices
 
 
@@ -167,7 +170,8 @@ def cmd_preview(argv):
     day = dt.date.fromisoformat(argv[2]) if len(argv) > 2 and not argv[2].startswith("--") \
         else now_ny(argv).date()
     prices = md.fetch_all(sorted(set(posts.tickers_for(job)) | {cfg.MARKET[1]}),
-                          optional={t for _, t in cfg.BIG_COMPANIES})
+                          optional={t for _, t in cfg.BIG_COMPANIES} | {
+                              t for k in cfg.INDEXES for t, _ in posts.index_members(k)[1]})
     prices = {t: [x for x in s if x[0] <= day] for t, s in prices.items()}
     if prices[cfg.MARKET[1]][-1][0] != day:
         sys.exit(f"The US market has no close for {day}. Pick a trading day.")

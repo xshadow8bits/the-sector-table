@@ -48,14 +48,23 @@ LONG_HISTORY = {"^GSPC"}
 
 
 def fetch_all(tickers, optional=()):
-    """Prices for every ticker. A ticker in `optional` that fails is skipped, not fatal."""
-    out = {}
-    for t in dict.fromkeys(tickers):
+    """Prices for every ticker, 8 at a time. A ticker in `optional` that fails is skipped;
+    any other failure stops the run."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def get(t):
         try:
-            out[t] = fetch_series(t, "40y" if t in LONG_HISTORY else "2y")
-        except DataError:
-            if t not in optional:
-                raise
+            return t, fetch_series(t, "40y" if t in LONG_HISTORY else "2y"), None
+        except DataError as e:
+            return t, None, e
+
+    out = {}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for t, s, err in pool.map(get, list(dict.fromkeys(tickers))):
+            if s is not None:
+                out[t] = s
+            elif t not in optional:
+                raise err
     return out
 
 

@@ -558,3 +558,46 @@ def season(p, years, avg, n_up, so_far, month_name, out):
     p.footer([f"S&P 500 index change in {month_name} of each year (price only, from the last close",
               "of the previous month). The gold bar is this year so far. Not investment advice."])
     p.save(out)
+
+
+# ------------------------------------------------------------------ daily top 25
+def top25(p, rows, out):
+    """rows: dicts with rank, move (int, or None = new in the top 25), name, ticker,
+    ytd, day (today's change), hot."""
+    t, ax = p.t, p.ax
+    top = p.body_top - 8
+    rh = (1180 - top - 30) / len(rows)
+    x_rank, x_move, x_name = M + 4, M + 58, M + 132
+    x_ytd, x_day = W - M - 150, W - M
+    for x, label, ha in [(x_rank, "RANK", "left"), (x_name, "STOCK", "left"),
+                         (x_ytd, "SINCE JAN 1", "right"), (x_day, "TODAY", "right")]:
+        txt(ax, x, top + 4, label, 11, t["muted"], SANS_BOLD, ha=ha)
+    top += 26
+    for i, r in enumerate(rows):
+        y = top + i * rh
+        cy = y + rh / 2
+        if r.get("hot"):
+            rounded(ax, M - 14, y + 2, W - 2 * M + 28, rh - 4, t["panel"], r=8)
+        elif i % 5 == 4 and i < len(rows) - 1:
+            hline(ax, y + rh, t["faint"])
+        txt(ax, x_rank, cy, f"{r['rank']:02d}", 17, t["accent"] if r["rank"] <= 3 else t["ink"],
+            NUM)
+        mv = r["move"]
+        if mv is None:
+            txt(ax, x_move, cy, "NEW", 11, t["accent"], SANS_BOLD)
+        elif mv:
+            txt(ax, x_move, cy, ("▲" if mv > 0 else "▼") + str(abs(mv)), 13,
+                t["pos"] if mv > 0 else t["neg"], SYMBOL)
+        else:
+            txt(ax, x_move + 6, cy, "–", 13, t["muted"])
+        name = txt(ax, x_name, cy, r["name"], 17, t["ink"], SANS_BOLD if r.get("hot") else SANS)
+        w = name.get_window_extent(p.fig.canvas.get_renderer()).width
+        txt(ax, x_name + w + 10, cy + 1, r["ticker"], 11, t["muted"], NUM)
+        txt(ax, x_ytd, cy, pct(r["ytd"]), 18, t["pos"] if r["ytd"] >= 0 else t["neg"], NUM,
+            ha="right")
+        txt(ax, x_day, cy, pct(r["day"]), 15, t["pos"] if r["day"] >= 0 else t["neg"], NUM,
+            ha="right")
+    p.footer(["▲▼ Places moved since the previous trading day. NEW = joined the top 25 today.",
+              "Ranked by share price change since Jan 1 among index members. Not investment advice."])
+    p.save(out)
+

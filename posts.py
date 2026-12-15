@@ -22,8 +22,11 @@ def label(day):
 
 
 def tickers_for(job):
-    if job in yearly.JOBS:
-        return []  # the yearly video fetches its own prices
+    if yearly.is_video_job(job):
+        return []  # the period videos fetch their own prices
+    if job.startswith("top25_"):
+        key = job[len("top25_"):]
+        return [t for t, _ in index_members(key)[1]] + [cfg.INDEXES[key][1]]
     sectors = [t for _, t in cfg.SECTORS]
     return {
         "weather": sectors + [cfg.MARKET[1]],
@@ -456,16 +459,94 @@ def season(prices, day, out, n_years=30):
     return [path], cap
 
 
+# ----------------------------------------------------------------- daily top 25
+def index_members(key):
+    import json
+    name = cfg.INDEXES[key][0]
+    return name, json.loads(yearly.INDEXES.read_text())[name]
+
+
+def top25(prices, day, out, key):
+    name, members = index_members(key)
+    ref = prices[cfg.INDEXES[key][1]]
+    if ref[-1][0] != day:
+        raise DataError(f"{name}: index has no close for {day}")
+    prev = ref[-2][0]  # the previous trading day
+
+    def score(on):
+        rows = {}
+        for tick, comp in members:
+            s = prices.get(tick)
+            if not s:
+                continue
+            try:
+                base_day, base = close_on_or_before(s, dt.date(day.year - 1, 12, 31))
+                d, c = close_on_or_before(s, on)
+            except DataError:
+                continue
+            if base_day.year == day.year - 1 and (on - d).days <= 4:
+                rows[tick] = (c / base - 1, comp)
+        order = sorted(rows, key=lambda t: -rows[t][0])
+        return rows, {t: i + 1 for i, t in enumerate(order)}
+
+    now, rank_now = score(day)
+    if len(now) < len(members) * 0.9:
+        raise DataError(f"{name}: only {len(now)} of {len(members)} stocks have prices")
+    first_day = prev.year != day.year  # first trading day of the year: no movement yet
+    _, rank_prev = score(prev)
+    top = sorted(now, key=lambda t: rank_now[t])[:25]
+    rows = []
+    for t in top:
+        before = rank_prev.get(t)
+        move = 0 if first_day else (None if not before or before > 25 else before - rank_now[t])
+        today = prices[t][-1][1] / close_on_or_before(prices[t], prev)[1] - 1
+        today = 0.0 if abs(today) < 0.0005 else today  # no "-0.0%"
+        rows.append({"rank": rank_now[t], "move": move, "name": yearly._fit(
+            yearly.short_name(now[t][1]), 24), "ticker": t.replace(".TO", ""),
+            "ytd": now[t][0], "day": today})
+    climbers = [r for r in rows if r["move"]]
+    best = max(climbers, key=lambda r: r["move"], default=None)
+    rows[0]["hot"] = True
+    if best and best["move"] > 0:
+        best["hot"] = True
+    new = [r for r in rows if r["move"] is None]
+    dropped = [t for t, r in rank_prev.items() if r <= 25 and rank_now.get(t, 99) > 25]
+    lead = rows[0]
+    title = f"The {name}'s top 25 of {day.year}"
+    deck = f"{lead['name']} leads at {C.pct(lead['ytd'])}."
+    if best and best["move"] > 0:
+        deck += f" {best['name']} climbed {best['move']} place{'s' if best['move'] > 1 else ''}."
+    p = new_post(f"{name} top 25", day, title, deck)
+    path = out / f"top25_{key}_{day}.png"
+    C.top25(p, rows, path)
+    lines = [f"The top 25 stocks of the {name} so far in {day.year}, at the close on "
+             f"{day:%b} {day.day}. Ranked by price change since Jan 1.", ""]
+    lines += [f"{r['rank']}. {r['name']} {C.pct(r['ytd'])}" for r in rows[:10]]
+    lines.append("...")
+    ups = sorted([r for r in rows if r["move"] and r["move"] > 0], key=lambda r: -r["move"])[:3]
+    if ups:
+        lines += ["", "Biggest climbs today:"]
+        lines += [f"{r['name']}: up {r['move']} to #{r['rank']}" for r in ups]
+    if new:
+        lines += ["", "New in the top 25: " + ", ".join(r["name"] for r in new)]
+    if dropped:
+        lines.append("Dropped out: " + ", ".join(
+            yearly.short_name(dict(members).get(t, t)) for t in dropped))
+    return [path], caption(lines)
+
+
 BUILDERS = {"weather": weather, "league": league, "scoreboard": scoreboard,
             "cart": cart, "distance": distance, "squares": squares,
             "podium": podium, "everything": everything, "mood": mood,
             "streak": streak, "season": season}
+for _key in cfg.INDEXES:
+    BUILDERS[f"top25_{_key}"] = (lambda k: lambda pr, d, o: top25(pr, d, o, k))(_key)
 
 
 def build(job, prices, day, out_dir):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    if job in yearly.JOBS:  # yearly video: gets its own prices for every index member
+    if yearly.is_video_job(job):  # period video: gets its own prices for every index member
         files, lines = yearly.build(job, day, out)
         return files, caption(lines)
     images, cap = BUILDERS[job](prices, day, out)

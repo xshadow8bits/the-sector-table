@@ -26,7 +26,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 90   # the yearly run renders 4 videos and waits for Instagram to process them
+    timeout-minutes: 300  # Dec 31 renders 16 videos and waits for Instagram to process them
     steps:
       - uses: actions/checkout@v4
 

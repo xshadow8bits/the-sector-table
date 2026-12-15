@@ -14,13 +14,25 @@ captions, and posts to Instagram and a Facebook Page.
 | Thursday | Market weather (feed + story) | Streak counter | The year in squares |
 | Friday | Market weather (feed + story) | Is this month usually good? | Sector league table |
 
-cron-job.org starts the workflow at 4:32, 4:50, 5:32, 5:50, 7:02 and 7:20 PM ET.
+Every market day at 6:15 PM ET: 4 posts, the top 25 stocks of the year in the S&P 500,
+Nasdaq-100, Dow Jones and TSX 60, with each stock's rank change since the previous day.
 
-### Yearly videos (last trading day of the year, 7:00 PM ET)
+cron-job.org starts the workflow at 4:32, 4:50, 5:32, 5:50, 6:17, 6:35, 7:02 and 7:20 PM ET.
 
-Four bar-race videos (Instagram Reels and Facebook videos): the top 10 stocks of the
-year in the S&P 500, Nasdaq-100, Dow Jones and TSX 60, racing day by day from Jan 1.
-Code: `yearly.py`. Member lists: `indexes.json`.
+### Period videos (last trading day of the period, 7:00 PM ET)
+
+Bar-race videos (Instagram Reels and Facebook videos), 4 per period (one per index):
+the top 10 stocks of the period.
+
+| Period | Ends | Steps |
+|---|---|---|
+| Month | Last trading day of every month | Day by day |
+| Quarter | Mar, Jun, Sep, Dec | Week by week |
+| Half-year | Jun, Dec | Every two weeks |
+| Year | Dec | Month by month |
+
+When periods end on the same day, all of them are posted: Dec 31 has 16 videos.
+Code: `yearly.py` (with the NYSE holiday calendar). Member lists: `indexes.json`.
 
 Before you start: in December, refresh the member lists with
 `python update_indexes.py` (needs `pip install pandas lxml`), then commit `indexes.json`.
