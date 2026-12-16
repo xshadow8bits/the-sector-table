@@ -127,6 +127,63 @@ def facebook_video(url, caption):
     return _call("POST", f"{page}/videos", {"file_url": url, "description": caption})["id"]
 
 
+# ----------------------------------------------------------------- YouTube Shorts
+# Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (made once with yt_auth.py).
+# Until YouTube passes the app's audit, YouTube keeps API uploads private.
+
+def youtube_ready():
+    return all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET",
+                                           "YT_REFRESH_TOKEN"))
+
+
+def _yt_token():
+    data = urllib.parse.urlencode({
+        "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+        "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+    try:
+        with urllib.request.urlopen("https://oauth2.googleapis.com/token", data, timeout=30) as r:
+            return json.load(r)["access_token"]
+    except urllib.error.HTTPError as e:
+        raise PublishError(f"YouTube sign-in failed: {e.code} {e.read().decode(errors='replace')}"
+                           ) from None
+
+
+def _yt_title(caption):
+    first = caption.strip().splitlines()[0]
+    first = first.split(", by price change")[0].split(". Ranked by")[0]
+    title = first if len(first) <= 90 else first[:87].rsplit(" ", 1)[0] + "..."
+    return title + " #Shorts"
+
+
+def youtube_short(url, caption):
+    """Uploads the MP4 at url as a YouTube Short (vertical, under 3 minutes)."""
+    with urllib.request.urlopen(url, timeout=120) as r:
+        video = r.read()
+    token = _yt_token()
+    meta = {"snippet": {"title": _yt_title(caption), "description": caption[:4900],
+                        "categoryId": "27", "tags": ["stocks", "stock market", "investing"]},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    req = urllib.request.Request(
+        "https://www.googleapis.com/upload/youtube/v3/videos"
+        "?uploadType=resumable&part=snippet,status",
+        data=json.dumps(meta).encode(), method="POST",
+        headers={"Authorization": f"Bearer {token}",
+                 "Content-Type": "application/json; charset=UTF-8",
+                 "X-Upload-Content-Type": "video/mp4",
+                 "X-Upload-Content-Length": str(len(video))})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            upload_url = r.headers["Location"]
+        put = urllib.request.Request(upload_url, data=video, method="PUT",
+                                     headers={"Authorization": f"Bearer {token}",
+                                              "Content-Type": "video/mp4"})
+        with urllib.request.urlopen(put, timeout=600) as r:
+            return json.load(r)["id"]
+    except urllib.error.HTTPError as e:
+        raise PublishError(f"YouTube upload failed: {e.code} {e.read().decode(errors='replace')}"
+                           ) from None
+
+
 def targets(kinds):
     """Which platform posts one schedule entry makes."""
     out = []
@@ -136,6 +193,8 @@ def targets(kinds):
         out.append("instagram_story")
     if "reel" in kinds:
         out += ["instagram_reel", "facebook_video"]
+        if youtube_ready():
+            out.append("youtube_short")
     return out
 
 
@@ -150,4 +209,6 @@ def send(target, urls, caption):
         return instagram_reel(urls[0], caption)
     if target == "facebook_video":
         return facebook_video(urls[0], caption)
+    if target == "youtube_short":
+        return youtube_short(urls[0], caption)
     raise ValueError(target)
