@@ -1,1 +1,52 @@
-{}
+{
+  "2026-12-16:mood": {
+    "caption": "Mood meter, Dec 16, 2026: Nervous.\n\nThe fear index (VIX) closed at 23.8. A week ago it was 20.7.\n1-year range: 13.5 to 35.9.\n\nThe VIX shows how big the market expects S&P 500 swings to be over the next 30 days.\nCalm below 15. Scared above 30.\n\nFollow @thesectortable for the stock market in plain English.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-16/mood_2026-12-16.jpg"
+    ],
+    "job": "mood",
+    "kind": [
+      "feed"
+    ]
+  },
+  "2026-12-16:top25_dow": {
+    "caption": "The top 25 stocks of the Dow Jones so far in 2026, at the close on Dec 16. Ranked by price change since Jan 1.\n\n1. Cisco Systems +56.0%\n2. Amgen +42.7%\n3. Coca-Cola +33.2%\n4. The Travelers Companies +28.2%\n5. Merck +27.6%\n6. Chevron +26.5%\n7. Johnson & Johnson +22.5%\n8. Procter & Gamble +20.6%\n9. Apple +20.1%\n10. VISA +19.5%\n...\n\nBiggest climbs today:\nThe Travelers Companies: up 1 to #4\nProcter & Gamble: up 1 to #8\n3M: up 1 to #11\n\nFollow @thesectortable for the stock market in plain English.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-16/top25_dow_2026-12-16.jpg"
+    ],
+    "job": "top25_dow",
+    "kind": [
+      "feed"
+    ]
+  },
+  "2026-12-16:top25_nasdaq": {
+    "caption": "The top 25 stocks of the Nasdaq-100 so far in 2026, at the close on Dec 16. Ranked by price change since Jan 1.\n\n1. Moderna +648.8%\n2. Sandisk +210.1%\n3. Micron Technology +180.9%\n4. Palo Alto Networks +147.2%\n5. Fortinet +119.3%\n6. Advanced Micro Devices +112.2%\n7. Seagate Technology PLC +106.1%\n8. Western Digital +101.9%\n9. CrowdStrike +100.6%\n10. Marvell Technology +87.3%\n...\n\nBiggest climbs today:\nAdvanced Micro Devices: up 1 to #6\nSeagate Technology PLC: up 1 to #7\nWestern Digital: up 1 to #8\n\nFollow @thesectortable for the stock market in plain English.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-16/top25_nasdaq_2026-12-16.jpg"
+    ],
+    "job": "top25_nasdaq",
+    "kind": [
+      "feed"
+    ]
+  },
+  "2026-12-16:top25_sp500": {
+    "caption": "The top 25 stocks of the S&P 500 so far in 2026, at the close on Dec 16. Ranked by price change since Jan 1.\n\n1. Moderna +648.8%\n2. Sandisk +210.1%\n3. Micron Technology +180.9%\n4. Dell Technologies +156.4%\n5. Palo Alto Networks +147.2%\n6. Okta +142.3%\n7. Bloom Energy +121.0%\n8. Fortinet +119.3%\n9. SharkNinja +116.8%\n10. Advanced Micro Devices +112.2%\n...\n\nBiggest climbs today:\nIllumina: up 5 to #20\nBloom Energy: up 3 to #7\nAdvanced Micro Devices: up 3 to #10\n\nNew in the top 25: Lumentum\nDropped out: Target\n\nFollow @thesectortable for the stock market in plain English.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-16/top25_sp500_2026-12-16.jpg"
+    ],
+    "job": "top25_sp500",
+    "kind": [
+      "feed"
+    ]
+  },
+  "2026-12-16:top25_tsx": {
+    "caption": "The top 25 stocks of the TSX 60 so far in 2026, at the close on Dec 16. Ranked by price change since Jan 1.\n\n1. Cenovus Energy +54.2%\n2. Suncor Energy +48.9%\n3. Pembina Pipeline +34.7%\n4. Canadian Natural +33.3%\n5. Imperial Oil +31.9%\n6. Power of Canada +28.6%\n7. Franco-Nevada +27.1%\n8. Canadian Pacific Kansas +24.2%\n9. Canadian National +24.2%\n10. George Weston +23.1%\n...\n\nBiggest climbs today:\nCanadian Pacific Kansas: up 2 to #8\nCanadian Imperial Bank: up 2 to #17\nSun Life Financial: up 2 to #22\n\nFollow @thesectortable for the stock market in plain English.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-16/top25_tsx_2026-12-16.jpg"
+    ],
+    "job": "top25_tsx",
+    "kind": [
+      "feed"
+    ]
+  }
+}
