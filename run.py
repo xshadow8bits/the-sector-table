@@ -114,10 +114,16 @@ def cmd_due(argv):
         return
     out_dir = POSTS_DIR / str(now.date())
     for key, entry in jobs:
-        images, caption = posts.build(entry["job"], prices, now.date(), out_dir)
+        # One post with a data problem must not stop the others.
+        try:
+            images, caption = posts.build(entry["job"], prices, now.date(), out_dir)
+        except md.DataError as e:
+            print(f"::error::SKIPPED {key}, nothing posted for it. Data problem: {e}",
+                  flush=True)
+            continue
         pending[key] = {"job": entry["job"], "kind": entry["kind"], "caption": caption,
                         "images": [p.relative_to(ROOT).as_posix() for p in images]}
-        print(f"Built {key}: {', '.join(pending[key]['images'])}")
+        print(f"Built {key}: {', '.join(pending[key]['images'])}", flush=True)
     save(PENDING, pending)
 
 

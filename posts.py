@@ -468,9 +468,11 @@ def index_members(key):
 
 def top25(prices, day, out, key):
     name, members = index_members(key)
-    ref = prices[cfg.INDEXES[key][1]]
+    # Trading days come from the market fund (SPY): the feed sometimes adds an index's
+    # close hours later than the fund's (Dec 16, 2026: ^GSPC had no close at 7:21 PM ET).
+    ref = prices[cfg.MARKET[1]]
     if ref[-1][0] != day:
-        raise DataError(f"{name}: index has no close for {day}")
+        raise DataError(f"{name}: no market close for {day}")
     prev = ref[-2][0]  # the previous trading day
 
     def score(on):
