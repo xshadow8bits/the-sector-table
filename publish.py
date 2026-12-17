@@ -155,14 +155,18 @@ def _yt_title(caption):
     return title + " #Shorts"
 
 
-def youtube_short(url, caption):
-    """Uploads the MP4 at url as a YouTube Short (vertical, under 3 minutes)."""
-    with urllib.request.urlopen(url, timeout=120) as r:
-        video = r.read()
+def youtube_short(url, caption, privacy="public"):
+    """Uploads the MP4 at url (or a local file path) as a YouTube Short."""
+    if os.path.exists(url):
+        with open(url, "rb") as f:
+            video = f.read()
+    else:
+        with urllib.request.urlopen(url, timeout=120) as r:
+            video = r.read()
     token = _yt_token()
     meta = {"snippet": {"title": _yt_title(caption), "description": caption[:4900],
                         "categoryId": "27", "tags": ["stocks", "stock market", "investing"]},
-            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
     req = urllib.request.Request(
         "https://www.googleapis.com/upload/youtube/v3/videos"
         "?uploadType=resumable&part=snippet,status",

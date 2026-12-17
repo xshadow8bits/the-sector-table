@@ -13,7 +13,7 @@ on:
       mode:
         description: "post = normal run; check = test the Meta keys, post nothing"
         type: choice
-        options: [post, check]
+        options: [post, check, youtube_test]
         default: post
 
 permissions:
@@ -48,8 +48,16 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
         run: python run.py check
 
+      - name: Test the YouTube upload (youtube_test mode only, one PRIVATE video)
+        if: inputs.mode == 'youtube_test'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python run.py youtube_test
+
       - name: Build the posts that are due
-        if: inputs.mode != 'check'
+        if: inputs.mode != 'check' && inputs.mode != 'youtube_test'
         env:  # only so the script knows which platforms are connected
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -57,7 +65,7 @@ jobs:
         run: python run.py due
 
       - name: Save images so Instagram can fetch them
-        if: inputs.mode != 'check'
+        if: inputs.mode != 'check' && inputs.mode != 'youtube_test'
         run: |
           git config user.name "autopost-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -65,7 +73,7 @@ jobs:
           git diff --cached --quiet || (git commit -q -m "Build posts" && git push -q)
 
       - name: Publish
-        if: inputs.mode != 'check'
+        if: inputs.mode != 'check' && inputs.mode != 'youtube_test'
         env:
           POSTING: ${{ vars.POSTING }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
@@ -78,7 +86,7 @@ jobs:
         run: python run.py publish
 
       - name: Save what was posted
-        if: always() && inputs.mode != 'check'
+        if: always() && inputs.mode != 'check' && inputs.mode != 'youtube_test'
         run: |
           git add -A state
           git diff --cached --quiet || (git commit -q -m "Record posts" && git push -q)

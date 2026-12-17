@@ -181,10 +181,22 @@ def cmd_preview(argv):
     print(caption)
 
 
+def cmd_youtube_test(argv):
+    """Builds the November 2026 S&P 500 video and uploads it to YouTube as PRIVATE."""
+    if not publish.youtube_ready():
+        sys.exit("Missing GitHub secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN")
+    files, lines = yearly.build("month_sp500", dt.date(2026, 11, 30), ROOT / "preview")
+    try:
+        vid = publish.youtube_short(str(files[0]), "\n".join(lines), privacy="private")
+    except publish.PublishError as e:
+        sys.exit(f"YOUTUBE TEST FAILED: {e}")
+    print(f"Uploaded as a private video: https://youtube.com/shorts/{vid}")
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     commands = {"due": cmd_due, "publish": cmd_publish, "preview": cmd_preview,
-                "check": cmd_check}
+                "check": cmd_check, "youtube_test": cmd_youtube_test}
     if not args or args[0] not in commands:
         sys.exit(__doc__)
     try:
