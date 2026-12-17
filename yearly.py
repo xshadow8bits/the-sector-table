@@ -137,17 +137,14 @@ def _base(s, start):
     return c if (start - d).days <= 7 else None
 
 
+_PRICES = {}  # index name -> {ticker: series}; one fetch serves all 4 period videos
+
+
 def top_stocks(index, day, start):
     members = json.loads(INDEXES.read_text())[index]
-
-    def get(m):
-        try:
-            return m, md.fetch_series(m[0], "2y", tries=2)
-        except md.DataError:
-            return m, None
-
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        got = [(m, s) for m, s in pool.map(get, members) if s]
+    if index not in _PRICES:
+        _PRICES[index] = md.fetch_many([t for t, _ in members])
+    got = [(m, _PRICES[index][m[0]]) for m in members if m[0] in _PRICES[index]]
     if len(got) < len(members) * 0.9:
         raise md.DataError(f"{index}: only {len(got)} of {len(members)} stocks have prices")
     scored = []

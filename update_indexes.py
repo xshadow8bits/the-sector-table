@@ -26,7 +26,8 @@ SOURCES = [
 def table_with(url, col):
     req = urllib.request.Request(url, headers=HEADERS)
     html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
-    for t in pd.read_html(io.StringIO(html)):
+    # keep_default_na=False: National Bank of Canada's ticker "NA" must stay text.
+    for t in pd.read_html(io.StringIO(html), keep_default_na=False):
         cols = [str(c) for c in t.columns]
         if col in cols and len(t) >= 25:
             t.columns = cols
@@ -41,6 +42,8 @@ def main():
         name_col = ncol if ncol in t.columns else t.columns[0]
         members = []
         for tick, comp in zip(t[tcol], t[name_col]):
+            if not str(tick).strip() or not str(comp).strip():
+                continue  # empty row
             tick = str(tick).strip().split()[0]
             tick = tick.replace(".", "-") if not suffix else tick.replace(".", "-") + suffix
             members.append([tick, str(comp).strip()])
