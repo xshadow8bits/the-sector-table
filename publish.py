@@ -10,6 +10,7 @@ Settings come from environment variables (GitHub Secrets in the workflow):
   IMAGE_BASE_URL   Public web address of the repository files, ending in "/"
   GRAPH_VERSION    Optional. Default v27.0 (the version the Graph API Explorer showed on 2026-12-13)
 """
+import datetime as dt
 import json
 import os
 import time
@@ -190,7 +191,10 @@ def youtube_short(url, caption, privacy="public"):
 
 # ----------------------------------------------------------------------- Threads
 # Secret: THREADS_TOKEN, a long-lived Threads user token (60 days) from the Meta app's
-# Threads "User Token Generator". Each run renews it (th_refresh_token).
+# Threads "User Token Generator". Renewing it returns a NEW token string (checked
+# 2026-12-18), so the saved secret still expires: make a new token before day 60,
+# update the secret and change THREADS_TOKEN_MADE.
+THREADS_TOKEN_MADE = "2026-12-18"
 THREADS = "https://graph.threads.net/v1.0"
 THREADS_MAX_TEXT = 500  # Threads posts allow at most 500 characters
 
@@ -213,21 +217,10 @@ def _th(method, path, params, token=None):
         raise PublishError(f"Threads {method} {path} failed: {e.code} {body}") from None
 
 
-def threads_refresh():
-    """Renews the token for another 60 days. Returns the days left, or None if unknown.
-    Not verified: whether Meta returns the same token string. If it returns a new one,
-    the run prints a warning so the owner can update the THREADS_TOKEN secret."""
-    try:
-        got = _th("GET", "https://graph.threads.net/refresh_access_token",
-                  {"grant_type": "th_refresh_token"})
-    except PublishError as e:
-        print(f"::warning::Threads token not renewed: {e}")
-        return None
-    if got.get("access_token") and got["access_token"] != os.environ["THREADS_TOKEN"]:
-        print("::warning::Meta returned a new Threads token. Make a new one in the Meta app "
-              "and update the THREADS_TOKEN secret within 60 days.")
-    secs = got.get("expires_in")
-    return round(secs / 86400) if secs else None
+def threads_days_left():
+    """Days until the token expires (60 days after THREADS_TOKEN_MADE)."""
+    made = dt.date.fromisoformat(THREADS_TOKEN_MADE)
+    return 60 - (dt.date.today() - made).days
 
 
 def _short(caption):
@@ -268,9 +261,9 @@ def threads_post(urls, caption, video=False):
 
 def threads_check():
     me = _th("GET", "me", {"fields": "id,username"})
-    days = threads_refresh()
+    days = threads_days_left()
     return [f"Threads account: @{me.get('username')} ({me.get('id')})",
-            f"Threads token renewed: {days} days left" if days else "Threads token: OK"]
+            f"Threads token: {days} days left"]
 
 
 def targets(kinds):
