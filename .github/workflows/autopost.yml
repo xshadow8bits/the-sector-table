@@ -40,6 +40,14 @@ jobs:
           sudo apt-get install -y -qq fonts-ibm-plex
           pip install -q -r requirements.txt
 
+      - name: Install the 3D renderer (three.js in headless Chrome)
+        if: inputs.mode != 'check' && inputs.mode != 'youtube_test'
+        continue-on-error: true  # without it the posts use the flat glass look
+        working-directory: studio
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --loglevel=error
+          node node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+
       - name: Test the Meta keys (check mode only)
         if: inputs.mode == 'check'
         env:
@@ -60,7 +68,8 @@ jobs:
 
       - name: Build the posts that are due
         if: inputs.mode != 'check' && inputs.mode != 'youtube_test'
-        env:  # only so the script knows which platforms are connected
+        env:  # SOFT_GL: GitHub's server has no graphics card. The rest: which platforms are connected
+          SOFT_GL: "1"
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

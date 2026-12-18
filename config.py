@@ -4,7 +4,7 @@ BRAND = {
     "name": "The Sector Table",
     "letter": "T",            # letter in the small logo square
     "handle": "@thesectortable",
-    "theme": "glass",         # "glass" (frosted panels on a lit backdrop), "paper" or "dark"
+    "theme": "glass3d",       # "glass3d" (3D glass tubes, studio/), "glass" (frosted panels on a lit backdrop), "paper" or "dark"
 }
 
 # The daily market weather post: "glass" (frosted cards, one per sector) or "theme"

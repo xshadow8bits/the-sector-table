@@ -1,0 +1,11 @@
+// node studio/render.mjs jobs.json   ([{spec, out}]): renders every post in one browser. Local files only.
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { chromium } from 'playwright-core';
+const HERE = path.dirname(fileURLToPath(import.meta.url)), jobs = JSON.parse(fs.readFileSync(process.argv[2])), TY = { '.js': 'text/javascript', '.html': 'text/html', '.ttf': 'font/ttf' };
+const sv = http.createServer((q, r) => { const f = path.resolve(HERE, '.' + decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(HERE + path.sep)) { r.writeHead(403); return r.end(); } fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': TY[path.extname(f)] || 'application/octet-stream' }); r.end(d || ''); }); });
+await new Promise(r => sv.listen(0, '127.0.0.1', r)); const soft = process.env.SOFT_GL === '1';
+const b = await chromium.launch({ args: soft ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : ['--enable-gpu', '--ignore-gpu-blocklist'] }); let bad = 0;
+const one = async j => { const p = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: +(process.env.SCALE || 2) }), errs = [], t = Date.now(); p.on('pageerror', e => errs.push(e.message)); await p.addInitScript(s => { window.SPEC = s; }, j.spec);
+  try { await p.goto(`http://127.0.0.1:${sv.address().port}/scene.html`); await Promise.race([p.waitForFunction(() => window.DONE, null, { timeout: 120000 }), new Promise((_, n) => { const i = setInterval(() => errs.length && (clearInterval(i), n(new Error(errs[0]))), 200); p.on('close', () => clearInterval(i)); })]);
+    const over = await p.evaluate(() => [...document.querySelectorAll('.t')].map(e => [e.textContent.slice(0, 24), e.getBoundingClientRect(), e.style.textAlign]).filter(([, r, c]) => !c && (r.right > 1062 || r.left < 18 || r.bottom > 1340)).map(x => x[0]));
+    await p.screenshot({ path: j.out, animations: 'disabled' }); console.log(`${path.basename(j.out)} ${Date.now() - t} ms${over.length ? ' OUTSIDE: ' + over.join(' | ') : ''}`); } catch (e) { bad++; console.error(`RENDER FAILED ${path.basename(j.out)}: ${e.message}`); } await p.close(); };
+for (let i = 0; i < jobs.length; i += 3) await Promise.all(jobs.slice(i, i + 3).map(one)); await b.close(); sv.close(); process.exit(bad ? 1 : 0);

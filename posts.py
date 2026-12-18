@@ -11,10 +11,13 @@ from pathlib import Path
 import charts as C
 import config as cfg
 import glass as G
+import glass3d
 import yearly
 from market_data import DataError, close_on_or_before, high_52w, year_start_close
 
-T = G.THEME if cfg.BRAND["theme"] == "glass" else C.THEMES[cfg.BRAND["theme"]]
+T = G.THEME if cfg.BRAND["theme"].startswith("glass") else C.THEMES[cfg.BRAND["theme"]]
+# The module that draws the pictures: glass3d (3D glass) or charts (flat, also the fallback).
+V = glass3d if cfg.BRAND["theme"] == "glass3d" else C
 
 
 def label(day):
@@ -50,7 +53,7 @@ def caption(lines):
 
 
 def new_post(series_name, day, title, deck):
-    return C.Post(T, cfg.BRAND, series_name, label(day), day.isocalendar()[1], title, deck)
+    return V.Post(T, cfg.BRAND, series_name, label(day), day.isocalendar()[1], title, deck)
 
 
 def _last(prices, ticker, day):
@@ -83,7 +86,10 @@ def weather(prices, day, out):
              else "No sunshine on Wall Street today")
     deck = f"S&P 500 {C.pct(mkt['value'])} today. {n_up} of {len(secs)} sectors went up."
     path = out / f"weather_{day}.png"
-    if cfg.WEATHER_STYLE == "glass":
+    if V is glass3d:
+        p = new_post("Market weather", day, title, deck)
+        V.weather_map(p, [mkt] + secs, path)
+    elif cfg.WEATHER_STYLE == "glass":
         p = C.Post(G.THEME, cfg.BRAND, "Market weather", label(day), day.isocalendar()[1],
                    title, deck)
         G.weather_map(p, [mkt] + secs, path)
@@ -133,7 +139,7 @@ def league(prices, day, out):
     title = f"{leader['name']} leads {day.year}"
     p = new_post("Sector league", day, title, deck)
     path = out / f"league_{day}.png"
-    C.league_table(p, rows, label(rows[0]["wk_day"]), path)
+    V.league_table(p, rows, label(rows[0]["wk_day"]), path)
     cap = caption([
         f"The sector league table, week {day.isocalendar()[1]}. Ranked by price change since Jan 1.",
         "",
@@ -164,7 +170,7 @@ def scoreboard(prices, day, out):
     deck = f"$1,000 put in on Jan 1. What it is worth on {label(day)}."
     p = new_post("The $1,000 scoreboard", day, title, deck)
     path = out / f"scoreboard_{day}.png"
-    C.scoreboard(p, items, focus, label(dt.date(day.year - 1, 12, 31)), label(day), path)
+    V.scoreboard(p, items, focus, label(dt.date(day.year - 1, 12, 31)), label(day), path)
     cap = caption([
         f"If you put $1,000 in each of these on Jan 1, {day.year}:",
         "",
@@ -189,7 +195,7 @@ def cart(prices, day, out):
             f"{worst['name']} is last.")
     p = new_post("Shopping cart index", day, title, deck)
     path = out / f"cart_{day}.png"
-    C.shopping_cart(p, rows, path)
+    V.shopping_cart(p, rows, path)
     cap = caption([
         "The shopping cart index: brands you buy from, and how their stocks did since Jan 1.",
         "",
@@ -220,7 +226,7 @@ def distance(prices, day, out):
     deck = f"{far['name']} is {C.pct(far['value'])[1:]} below its 52-week high."
     p = new_post("Distance from the top", day, title, deck)
     path = out / f"distance_{day}.png"
-    C.distance_from_top(p, rows, path)
+    V.distance_from_top(p, rows, path)
     cap = caption([
         "How far is each sector below its highest close of the last 52 weeks?",
         "",
@@ -254,7 +260,7 @@ def squares(prices, day, out):
                else "Even a down year has many up days."))
     p = new_post("The year in squares", day, title, deck)
     path = out / f"squares_{day}.png"
-    C.year_squares(p, rows, path)
+    V.year_squares(p, rows, path)
     cap = caption([
         f"Every trading day of {day.year} so far, one square each.",
         "",
@@ -284,7 +290,7 @@ def podium(prices, day, out):
     deck = f"{n_up} of {len(rows)} large US companies rose. {downs[0]['name']} fell the most."
     p = new_post("Podium of the day", day, title, deck)
     path = out / f"podium_{day}.png"
-    C.podium(p, ups, downs, n_up, len(rows), path)
+    V.podium(p, ups, downs, n_up, len(rows), path)
     cap = caption([
         f"Podium of the day, {label(day)}. 50 large US companies.",
         "",
@@ -335,7 +341,7 @@ def everything(prices, day, out):
     deck = "Stocks, bonds, gold, oil, Bitcoin and the dollar in one look."
     p = new_post("The everything board", day, title, deck)
     path = out / f"everything_{day}.png"
-    C.everything(p, tiles, path)
+    V.everything(p, tiles, path)
     cap = caption([f"The everything board, {label(day)}.", "",
                    *[f"{x['name']}: {x['value_text']} ({x['change_text']})" for x in tiles]])
     return [path], cap
@@ -356,7 +362,7 @@ def mood(prices, day, out):
     deck = f"The fear index is at {v:.1f}, {direction} {week:.1f} a week ago."
     p = new_post("Mood meter", day, title, deck)
     path = out / f"mood_{day}.png"
-    C.mood(p, v, week, min(year), max(year), [c for _, c in s[-63:]], path)
+    V.mood(p, v, week, min(year), max(year), [c for _, c in s[-63:]], path)
     cap = caption([
         f"Mood meter, {label(day)}: {zone}.",
         "",
@@ -407,7 +413,7 @@ def streak(prices, day, out):
     deck = (f"Longest streaks in {day.year}: {best_up[2]} days up, {best_dn[2]} days down.")
     p = new_post("Streak counter", day, title, deck)
     path = out / f"streak_{day}.png"
-    C.streak(p, n, up, last, {"n": best_up[2], "dates": _span(best_up)},
+    V.streak(p, n, up, last, {"n": best_up[2], "dates": _span(best_up)},
              {"n": best_dn[2], "dates": _span(best_dn)}, path)
     cap = caption([
         f"Streak counter, {label(day)}.",
@@ -443,7 +449,7 @@ def season(prices, day, out, n_years=30):
     deck = f"Average {name} since {years[0][0]}: {C.pct(avg)}. This {name} so far: {C.pct(so_far)}."
     p = new_post("Is this month usually good?", day, title, deck)
     path = out / f"season_{day}.png"
-    C.season(p, years, avg, n_up, so_far, name, path)
+    V.season(p, years, avg, n_up, so_far, name, path)
     cap = caption([
         f"Is {name} usually good for stocks?",
         "",
@@ -520,7 +526,7 @@ def top25(prices, day, out, key):
         deck += f" {best['name']} climbed {best['move']} place{'s' if best['move'] > 1 else ''}."
     p = new_post(f"{name} top 25", day, title, deck)
     path = out / f"top25_{key}_{day}.png"
-    C.top25(p, rows, path)
+    V.top25(p, rows, path)
     lines = [f"The top 25 stocks of the {name} so far in {day.year}, at the close on "
              f"{day:%b} {day.day}. Ranked by price change since Jan 1.", ""]
     lines += [f"{r['rank']}. {r['name']} {C.pct(r['ytd'])}" for r in rows[:10]]
@@ -551,7 +557,16 @@ def build(job, prices, day, out_dir):
     if yearly.is_video_job(job):  # period video: gets its own prices for every index member
         files, lines = yearly.build(job, day, out)
         return files, caption(lines)
-    images, cap = BUILDERS[job](prices, day, out)
+    global V
+    try:
+        images, cap = BUILDERS[job](prices, day, out)
+    except glass3d.RenderError as e:  # never lose a post: draw it with the flat glass look
+        print(f"::warning::{job}: 3D picture failed, flat glass used. {e}", flush=True)
+        V, keep = C, V
+        try:
+            images, cap = BUILDERS[job](prices, day, out)
+        finally:
+            V = keep
     return [_to_jpeg(p) if p.suffix == ".png" else p for p in images], cap
 
 

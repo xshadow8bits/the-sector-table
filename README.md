@@ -142,3 +142,10 @@ Jobs: `weather`, `league`, `scoreboard`, `cart`, `distance`, `squares`.
 - X and TikTok are not included yet. X charges for its posting API.
   TikTok must approve an app before it can post publicly.
 - Stories use the same 4:5 image as the feed post. Instagram adds space above and below it.
+
+## The 3D glass look
+
+`config.py` BRAND theme `glass3d` draws the daily posts with `glass3d.py` (data) and `studio/` (three.js in
+headless Chrome). Set up once: `cd studio && npm ci --ignore-scripts && node node_modules/playwright-core/cli.js install chromium-headless-shell`.
+If a 3D picture fails, the post uses the flat glass look and the run shows a warning. Theme `glass` switches back.
+Font: Inter Tight (SIL Open Font License, `studio/fonts/OFL.txt`).
