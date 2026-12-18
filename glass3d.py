@@ -119,7 +119,7 @@ def shopping_cart(p, rows, path):
 def distance_from_top(p, rows, path):
     scale = max(0.1, max(-r["value"] for r in rows) * 1.25)
     _draw(p, path, "rows", [f"A full tube = at the 52-week high. An empty tube = {scale * 100:.0f}% below it.", ADVICE],
-          level=True, max=1, vw=124,
+          level=True, max=1,
           rows=[{"n": SHORT.get(r["name"], r["name"]), "v": max(0.01, 1 + r["value"] / scale),
                  "t": "At high" if r["value"] > -0.0005 else pct(r["value"]), "hot": r["hot"]} for r in rows])
 
