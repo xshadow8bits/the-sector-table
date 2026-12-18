@@ -10,6 +10,7 @@ import calendar
 import datetime as dt
 import io
 import json
+import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -157,7 +158,31 @@ def top_stocks(index, day, start):
     return scored[:TOP_N]
 
 
+# Full names (start of the official name) -> the name people know.
+KNOWN_AS = {
+    "Amazon.Com": "Amazon", "UNITEDHEALTH": "UnitedHealth", "VISA": "Visa",
+    "International Business Machines": "IBM", "Hewlett Packard Enterprise": "HP Enterprise",
+    "Intercontinental Exchange": "ICE", "Automatic Data Processing": "ADP",
+    "International Flavors": "IFF", "Fidelity National Information": "FIS",
+    "Packaging Corporation of America": "Packaging Corp",
+    "Power Corporation of Canada": "Power Corp", "Lilly (Eli)": "Eli Lilly",
+    "Canadian Imperial Bank": "CIBC", "Canadian National Railway": "CN Rail",
+    "Canadian Pacific Kansas": "CPKC", "Public Service Enterprise": "PSEG",
+    "Space Exploration Technologies": "SpaceX", "Seagate Technology": "Seagate",
+    "Fox Corporation": "Fox", "News Corp": "News Corp",
+    "Brookfield Infrastructure": "Brookfield Infra", "Brookfield Asset": "Brookfield Asset",
+}
+SHARE_WORDS = re.compile(r",? \(?(American Depositary|Ordinary Share|Common Share|Common Stock|"
+                         r"Class [A-C]\b|N\.V\.|NV\b|PLC\b|plc\b|L\.P\.).*$")
+
+
 def short_name(name):
+    for start, known in KNOWN_AS.items():
+        if name.lower().startswith(start.lower()):
+            return known
+    name = SHARE_WORDS.sub("", name)
+    if name.startswith("The "):
+        name = name[4:]
     name = name.split(" Common Stock")[0]
     for cut in [" Corporation", " Corp.", " Corp", " Incorporated", ", Inc.", " Inc.", " Inc",
                 " Limited", " Ltd.", " Ltd", " plc", " Company", " Co.", " Holdings",

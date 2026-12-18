@@ -514,7 +514,7 @@ def top25(prices, day, out, key):
     new = [r for r in rows if r["move"] is None]
     dropped = [t for t, r in rank_prev.items() if r <= 25 and rank_now.get(t, 99) > 25]
     lead = rows[0]
-    title = f"The {name}'s top 25 of {day.year}"
+    title = f"The {'Dow' if key == 'dow' else name}'s top 25 of {day.year}"
     deck = f"{lead['name']} leads at {C.pct(lead['ytd'])}."
     if best and best["move"] > 0:
         deck += f" {best['name']} climbed {best['move']} place{'s' if best['move'] > 1 else ''}."
