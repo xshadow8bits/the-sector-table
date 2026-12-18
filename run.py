@@ -167,6 +167,8 @@ def cmd_check(argv):
         sys.exit(f"Missing GitHub secrets: {', '.join(missing)}")
     try:
         print("\n".join(publish.check()))
+        if publish.threads_ready():
+            print("\n".join(publish.threads_check()))
     except publish.PublishError as e:
         sys.exit(f"CHECK FAILED: {e}")
 

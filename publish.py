@@ -188,17 +188,106 @@ def youtube_short(url, caption, privacy="public"):
                            ) from None
 
 
+# ----------------------------------------------------------------------- Threads
+# Secret: THREADS_TOKEN, a long-lived Threads user token (60 days) from the Meta app's
+# Threads "User Token Generator". Each run renews it (th_refresh_token).
+THREADS = "https://graph.threads.net/v1.0"
+THREADS_MAX_TEXT = 500  # Threads posts allow at most 500 characters
+
+
+def threads_ready():
+    return bool(os.environ.get("THREADS_TOKEN"))
+
+
+def _th(method, path, params, token=None):
+    token = token or os.environ["THREADS_TOKEN"]
+    data = urllib.parse.urlencode({**params, "access_token": token})
+    url = f"{THREADS}/{path}" if not path.startswith("http") else path
+    req = (urllib.request.Request(f"{url}?{data}") if method == "GET"
+           else urllib.request.Request(url, data=data.encode(), method="POST"))
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace").replace(token, "***")
+        raise PublishError(f"Threads {method} {path} failed: {e.code} {body}") from None
+
+
+def threads_refresh():
+    """Renews the token for another 60 days. Returns the days left, or None if unknown.
+    Not verified: whether Meta returns the same token string. If it returns a new one,
+    the run prints a warning so the owner can update the THREADS_TOKEN secret."""
+    try:
+        got = _th("GET", "https://graph.threads.net/refresh_access_token",
+                  {"grant_type": "th_refresh_token"})
+    except PublishError as e:
+        print(f"::warning::Threads token not renewed: {e}")
+        return None
+    if got.get("access_token") and got["access_token"] != os.environ["THREADS_TOKEN"]:
+        print("::warning::Meta returned a new Threads token. Make a new one in the Meta app "
+              "and update the THREADS_TOKEN secret within 60 days.")
+    secs = got.get("expires_in")
+    return round(secs / 86400) if secs else None
+
+
+def _short(caption):
+    if len(caption) <= THREADS_MAX_TEXT:
+        return caption
+    cut = caption[:THREADS_MAX_TEXT - 40].rsplit("\n", 1)[0]
+    return cut + "\n\nFull list: @thesectortable on Instagram"
+
+
+def _th_wait(cid, timeout=300):
+    end = time.time() + timeout
+    while time.time() < end:
+        st = _th("GET", cid, {"fields": "status,error_message"})
+        if st.get("status") == "FINISHED":
+            return
+        if st.get("status") in ("ERROR", "EXPIRED"):
+            raise PublishError(f"Threads could not process {cid}: {st}")
+        time.sleep(5)
+    raise PublishError(f"Threads container {cid} was not ready after {timeout} s")
+
+
+def threads_post(urls, caption, video=False):
+    text = _short(caption)
+    kind = "VIDEO" if video else "IMAGE"
+    key = "video_url" if video else "image_url"
+    if len(urls) == 1:
+        cid = _th("POST", "me/threads", {"media_type": kind, key: urls[0], "text": text})["id"]
+    else:
+        kids = [_th("POST", "me/threads", {"media_type": kind, key: u,
+                                           "is_carousel_item": "true"})["id"] for u in urls]
+        for k in kids:
+            _th_wait(k)
+        cid = _th("POST", "me/threads", {"media_type": "CAROUSEL",
+                                         "children": ",".join(kids), "text": text})["id"]
+    _th_wait(cid, 600 if video else 300)
+    return _th("POST", "me/threads_publish", {"creation_id": cid})["id"]
+
+
+def threads_check():
+    me = _th("GET", "me", {"fields": "id,username"})
+    days = threads_refresh()
+    return [f"Threads account: @{me.get('username')} ({me.get('id')})",
+            f"Threads token renewed: {days} days left" if days else "Threads token: OK"]
+
+
 def targets(kinds):
     """Which platform posts one schedule entry makes."""
     out = []
     if "feed" in kinds:
         out += ["instagram_feed", "facebook"]
+        if threads_ready():
+            out.append("threads")
     if "story" in kinds:
         out.append("instagram_story")
     if "reel" in kinds:
         out += ["instagram_reel", "facebook_video"]
         if youtube_ready():
             out.append("youtube_short")
+        if threads_ready():
+            out.append("threads_video")
     return out
 
 
@@ -215,4 +304,8 @@ def send(target, urls, caption):
         return facebook_video(urls[0], caption)
     if target == "youtube_short":
         return youtube_short(urls[0], caption)
+    if target == "threads":
+        return threads_post(urls, caption)
+    if target == "threads_video":
+        return threads_post(urls[:1], caption, video=True)
     raise ValueError(target)
