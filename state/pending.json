@@ -1,1 +1,13 @@
-{}
+{
+  "2026-12-18:weather": {
+    "caption": "Market weather for Friday, Dec 18, 2026.\n\nSunniest: Media and telecom +2.6% (Sunny)\nStormiest: Health care +0.1% (Cloudy)\nWhole market (S&P 500): +1.1%\n\n11 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-18/weather_2026-12-18.jpg"
+    ],
+    "job": "weather",
+    "kind": [
+      "feed",
+      "story"
+    ]
+  }
+}
