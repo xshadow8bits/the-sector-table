@@ -30,6 +30,10 @@ def tickers_for(job):
     if job.startswith("top25_"):
         key = job[len("top25_"):]
         return [t for t, _ in index_members(key)[1]] + [cfg.INDEXES[key][1]]
+    if job == "list":
+        return [t for k in cfg.INDEXES for t in tickers_for(f"top25_{k}")]
+    if job in cfg.SLOTS:  # every chart that can end up in this slot
+        return [t for pair in cfg.WEEKDAY_CHARTS for j in pair for t in tickers_for(j)]
     sectors = [t for _, t in cfg.SECTORS]
     return {
         "weather": sectors + [cfg.MARKET[1]],

@@ -6,16 +6,22 @@ captions, and posts to Instagram and a Facebook Page.
 
 ## Posting plan (New York time, US market days only)
 
-| Day | 4:30 PM ET | 5:30 PM ET | 7:00 PM ET |
-|---|---|---|---|
-| Monday | Market weather (feed + story) | The everything board | Distance from the top |
-| Tuesday | Market weather (feed + story) | Podium of the day | Shopping cart index |
-| Wednesday | Market weather (feed + story) | Mood meter | The $1,000 scoreboard |
-| Thursday | Market weather (feed + story) | Streak counter | The year in squares |
-| Friday | Market weather (feed + story) | Is this month usually good? | Sector league table |
+4 posts a day, all built at about 4:32 PM ET for review on the schedule page:
 
-Every market day at 6:15 PM ET: 4 posts, the top 25 stocks of the year in the S&P 500,
-Nasdaq-100, Dow Jones and TSX 60, with each stock's rank change since the previous day.
+| Time | Post |
+|---|---|
+| 5:00 PM ET | Market weather (feed + story) |
+| 5:45 PM ET | Chart of the day: the most unusual chart, picked by `choose.py` |
+| 6:15 PM ET | One top-25 list: S&P 500, Nasdaq-100, Dow, TSX 60; Friday: the ranking that moved the most |
+| 7:00 PM ET | Weekday chart (below) |
+
+| Day | Weekday charts (they take turns, week by week) |
+|---|---|
+| Monday | Everything board, Distance from the top |
+| Tuesday | Podium of the day, Shopping cart index |
+| Wednesday | Mood meter, The $1,000 scoreboard |
+| Thursday | Streak counter, The year in squares |
+| Friday | Is this month usually good?, Sector league table |
 
 cron-job.org starts the workflow at 4:32, 4:50, 5:32, 5:50, 6:17, 6:35, 7:02 and 7:20 PM ET.
 

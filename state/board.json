@@ -1,1 +1,367 @@
-{"updated": "2026-12-18T20:31-05:00", "live": true, "build_at": "16:30", "items": [{"key": "2026-12-18:weather", "date": "2026-12-18", "time": "17:00", "name": "Market weather", "what": "How each sector did today", "status": "missed", "images": ["posts/2026-12-18/weather_2026-12-18.jpg"], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-18:season", "date": "2026-12-18", "time": "17:45", "name": "Is this month usually good?", "what": "30 years of this month", "status": "posted", "images": ["posts/2026-12-18/season_2026-12-18.jpg"], "caption": "", "links": {"facebook": null, "instagram_feed": null, "threads": null}, "notes": []}, {"key": "2026-12-18:top25_sp500", "date": "2026-12-18", "time": "18:15", "name": "S&P 500 top 25", "what": "The best stocks of the year", "status": "posted", "images": ["posts/2026-12-18/top25_sp500_2026-12-18.jpg"], "caption": "", "links": {"facebook": null, "instagram_feed": null, "threads": null}, "notes": []}, {"key": "2026-12-18:top25_nasdaq", "date": "2026-12-18", "time": "18:15", "name": "Nasdaq-100 top 25", "what": "The best stocks of the year", "status": "posted", "images": ["posts/2026-12-18/top25_nasdaq_2026-12-18.jpg"], "caption": "", "links": {"facebook": null, "instagram_feed": null, "threads": null}, "notes": []}, {"key": "2026-12-18:top25_dow", "date": "2026-12-18", "time": "18:15", "name": "Dow top 25", "what": "The best stocks of the year", "status": "posted", "images": ["posts/2026-12-18/top25_dow_2026-12-18.jpg"], "caption": "", "links": {"facebook": null, "instagram_feed": null, "threads": null}, "notes": []}, {"key": "2026-12-18:top25_tsx", "date": "2026-12-18", "time": "18:15", "name": "TSX 60 top 25", "what": "The best Canadian stocks of the year", "status": "posted", "images": ["posts/2026-12-18/top25_tsx_2026-12-18.jpg"], "caption": "", "links": {"facebook": null, "instagram_feed": null, "threads": null}, "notes": []}, {"key": "2026-12-18:league", "date": "2026-12-18", "time": "19:00", "name": "Sector league", "what": "Sectors ranked since Jan 1", "status": "posted", "images": ["posts/2026-12-18/league_2026-12-18.jpg"], "caption": "", "links": {"facebook": null, "instagram_feed": null, "threads": null}, "notes": []}, {"key": "2026-12-21:weather", "date": "2026-12-21", "time": "17:00", "name": "Market weather", "what": "How each sector did today", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-21:everything", "date": "2026-12-21", "time": "17:45", "name": "Everything board", "what": "Stocks, gold, oil, Bitcoin and the dollar", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-21:top25_sp500", "date": "2026-12-21", "time": "18:15", "name": "S&P 500 top 25", "what": "The best stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-21:top25_nasdaq", "date": "2026-12-21", "time": "18:15", "name": "Nasdaq-100 top 25", "what": "The best stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-21:top25_dow", "date": "2026-12-21", "time": "18:15", "name": "Dow top 25", "what": "The best stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-21:top25_tsx", "date": "2026-12-21", "time": "18:15", "name": "TSX 60 top 25", "what": "The best Canadian stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-21:distance", "date": "2026-12-21", "time": "19:00", "name": "Distance from the top", "what": "How far each sector is below its high", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-22:weather", "date": "2026-12-22", "time": "17:00", "name": "Market weather", "what": "How each sector did today", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-22:podium", "date": "2026-12-22", "time": "17:45", "name": "Podium of the day", "what": "The biggest gains and drops", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-22:top25_sp500", "date": "2026-12-22", "time": "18:15", "name": "S&P 500 top 25", "what": "The best stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-22:top25_nasdaq", "date": "2026-12-22", "time": "18:15", "name": "Nasdaq-100 top 25", "what": "The best stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-22:top25_dow", "date": "2026-12-22", "time": "18:15", "name": "Dow top 25", "what": "The best stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-22:top25_tsx", "date": "2026-12-22", "time": "18:15", "name": "TSX 60 top 25", "what": "The best Canadian stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-22:cart", "date": "2026-12-22", "time": "19:00", "name": "Shopping cart index", "what": "10 brands you buy from", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-23:weather", "date": "2026-12-23", "time": "17:00", "name": "Market weather", "what": "How each sector did today", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-23:mood", "date": "2026-12-23", "time": "17:45", "name": "Mood meter", "what": "How nervous Wall Street is", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-23:top25_sp500", "date": "2026-12-23", "time": "18:15", "name": "S&P 500 top 25", "what": "The best stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-23:top25_nasdaq", "date": "2026-12-23", "time": "18:15", "name": "Nasdaq-100 top 25", "what": "The best stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-23:top25_dow", "date": "2026-12-23", "time": "18:15", "name": "Dow top 25", "what": "The best stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-23:top25_tsx", "date": "2026-12-23", "time": "18:15", "name": "TSX 60 top 25", "what": "The best Canadian stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-23:scoreboard", "date": "2026-12-23", "time": "19:00", "name": "The $1,000 scoreboard", "what": "What $1,000 from Jan 1 is worth", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-24:weather", "date": "2026-12-24", "time": "17:00", "name": "Market weather", "what": "How each sector did today", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-24:streak", "date": "2026-12-24", "time": "17:45", "name": "Streak counter", "what": "Days up or down in a row", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-24:top25_sp500", "date": "2026-12-24", "time": "18:15", "name": "S&P 500 top 25", "what": "The best stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-24:top25_nasdaq", "date": "2026-12-24", "time": "18:15", "name": "Nasdaq-100 top 25", "what": "The best stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-24:top25_dow", "date": "2026-12-24", "time": "18:15", "name": "Dow top 25", "what": "The best stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-24:top25_tsx", "date": "2026-12-24", "time": "18:15", "name": "TSX 60 top 25", "what": "The best Canadian stocks of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}, {"key": "2026-12-24:squares", "date": "2026-12-24", "time": "19:00", "name": "The year in squares", "what": "Every trading day of the year", "status": "planned", "images": [], "caption": "", "links": {}, "notes": []}]}
+{
+  "build_at": "16:30",
+  "items": [
+    {
+      "caption": "",
+      "date": "2026-12-18",
+      "images": [
+        "posts/2026-12-18/weather_2026-12-18.jpg"
+      ],
+      "key": "2026-12-18:weather",
+      "links": {},
+      "name": "Market weather",
+      "notes": [],
+      "slot": "",
+      "status": "missed",
+      "time": "17:00",
+      "what": "How each sector did today",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-18",
+      "images": [
+        "posts/2026-12-18/season_2026-12-18.jpg"
+      ],
+      "key": "2026-12-18:season",
+      "links": {
+        "facebook": null,
+        "instagram_feed": null,
+        "threads": null
+      },
+      "name": "Is this month usually good?",
+      "notes": [],
+      "slot": "",
+      "status": "posted",
+      "time": "18:36",
+      "what": "30 years of this month",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-18",
+      "images": [
+        "posts/2026-12-18/top25_dow_2026-12-18.jpg"
+      ],
+      "key": "2026-12-18:top25_dow",
+      "links": {
+        "facebook": null,
+        "instagram_feed": null,
+        "threads": null
+      },
+      "name": "Dow top 25",
+      "notes": [],
+      "slot": "",
+      "status": "posted",
+      "time": "18:37",
+      "what": "The best stocks of the year",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-18",
+      "images": [
+        "posts/2026-12-18/top25_nasdaq_2026-12-18.jpg"
+      ],
+      "key": "2026-12-18:top25_nasdaq",
+      "links": {
+        "facebook": null,
+        "instagram_feed": null,
+        "threads": null
+      },
+      "name": "Nasdaq-100 top 25",
+      "notes": [],
+      "slot": "",
+      "status": "posted",
+      "time": "18:37",
+      "what": "The best stocks of the year",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-18",
+      "images": [
+        "posts/2026-12-18/top25_sp500_2026-12-18.jpg"
+      ],
+      "key": "2026-12-18:top25_sp500",
+      "links": {
+        "facebook": null,
+        "instagram_feed": null,
+        "threads": null
+      },
+      "name": "S&P 500 top 25",
+      "notes": [],
+      "slot": "",
+      "status": "posted",
+      "time": "18:38",
+      "what": "The best stocks of the year",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-18",
+      "images": [
+        "posts/2026-12-18/top25_tsx_2026-12-18.jpg"
+      ],
+      "key": "2026-12-18:top25_tsx",
+      "links": {
+        "facebook": null,
+        "instagram_feed": null,
+        "threads": null
+      },
+      "name": "TSX 60 top 25",
+      "notes": [],
+      "slot": "",
+      "status": "posted",
+      "time": "18:38",
+      "what": "The best Canadian stocks of the year",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-18",
+      "images": [
+        "posts/2026-12-18/league_2026-12-18.jpg"
+      ],
+      "key": "2026-12-18:league",
+      "links": {
+        "facebook": null,
+        "instagram_feed": null,
+        "threads": null
+      },
+      "name": "Sector league",
+      "notes": [],
+      "slot": "",
+      "status": "posted",
+      "time": "19:21",
+      "what": "Sectors ranked since Jan 1",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-21",
+      "images": [],
+      "key": "2026-12-21:weather",
+      "links": {},
+      "name": "Market weather",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:00",
+      "what": "How each sector did today",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-21",
+      "images": [],
+      "key": "2026-12-21:pick",
+      "links": {},
+      "name": "Chart of the day",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:45",
+      "what": "The script picks the most unusual chart after the close",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-21",
+      "images": [],
+      "key": "2026-12-21:list",
+      "links": {},
+      "name": "S&P 500 top 25",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "18:15",
+      "what": "The best stocks of the year",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-21",
+      "images": [],
+      "key": "2026-12-21:daily",
+      "links": {},
+      "name": "Distance from the top",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "19:00",
+      "what": "How far each sector is below its high",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-22",
+      "images": [],
+      "key": "2026-12-22:weather",
+      "links": {},
+      "name": "Market weather",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:00",
+      "what": "How each sector did today",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-22",
+      "images": [],
+      "key": "2026-12-22:pick",
+      "links": {},
+      "name": "Chart of the day",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:45",
+      "what": "The script picks the most unusual chart after the close",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-22",
+      "images": [],
+      "key": "2026-12-22:list",
+      "links": {},
+      "name": "Nasdaq-100 top 25",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "18:15",
+      "what": "The best stocks of the year",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-22",
+      "images": [],
+      "key": "2026-12-22:daily",
+      "links": {},
+      "name": "Shopping cart index",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "19:00",
+      "what": "10 brands you buy from",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-23",
+      "images": [],
+      "key": "2026-12-23:weather",
+      "links": {},
+      "name": "Market weather",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:00",
+      "what": "How each sector did today",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-23",
+      "images": [],
+      "key": "2026-12-23:pick",
+      "links": {},
+      "name": "Chart of the day",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:45",
+      "what": "The script picks the most unusual chart after the close",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-23",
+      "images": [],
+      "key": "2026-12-23:list",
+      "links": {},
+      "name": "Dow top 25",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "18:15",
+      "what": "The best stocks of the year",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-23",
+      "images": [],
+      "key": "2026-12-23:daily",
+      "links": {},
+      "name": "The $1,000 scoreboard",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "19:00",
+      "what": "What $1,000 from Jan 1 is worth",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-24",
+      "images": [],
+      "key": "2026-12-24:weather",
+      "links": {},
+      "name": "Market weather",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:00",
+      "what": "How each sector did today",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-24",
+      "images": [],
+      "key": "2026-12-24:pick",
+      "links": {},
+      "name": "Chart of the day",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:45",
+      "what": "The script picks the most unusual chart after the close",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-24",
+      "images": [],
+      "key": "2026-12-24:list",
+      "links": {},
+      "name": "TSX 60 top 25",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "18:15",
+      "what": "The best Canadian stocks of the year",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2026-12-24",
+      "images": [],
+      "key": "2026-12-24:daily",
+      "links": {},
+      "name": "The year in squares",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "19:00",
+      "what": "Every trading day of the year",
+      "why": ""
+    }
+  ],
+  "live": true,
+  "updated": "2026-12-18T21:13-05:00"
+}

@@ -14,6 +14,7 @@ import os
 import re
 import urllib.request
 
+import choose
 import config as cfg
 import yearly
 
@@ -72,14 +73,18 @@ def _closed(day):
     return day.weekday() > 4 or day in yearly.nyse_holidays(day.year)
 
 
-def board(now, posted, pending, skipped, commands, live, images, captions=None):
+def board(now, posted, pending, skipped, commands, live, images, captions=None, choices=None):
     """Everything the page shows. images(key) returns the picture paths still in the repository."""
     items, today = [], now.date()
     for off in range(-7, 9):
         day = today + dt.timedelta(days=off)
         if _closed(day) or str(day) < cfg.LIVE_SINCE:
             continue
-        for e in cfg.SCHEDULE:
+        plan = [e for e in cfg.SCHEDULE if str(day) >= e.get("since", "")]
+        jobs = {e["job"] for e in plan}  # below: posts from before the schedule changed
+        plan += [{"job": k[11:], "days": range(5), "time": min(v["at"][11:16] for v in d.values())}
+                 for k, d in posted.items() if k[:10] == str(day) and k[11:] not in jobs and d]
+        for e in plan:
             if day.weekday() not in e["days"] or (e.get("when") and not yearly.is_period_end(day, e["when"][7:])):
                 continue
             key = f"{day}:{e['job']}"
@@ -96,8 +101,12 @@ def board(now, posted, pending, skipped, commands, live, images, captions=None):
                 status = "missed"
             else:
                 status = "held" if choice == "hold" else "planned"
-            name, what = cfg.POST_NAMES.get(e["job"], (e["job"], ""))
-            items.append({"key": key, "date": str(day), "time": e["time"], "name": name, "what": what, "status": status,
+            made = (choices or {}).get(key)
+            name, what = (cfg.POST_NAMES.get(made["job"]) if made else choose.planned(e["job"], day)
+                          if e["job"] in cfg.SLOTS else cfg.POST_NAMES.get(e["job"], (e["job"], "")))
+            slot = cfg.POST_NAMES[e["job"]][0] if made and e["job"] == "pick" else ""
+            items.append({"key": key, "date": str(day), "time": e["time"], "name": name, "what": what,
+                          "slot": slot, "why": (made or {}).get("why", ""), "status": status,
                           "images": (pend or {}).get("images") or images(key), "caption": (pend or {}).get("caption") or (captions or {}).get(key, ""),
                           "links": {t: v.get("url") for t, v in (done or {}).items()},
                           "notes": [{"text": c["text"], "at": c["at"], "n": c["number"], "open": c["open"]} for c in commands

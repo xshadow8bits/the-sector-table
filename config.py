@@ -98,6 +98,9 @@ INDEX = "^GSPC"       # S&P 500 index, with history back to 1927, for streaks an
 BUILD_AT = "16:30"
 LIVE_SINCE = "2026-12-18"   # the schedule page shows nothing older
 POST_NAMES = {
+    "pick": ("Chart of the day", "The script picks the most unusual chart after the close"),
+    "daily": ("Weekday chart", "Two charts take turns, week by week"),
+    "list": ("Top-25 list", "The index whose ranking moved the most this week"),
     "weather": ("Market weather", "How each sector did today"),
     "everything": ("Everything board", "Stocks, gold, oil, Bitcoin and the dollar"),
     "podium": ("Podium of the day", "The biggest gains and drops"),
@@ -115,19 +118,19 @@ POST_NAMES = {
     "top25_tsx": ("TSX 60 top 25", "The best Canadian stocks of the year"),
 }
 
+# 4 posts a day. "pick", "daily" and "list" are filled at build time by choose.py.
 SCHEDULE = [
-    {"job": "weather",  "days": [0, 1, 2, 3, 4], "time": "17:00", "kind": ["feed", "story"]},
-    {"job": "everything", "days": [0],           "time": "17:45", "kind": ["feed"]},
-    {"job": "podium",   "days": [1],             "time": "17:45", "kind": ["feed"]},
-    {"job": "mood",     "days": [2],             "time": "17:45", "kind": ["feed"]},
-    {"job": "streak",   "days": [3],             "time": "17:45", "kind": ["feed"]},
-    {"job": "season",   "days": [4],             "time": "17:45", "kind": ["feed"]},
-    {"job": "distance", "days": [0],             "time": "19:00", "kind": ["feed"]},
-    {"job": "cart",     "days": [1],             "time": "19:00", "kind": ["feed"]},
-    {"job": "scoreboard", "days": [2],           "time": "19:00", "kind": ["feed"]},
-    {"job": "squares",  "days": [3],             "time": "19:00", "kind": ["feed"]},
-    {"job": "league",   "days": [4],             "time": "19:00", "kind": ["feed"]},
+    {"job": "weather", "days": [0, 1, 2, 3, 4], "time": "17:00", "kind": ["feed", "story"]},
+    {"job": "pick",    "days": [0, 1, 2, 3, 4], "time": "17:45", "kind": ["feed"], "since": "2026-12-21"},
+    {"job": "list",    "days": [0, 1, 2, 3, 4], "time": "18:15", "kind": ["feed"], "since": "2026-12-21"},
+    {"job": "daily",   "days": [0, 1, 2, 3, 4], "time": "19:00", "kind": ["feed"], "since": "2026-12-21"},
 ]
+SLOTS = ("pick", "daily", "list")
+# The two charts of each weekday, Monday first. They take turns, week by week.
+WEEKDAY_CHARTS = [("everything", "distance"), ("podium", "cart"), ("mood", "scoreboard"),
+                  ("streak", "squares"), ("season", "league")]
+# The index of the top-25 list, Monday first. None = the index whose ranking moved the most.
+WEEKDAY_LISTS = ["sp500", "nasdaq", "dow", "tsx", None]
 
 # The 4 indices used by the daily top-25 posts and the period videos:
 # key -> (name in indexes.json, index ticker, label of the index bar)
@@ -137,10 +140,6 @@ INDEXES = {
     "dow": ("Dow Jones", "^DJI", "Dow Jones index"),
     "tsx": ("TSX 60", "^GSPTSE", "TSX index"),
 }
-
-# Daily top 25 of the year per index: 4 separate posts, 6:15 PM ET, every market day.
-SCHEDULE += [{"job": f"top25_{k}", "days": [0, 1, 2, 3, 4], "time": "18:15", "kind": ["feed"]}
-             for k in INDEXES]
 
 # Period videos (Reels + Facebook videos), 4 per period, on the last trading day of the
 # period at 7:00 PM ET. When periods end on the same day, all of them are posted

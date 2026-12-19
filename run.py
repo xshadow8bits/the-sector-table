@@ -24,6 +24,7 @@ import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import choose
 import config as cfg
 import market_data as md
 import posts
@@ -36,6 +37,7 @@ STATE = ROOT / "state"
 POSTED = STATE / "posted.json"
 PENDING = STATE / "pending.json"
 SKIPPED = STATE / "skipped.json"   # held or too late: never posted
+CHOICES = STATE / "choices.json"   # which chart filled each slot, and why
 BOARD = STATE / "board.json"       # what the schedule page shows
 POSTS_DIR = ROOT / "posts"
 NY = ZoneInfo("America/New_York")
@@ -62,7 +64,7 @@ def due_jobs(now, posted, pending, skipped=()):
     out = []
     at = lambda hhmm: now.replace(hour=int(hhmm[:2]), minute=int(hhmm[3:]), second=0, microsecond=0)
     for entry in cfg.SCHEDULE:
-        if now.weekday() not in entry["days"]:
+        if now.weekday() not in entry["days"] or str(now.date()) < entry.get("since", ""):
             continue
         when = entry.get("when", "")
         if when.startswith("end_of_") and not yearly.is_period_end(now.date(), when[7:]):
@@ -114,11 +116,16 @@ def commands_now(now):
 
 
 def write_board(now, commands):
+    choices = load(CHOICES, {})
+    month = str(now.date() - dt.timedelta(days=30))
+    choices = {k: c for k, c in choices.items() if k > month}
+    save(CHOICES, choices)
+    job = lambda key: choices.get(key, {}).get("job", key.split(":")[1])
     images = lambda key: [p.relative_to(ROOT).as_posix() for p in
-                          sorted((POSTS_DIR / key.split(":")[0]).glob(f"{key.split(':')[1]}_2*.jpg"))]
+                          sorted((POSTS_DIR / key.split(":")[0]).glob(f"{job(key)}_2*.jpg"))]
     save(BOARD, review.board(now, load(POSTED, {}), load(PENDING, {}), load(SKIPPED, {}), commands,
                              publish.live(), images,
-                             {i["key"]: i["caption"] for i in load(BOARD, {}).get("items", [])}))
+                             {i["key"]: i["caption"] for i in load(BOARD, {}).get("items", [])}, choices))
 
 
 def cmd_due(argv):
@@ -134,17 +141,26 @@ def cmd_due(argv):
         print(f"{now:%Y-%m-%d} ET: US market closed today. Nothing posted.")
         return
     out_dir = POSTS_DIR / str(now.date())
+    choices = load(CHOICES, {})
     for key, entry in jobs:
-        # One post with a data problem must not stop the others.
-        try:
-            images, caption = posts.build(entry["job"], prices, now.date(), out_dir)
-        except md.DataError as e:
-            print(f"::error::SKIPPED {key}, nothing posted for it. Data problem: {e}",
-                  flush=True)
+        # One post with a data problem must not stop the others. A slot then takes its next chart.
+        tries = ([(entry["job"], "")] if entry["job"] not in cfg.SLOTS else
+                 choose.options(entry["job"], prices, now.date(), choices))
+        for job, why in tries[:4]:
+            try:
+                images, caption = posts.build(job, prices, now.date(), out_dir)
+                break
+            except md.DataError as e:
+                print(f"::warning::{key}: {job} has a data problem: {e}", flush=True)
+        else:
+            print(f"::error::SKIPPED {key}, nothing posted for it.", flush=True)
             continue
-        pending[key] = {"job": entry["job"], "kind": entry["kind"], "caption": caption, "time": entry["time"],
+        if entry["job"] in cfg.SLOTS:
+            choices[key] = {"job": job, "why": why}
+            save(CHOICES, choices)
+        pending[key] = {"job": job, "kind": entry["kind"], "caption": caption, "time": entry["time"],
                         "images": [p.relative_to(ROOT).as_posix() for p in images]}
-        print(f"Built {key}: {', '.join(pending[key]['images'])}", flush=True)
+        print(f"Built {key} ({job}): {', '.join(pending[key]['images'])}", flush=True)
         save(PENDING, pending)
 
 

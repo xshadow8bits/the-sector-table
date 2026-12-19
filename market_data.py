@@ -18,6 +18,21 @@ class DataError(Exception):
     """Raised when prices are missing or look wrong. The run then posts nothing."""
 
 
+def _fill_last_close(stamps, closes, meta, now=None):
+    """In the evening Yahoo sometimes leaves the newest close empty for US stocks (Dec 18, 2026)
+    while the official close is already in the header of the same answer. Use that one, but only
+    when the market has closed and the header price is from that same day's close."""
+    if not stamps or not closes or closes[-1] is not None:
+        return closes
+    price, at = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    end = ((meta.get("currentTradingPeriod") or {}).get("regular") or {}).get("end")
+    if not (price and at and end) or (now or time.time()) < end or at < end - 120:
+        return closes
+    if dt.datetime.utcfromtimestamp(at).date() != dt.datetime.utcfromtimestamp(stamps[-1]).date():
+        return closes
+    return closes[:-1] + [price]
+
+
 def fetch_series(ticker, rng="2y", tries=3):
     """Return [(date, close), ...] oldest first. Price only, not dividend-adjusted."""
     last_err = None
@@ -28,7 +43,7 @@ def fetch_series(ticker, rng="2y", tries=3):
                 payload = json.load(resp)
             result = payload["chart"]["result"][0]
             stamps = result["timestamp"]
-            closes = result["indicators"]["quote"][0]["close"]
+            closes = _fill_last_close(stamps, result["indicators"]["quote"][0]["close"], result.get("meta") or {})
             series = [(dt.datetime.utcfromtimestamp(s).date(), round(c, 4))
                       for s, c in zip(stamps, closes) if c is not None]
             gaps = [(b[0] - a[0]).days for a, b in zip(series[-30:], series[-29:])]
@@ -77,6 +92,7 @@ def fetch_many(tickers, rng="2y", chunk=20):
                 for item in payload["spark"]["result"]:
                     q = (item.get("response") or [{}])[0]
                     closes = ((q.get("indicators") or {}).get("quote") or [{}])[0].get("close")
+                    closes = _fill_last_close(q.get("timestamp"), closes, q.get("meta") or {})
                     s = _clean(item["symbol"], q.get("timestamp"), closes)
                     if s:
                         out[item["symbol"]] = s
