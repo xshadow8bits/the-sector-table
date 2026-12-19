@@ -48,7 +48,7 @@ def tickers_for(job):
 
 def caption(lines):
     body = "\n".join(lines).replace("−", "-")  # plain minus is easier to read in captions
-    return (f"{body}\n\nFollow {cfg.BRAND['handle']} for the stock market in plain English."
+    return (f"{body}\n\nFollow {cfg.BRAND['handle']} for the stock market in plain English, every market day."
             f"\n\n{cfg.DISCLAIMER}\n.\n{cfg.HASHTAGS}")
 
 
