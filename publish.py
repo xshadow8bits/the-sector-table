@@ -102,7 +102,7 @@ def check():
     ig, page = os.environ["IG_USER_ID"], os.environ["FB_PAGE_ID"]
     me = _call("GET", "me", {"fields": "id,name"})
     if me.get("id") != page:
-        raise PublishError(f"META_PAGE_TOKEN belongs to '{me.get('name')}', not to FB_PAGE_ID. "
+        raise PublishError("META_PAGE_TOKEN belongs to another account, not to FB_PAGE_ID. "
                            "Use the Page token from me/accounts, not the user token.")
     acct = _call("GET", ig, {"fields": "username"})
     limit = _call("GET", f"{ig}/content_publishing_limit", {"fields": "quota_usage,config"})
