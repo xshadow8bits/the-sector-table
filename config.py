@@ -122,9 +122,12 @@ SCHEDULE += [{"job": f"top25_{k}", "days": [0, 1, 2, 3, 4], "time": "18:15", "ki
 # Period videos (Reels + Facebook videos), 4 per period, on the last trading day of the
 # period at 7:00 PM ET. When periods end on the same day, all of them are posted
 # (Dec 31: month, quarter, half-year and year = 16 videos).
+# Period videos are on hold since Dec 18, 2026 (old light style). Set True to post them again.
+POST_VIDEOS = False
 PERIODS = ["month", "quarter", "half", "year"]
-SCHEDULE += [{"job": f"{p}_{k}", "days": [0, 1, 2, 3, 4], "time": "19:00", "kind": ["reel"],
-              "when": f"end_of_{p}"} for p in PERIODS for k in INDEXES]
+if POST_VIDEOS:
+    SCHEDULE += [{"job": f"{p}_{k}", "days": [0, 1, 2, 3, 4], "time": "19:00", "kind": ["reel"],
+                  "when": f"end_of_{p}"} for p in PERIODS for k in INDEXES]
 # A due post is still sent if the scheduled run starts late, up to this many minutes.
 LATE_WINDOW_MIN = 120
 
