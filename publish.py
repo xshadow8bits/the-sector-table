@@ -284,6 +284,22 @@ def targets(kinds):
     return out
 
 
+def permalink(target, post_id):
+    """Public address of a post, or None. Never stops a run."""
+    try:
+        if target.startswith("instagram"):
+            return None if target == "instagram_story" else _call("GET", post_id, {"fields": "permalink"}).get("permalink")
+        if target.startswith("facebook"):
+            return f"https://www.facebook.com/{post_id}"
+        if target.startswith("threads"):
+            return _th("GET", post_id, {"fields": "permalink"}).get("permalink")
+        if target == "youtube_short":
+            return f"https://youtube.com/shorts/{post_id}"
+    except Exception as e:
+        print(f"no address for {target} {post_id}: {type(e).__name__}")
+    return None
+
+
 def send(target, urls, caption):
     if target == "instagram_feed":
         return instagram_feed(urls, caption)

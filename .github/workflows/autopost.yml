@@ -8,6 +8,8 @@ on:
   schedule:
     - cron: "*/30 20-23 * * 1-5"   # backup: 20:00-23:59 UTC, Mon-Fri
     - cron: "*/30 0-1 * * 2-6"     # backup: 00:00-01:59 UTC, the next UTC day
+  issues:
+    types: [opened]                # an approval or a hold from the schedule page (review.py)
   workflow_dispatch:               # cron-job.org, or the "Run workflow" button
     inputs:
       mode:
@@ -18,6 +20,7 @@ on:
 
 permissions:
   contents: write                  # needed to save images and state
+  issues: write                    # to read and close approvals
 
 concurrency:
   group: autopost                  # never two runs at the same time
@@ -25,10 +28,14 @@ concurrency:
 
 jobs:
   post:
+    # Strangers can open issues in a public repository: those never start a run.
+    if: github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 300  # Dec 31 renders 16 videos and waits for Instagram to process them
     steps:
       - uses: actions/checkout@v4
+        with:  # the newest commit, not the one from when this run was queued: an old posted list means double posts
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
@@ -77,17 +84,20 @@ jobs:
         run: python run.py due
 
       - name: Save images so Instagram can fetch them
-        if: inputs.mode != 'check' && inputs.mode != 'youtube_test'
+        if: ${{ !cancelled() && inputs.mode != 'check' && inputs.mode != 'youtube_test' }}
         run: |
           git config user.name "autopost-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A posts state
-          git diff --cached --quiet || (git commit -q -m "Build posts" && git push -q)
+          git diff --cached --quiet || (git commit -q -m "Build posts" && git pull -q --rebase && git push -q)
 
       - name: Publish
-        if: inputs.mode != 'check' && inputs.mode != 'youtube_test'
+        id: publish
+        # Also after a failed build: posts that were built earlier still go out.
+        if: ${{ !cancelled() && inputs.mode != 'check' && inputs.mode != 'youtube_test' }}
         env:
           POSTING: ${{ vars.POSTING }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # to read approvals
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -102,4 +112,4 @@ jobs:
         if: always() && inputs.mode != 'check' && inputs.mode != 'youtube_test'
         run: |
           git add -A state
-          git diff --cached --quiet || (git commit -q -m "Record posts" && git push -q)
+          git diff --cached --quiet || (git commit -q -m "Record posts" && git pull -q --rebase && git push -q)

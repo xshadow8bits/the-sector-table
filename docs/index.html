@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>The Sector Table: schedule</title>
+<style>
+@font-face{font-family:IT;src:url(InterTight.ttf);font-weight:100 900;font-display:swap}
+:root{--bg:#070a12;--card:#111726;--line:#222c42;--ink:#f3f6ff;--soft:#b3c0dc;--mute:#8190b0;--go:#3fe0a6;--stop:#ff7d93;--wait:#ffc069;--blue:#7fb0ff}
+*{box-sizing:border-box;margin:0}body{background:radial-gradient(900px 520px at 0 -80px,#12347a88,transparent),radial-gradient(760px 460px at 100% 0,#00694f66,transparent),var(--bg);color:var(--ink);font:500 16px/1.45 IT,system-ui,sans-serif;min-height:100vh}
+main{max-width:1060px;margin:0 auto;padding:26px 18px 80px}header{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}header small{margin-left:auto;text-align:right;color:var(--mute);font-weight:500;font-size:14px}
+h1{font-size:clamp(30px,6vw,46px);letter-spacing:-.03em;line-height:1.05;margin:30px 0 8px;text-wrap:balance}.lead{color:var(--soft);font-size:18px;max-width:640px}h2{font-size:22px;letter-spacing:-.015em;margin:44px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{display:block;width:100%;aspect-ratio:4/5;background:#0b101c;border:0;padding:0;cursor:zoom-in}.card img{width:100%;height:100%;object-fit:cover;display:block}.in{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.top b{font-size:18px}.tag{font-size:13.5px;font-weight:650;white-space:nowrap}.posted,.approved{color:var(--go)}.held,.missed{color:var(--stop)}.waiting{color:var(--wait)}.planned{color:var(--blue)}
+.when{color:var(--soft);font-size:15px}details{color:var(--soft);font-size:14.5px}summary{cursor:pointer;color:var(--ink)}details p{white-space:pre-wrap;margin-top:8px;max-height:230px;overflow:auto}
+.act{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}.act a,.links a{flex:1;min-width:88px;text-align:center;text-decoration:none;padding:11px 10px;border-radius:11px;font-weight:650;font-size:15px;color:var(--ink);background:#1b2438;border:1px solid #2b3750}.act a{white-space:nowrap;padding:11px 8px;min-width:0}.act .ok{flex-grow:1.4;background:var(--go);color:#04261a;border-color:transparent}.act a:hover,.links a:hover{filter:brightness(1.12)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.links{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}.links a{padding:8px;font-size:14px}.note{border-left:3px solid var(--blue);padding:2px 0 2px 10px;font-size:14.5px;color:var(--soft);white-space:pre-wrap}
+.day{border-top:1px solid var(--line);padding:16px 0}.day h3{font-size:17px;margin-bottom:8px}.row{display:grid;grid-template-columns:78px 1fr auto;gap:4px 12px;padding:9px 0;align-items:center}.row span{color:var(--mute)}.row i{font-style:normal;color:var(--soft);display:block;font-size:14.5px}.row div a{color:var(--soft);font-size:14.5px;margin-left:12px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.bar .act{margin:0}.bar .act a{padding:11px 20px}.empty{color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}footer{color:var(--mute);font-size:14px;margin-top:50px;max-width:640px}
+dialog{border:0;padding:0;background:none;margin:auto;max-width:min(94vw,720px)}dialog img{width:100%;max-height:92vh;object-fit:contain;border-radius:14px}dialog::backdrop{background:#000c}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.row{grid-template-columns:66px 1fr}.row>div:last-child{grid-column:2}.row div a:first-child{margin-left:0}}
+</style></head><body><main>
+<header><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#fff"/><rect x="8" y="9" width="24" height="5" rx="1.5" fill="#E0301E"/><rect x="8" y="18" width="17" height="5" rx="1.5" fill="#0E2240"/><rect x="8" y="27" width="11" height="5" rx="1.5" fill="#0E2240"/></svg>The Sector Table<small id="upd"></small></header>
+<h1 id="h">Loading the schedule</h1><p class="lead" id="lead"></p>
+<section id="review"></section><section id="next"></section><section id="done"></section>
+<footer>Times are New York time (ET). A post goes out on the first run after its time, normally within 35 minutes. Approve, Hold and Feedback open GitHub: press Create there to confirm. GitHub shows these notes in public. Only the owner's notes count.</footer></main>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+const REPO = 'xshadow8bits/the-sector-table', RAW = `https://raw.githubusercontent.com/${REPO}/main/`, $ = i => document.getElementById(i);
+const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k.filter(Boolean)); return e; };
+const ask = (kind, key, body) => `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`[${kind}] ${key}`)}&body=${encodeURIComponent(body)}`;
+const t12 = t => { const [h, m] = t.split(':'); return `${(h % 12) || 12}:${m} ${h < 12 ? 'AM' : 'PM'}`; }, dname = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+const LABEL = { posted: 'Posted', waiting: 'Waiting for you', approved: 'Approved, going out', held: 'On hold', planned: 'Planned', missed: 'Not posted' }, NET = { instagram_feed: 'Instagram', instagram_reel: 'Instagram', facebook: 'Facebook', facebook_video: 'Facebook', threads: 'Threads', threads_video: 'Threads', youtube_short: 'YouTube' };
+const btn = (txt, href, cls = '') => el('a', { textContent: txt, href, target: '_blank', rel: 'noopener', className: cls });
+const actions = (i, planned) => el('div', { className: 'act' }, !planned && i.status !== 'approved' && btn('Approve now', ask('approve', i.key, 'Post this on the next run.'), 'ok'), i.status === 'held' ? planned && btn('Release', ask('release', i.key, 'Cancel the hold. Post it at its normal time.'), 'ok') : btn('Hold', ask('hold', i.key, 'Do not post this.')), btn('Feedback', ask('feedback', i.key, '')));
+function card(i) {
+  const pic = i.images[0] && el('button', { className: 'pic', title: 'Show in full size', onclick() { $('zoom').firstChild.src = RAW + i.images[0]; $('zoom').showModal(); } }, el('img', { src: RAW + i.images[0], alt: `${i.name}, ${dname(i.date)}`, loading: 'lazy' }));
+  const when = { waiting: `Goes out after ${t12(i.time)} ET, unless you hold it.`, approved: 'Goes out on the run that is starting now.', held: 'Stays here. Approve it today to post it.', posted: dname(i.date), missed: `${dname(i.date)}. It did not go out.` }[i.status], open = ['waiting', 'approved', 'held'].includes(i.status) && i.date === today;
+  const links = Object.entries(i.links).filter(([, u]) => u).map(([n, u]) => btn(NET[n] || n, u));
+  return el('article', { className: 'card' }, pic, el('div', { className: 'in' }, el('div', { className: 'top' }, el('b', { textContent: i.name }), el('span', { className: `tag ${i.status}`, textContent: LABEL[i.status] })), el('div', { className: 'when', textContent: when }),
+    i.caption && el('details', {}, el('summary', { textContent: 'Caption' }), el('p', { textContent: i.caption })), ...i.notes.map(n => el('div', { className: 'note', textContent: (n.open ? 'Your note: ' : 'Done: ') + n.text })),
+    open ? actions(i) : el('div', { className: 'links' }, ...links, btn('Feedback', ask('feedback', i.key, '')))));
+}
+let today = '';
+function draw(b) {
+  const now = new Date(), ny = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', dateStyle: 'short' }).format(now); today = ny;
+  const rev = b.items.filter(i => i.date === ny && i.images.length && ['waiting', 'approved', 'held'].includes(i.status)), done = b.items.filter(i => ['posted', 'missed'].includes(i.status) || (i.status === 'held' && i.date < ny)).reverse(), plan = b.items.filter(i => i.date >= ny && (i.status === 'planned' || (i.status === 'held' && !i.images.length)));
+  const wait = rev.filter(i => i.status === 'waiting').length, first = plan[0];
+  $('upd').textContent = 'Updated ' + new Date(b.updated).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
+  $('h').textContent = wait ? `${wait} post${wait > 1 ? 's are' : ' is'} ready for you` : first ? 'Nothing is waiting for you' : 'The schedule is empty';
+  $('lead').textContent = (wait ? 'No answer is fine: each post goes out at its own time.' : first ? `The next posts are ready to review on ${dname(first.date)} at about ${t12('16:35')} ET.` : '') + (b.live ? '' : ' Posting is off: nothing goes public.');
+  $('review').replaceChildren(...(rev.length ? [el('h2', { textContent: 'Review today' }), el('div', { className: 'bar' }, wait > 1 && el('div', { className: 'act' }, btn(`Approve all`, ask('approve', `${ny}:all`, 'Post everything from today on the next run.'), 'ok'), btn('Hold all', ask('hold', `${ny}:all`, 'Do not post anything else today.')))), el('div', { className: 'grid' }, ...rev.map(card))] : []));
+  const days = {}; plan.forEach(i => (days[i.date] ??= []).push(i));
+  $('next').replaceChildren(el('h2', { textContent: 'Coming up' }), ...Object.entries(days).map(([d, l]) => el('div', { className: 'day' }, el('h3', { textContent: dname(d) }), ...l.map(i => el('div', { className: 'row' }, el('span', { textContent: t12(i.time) }), el('div', {}, i.name, el('i', { textContent: i.what }), ...i.notes.map(n => el('i', { className: 'note', textContent: n.text }))), el('div', {}, i.status === 'held' && el('b', { className: 'tag held', textContent: 'On hold' }), i.status === 'held' ? btn('Release', ask('release', i.key, 'Cancel the hold. Post it at its normal time.')) : btn('Hold', ask('hold', i.key, 'Do not post this.')), btn('Feedback', ask('feedback', i.key, ''))))))));
+  $('done').replaceChildren(el('h2', { textContent: 'Last 7 days' }), done.length ? el('div', { className: 'grid' }, ...done.map(card)) : el('p', { className: 'empty', textContent: 'No posts yet.' }));
+}
+async function load() {
+  for (const [u, h] of [[window.BOARD || `https://api.github.com/repos/${REPO}/contents/state/board.json`, { Accept: 'application/vnd.github.raw+json' }], [RAW + 'state/board.json?t=' + Math.floor(Date.now() / 6e4), {}]]) try { const r = await fetch(u, { headers: h, cache: 'no-store' }); if (r.ok) return draw(await r.json()); } catch {}
+  if (!today) { $('h').textContent = 'The schedule did not load'; $('lead').textContent = 'Reload the page in a few minutes.'; }
+}
+$('zoom').onclick = () => $('zoom').close(); load(); setInterval(() => document.hidden || load(), 12e4); addEventListener('focus', load);
+</script></body></html>

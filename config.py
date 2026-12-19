@@ -92,13 +92,36 @@ INDEX = "^GSPC"       # S&P 500 index, with history back to 1927, for streaks an
 # Times are New York time (ET). Days: 0 = Monday ... 4 = Friday.
 # Each post runs only on days the US market was open.
 # "kind": feed = normal post, story = 24-hour story, carousel = several images.
+# Every post of the day is built at BUILD_AT, so the owner can review it on the schedule page.
+# It goes out on the first run after its "time" unless the owner holds it (see review.py).
+# Timer runs: 4:32, 4:50, 5:32, 5:50, 6:17, 6:35, 7:02 and 7:20 PM ET.
+BUILD_AT = "16:30"
+LIVE_SINCE = "2026-12-18"   # the schedule page shows nothing older
+POST_NAMES = {
+    "weather": ("Market weather", "How each sector did today"),
+    "everything": ("Everything board", "Stocks, gold, oil, Bitcoin and the dollar"),
+    "podium": ("Podium of the day", "The biggest gains and drops"),
+    "mood": ("Mood meter", "How nervous Wall Street is"),
+    "streak": ("Streak counter", "Days up or down in a row"),
+    "season": ("Is this month usually good?", "30 years of this month"),
+    "distance": ("Distance from the top", "How far each sector is below its high"),
+    "cart": ("Shopping cart index", "10 brands you buy from"),
+    "scoreboard": ("The $1,000 scoreboard", "What $1,000 from Jan 1 is worth"),
+    "squares": ("The year in squares", "Every trading day of the year"),
+    "league": ("Sector league", "Sectors ranked since Jan 1"),
+    "top25_sp500": ("S&P 500 top 25", "The best stocks of the year"),
+    "top25_nasdaq": ("Nasdaq-100 top 25", "The best stocks of the year"),
+    "top25_dow": ("Dow top 25", "The best stocks of the year"),
+    "top25_tsx": ("TSX 60 top 25", "The best Canadian stocks of the year"),
+}
+
 SCHEDULE = [
-    {"job": "weather",  "days": [0, 1, 2, 3, 4], "time": "16:30", "kind": ["feed", "story"]},
-    {"job": "everything", "days": [0],           "time": "17:30", "kind": ["feed"]},
-    {"job": "podium",   "days": [1],             "time": "17:30", "kind": ["feed"]},
-    {"job": "mood",     "days": [2],             "time": "17:30", "kind": ["feed"]},
-    {"job": "streak",   "days": [3],             "time": "17:30", "kind": ["feed"]},
-    {"job": "season",   "days": [4],             "time": "17:30", "kind": ["feed"]},
+    {"job": "weather",  "days": [0, 1, 2, 3, 4], "time": "17:00", "kind": ["feed", "story"]},
+    {"job": "everything", "days": [0],           "time": "17:45", "kind": ["feed"]},
+    {"job": "podium",   "days": [1],             "time": "17:45", "kind": ["feed"]},
+    {"job": "mood",     "days": [2],             "time": "17:45", "kind": ["feed"]},
+    {"job": "streak",   "days": [3],             "time": "17:45", "kind": ["feed"]},
+    {"job": "season",   "days": [4],             "time": "17:45", "kind": ["feed"]},
     {"job": "distance", "days": [0],             "time": "19:00", "kind": ["feed"]},
     {"job": "cart",     "days": [1],             "time": "19:00", "kind": ["feed"]},
     {"job": "scoreboard", "days": [2],           "time": "19:00", "kind": ["feed"]},

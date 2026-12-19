@@ -1,7 +1,8 @@
 """The Sector Table autopost.
 
-  python run.py due        Build every post that is due now (New York time).
-  python run.py publish    Post everything that `due` built. Dry run unless POSTING=live.
+  python run.py due        Build all posts of today (from BUILD_AT, New York time).
+  python run.py publish    Send the built posts that are approved or whose time has come,
+                           and write state/board.json. Dry run unless POSTING=live.
   python run.py check      Test the Meta token and IDs. Reads only, posts nothing.
   python run.py preview JOB [YYYY-MM-DD]
                            Build one post into preview/ and print its caption.
@@ -27,12 +28,15 @@ import config as cfg
 import market_data as md
 import posts
 import publish
+import review
 import yearly
 
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "state"
 POSTED = STATE / "posted.json"
 PENDING = STATE / "pending.json"
+SKIPPED = STATE / "skipped.json"   # held or too late: never posted
+BOARD = STATE / "board.json"       # what the schedule page shows
 POSTS_DIR = ROOT / "posts"
 NY = ZoneInfo("America/New_York")
 KEEP_DAYS = 14  # images older than this are deleted from the repository
@@ -53,21 +57,21 @@ def now_ny(argv):
     return dt.datetime.now(NY)
 
 
-def due_jobs(now, posted, pending):
+def due_jobs(now, posted, pending, skipped=()):
+    """Today's posts that still have to be built. All of them are built from BUILD_AT on."""
     out = []
+    at = lambda hhmm: now.replace(hour=int(hhmm[:2]), minute=int(hhmm[3:]), second=0, microsecond=0)
     for entry in cfg.SCHEDULE:
         if now.weekday() not in entry["days"]:
             continue
         when = entry.get("when", "")
         if when.startswith("end_of_") and not yearly.is_period_end(now.date(), when[7:]):
             continue
-        h, m = map(int, entry["time"].split(":"))
-        start = now.replace(hour=h, minute=m, second=0, microsecond=0)
-        if not (start <= now < start + dt.timedelta(minutes=cfg.LATE_WINDOW_MIN)):
+        if not (at(cfg.BUILD_AT) <= now < at(entry["time"]) + dt.timedelta(minutes=cfg.LATE_WINDOW_MIN)):
             continue
         key = f"{now.date()}:{entry['job']}"
         done = posted.get(key, {})
-        if key in pending or all(t in done for t in publish.targets(entry["kind"])):
+        if key in pending or key in skipped or all(t in done for t in publish.targets(entry["kind"])):
             continue
         out.append((key, entry))
     return out
@@ -100,13 +104,30 @@ def clean_old_images(today):
             pass
 
 
+def commands_now(now):
+    """The owner's approvals and holds. If GitHub cannot be read, posts go out on time as usual."""
+    try:
+        return review.read(now)
+    except Exception as e:
+        print(f"::warning::Approvals could not be read, posts go out on time. {e}", flush=True)
+        return []
+
+
+def write_board(now, commands):
+    images = lambda key: [p.relative_to(ROOT).as_posix() for p in
+                          sorted((POSTS_DIR / key.split(":")[0]).glob(f"{key.split(':')[1]}_2*.jpg"))]
+    save(BOARD, review.board(now, load(POSTED, {}), load(PENDING, {}), load(SKIPPED, {}), commands,
+                             publish.live(), images,
+                             {i["key"]: i["caption"] for i in load(BOARD, {}).get("items", [])}))
+
+
 def cmd_due(argv):
     now = now_ny(argv)
-    posted, pending = load(POSTED, {}), load(PENDING, {})
-    jobs = due_jobs(now, posted, pending)
+    posted, pending, skipped = load(POSTED, {}), load(PENDING, {}), load(SKIPPED, {})
+    jobs = due_jobs(now, posted, pending, skipped)
     clean_old_images(now.date())
     if not jobs:
-        print(f"{now:%Y-%m-%d %H:%M} ET: nothing due.")
+        print(f"{now:%Y-%m-%d %H:%M} ET: nothing to build.")
         return
     prices = get_prices([e["job"] for _, e in jobs], now.date())
     if prices is None:
@@ -121,21 +142,31 @@ def cmd_due(argv):
             print(f"::error::SKIPPED {key}, nothing posted for it. Data problem: {e}",
                   flush=True)
             continue
-        pending[key] = {"job": entry["job"], "kind": entry["kind"], "caption": caption,
+        pending[key] = {"job": entry["job"], "kind": entry["kind"], "caption": caption, "time": entry["time"],
                         "images": [p.relative_to(ROOT).as_posix() for p in images]}
         print(f"Built {key}: {', '.join(pending[key]['images'])}", flush=True)
-    save(PENDING, pending)
+        save(PENDING, pending)
 
 
 def cmd_publish(argv):
-    posted, pending = load(POSTED, {}), load(PENDING, {})
-    if not pending:
-        print("Nothing to publish.")
-        return
-    is_live = publish.live()
+    now = now_ny(argv)
+    posted, pending, skipped = load(POSTED, {}), load(PENDING, {}), load(SKIPPED, {})
+    is_live, commands = publish.live(), commands_now(now)
     base = os.environ.get("IMAGE_BASE_URL", "")
     failures = 0
     for key, item in list(pending.items()):
+        choice = review.decision(commands, key)
+        if key.split(":")[0] != str(now.date()):  # yesterday's numbers are never posted
+            skipped[key] = "held" if choice == "hold" else "late"
+            del pending[key]
+            print(f"Dropped {key}: {skipped[key]}")
+            continue
+        if choice == "hold":
+            print(f"On hold: {key}")
+            continue
+        if choice != "approve" and f"{now:%H:%M}" < item.get("time", "00:00"):
+            print(f"Waiting until {item['time']} ET: {key}")
+            continue
         urls = [base + p for p in item["images"]]
         done = posted.setdefault(key, {})
         for target in publish.targets(item["kind"]):
@@ -156,7 +187,21 @@ def cmd_publish(argv):
             posted.pop(key, None)
         if not is_live or all(t in done for t in publish.targets(item["kind"])):
             del pending[key]
+        save(PENDING, pending)
     save(PENDING, pending)
+    week = str(now.date() - dt.timedelta(days=8))
+    for key in [k for k in skipped if k < week]:
+        del skipped[key]
+    save(SKIPPED, skipped)
+    if is_live:  # addresses of the public posts, for the schedule page
+        for key, done in posted.items():
+            for target, v in done.items():
+                if key >= week and "url" not in v:
+                    v["url"] = publish.permalink(target, v["id"])
+        save(POSTED, posted)
+    write_board(now, commands)
+    if commands:
+        review.close_done(commands)
     if failures:
         sys.exit(1)  # makes the workflow run red, so GitHub emails you
 

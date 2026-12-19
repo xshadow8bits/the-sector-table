@@ -149,3 +149,9 @@ Jobs: `weather`, `league`, `scoreboard`, `cart`, `distance`, `squares`.
 headless Chrome). Set up once: `cd studio && npm ci --ignore-scripts && node node_modules/playwright-core/cli.js install chromium-headless-shell`.
 If a 3D picture fails, the post uses the flat glass look and the run shows a warning. Theme `glass` switches back.
 Font: Inter Tight (SIL Open Font License, `studio/fonts/OFL.txt`).
+
+## Schedule page
+
+`docs/index.html` (GitHub Pages) shows what was posted, what waits for review and what is planned.
+All posts of a day are built at `BUILD_AT` and go out at their own `time`. The page's buttons open
+pre-filled GitHub issues (approve, hold, release, feedback); see `review.py`. No answer means the post goes out.
