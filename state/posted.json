@@ -2,85 +2,103 @@
   "2026-12-18:league": {
     "facebook": {
       "at": "2026-12-18T19:21:33-05:00",
-      "id": "122115364089564173"
+      "id": "122115364089564173",
+      "url": "https://www.facebook.com/122115364089564173"
     },
     "instagram_feed": {
       "at": "2026-12-18T19:21:28-05:00",
-      "id": "18199756387395575"
+      "id": "18199756387395575",
+      "url": "https://www.instagram.com/p/DhHB0GQmX2p/"
     },
     "threads": {
       "at": "2026-12-18T19:21:47-05:00",
-      "id": "18135609205886098"
+      "id": "18135609205886098",
+      "url": "https://www.threads.com/@thesectortable/post/DhHB2g4mI1Q"
     }
   },
   "2026-12-18:season": {
     "facebook": {
       "at": "2026-12-18T18:36:42-05:00",
-      "id": "122115354705564173"
+      "id": "122115354705564173",
+      "url": "https://www.facebook.com/122115354705564173"
     },
     "instagram_feed": {
       "at": "2026-12-18T18:36:38-05:00",
-      "id": "18053212334824321"
+      "id": "18053212334824321",
+      "url": "https://www.instagram.com/p/DhG8r1ejfpP/"
     },
     "threads": {
       "at": "2026-12-18T18:37:00-05:00",
-      "id": "18172265968421564"
+      "id": "18172265968421564",
+      "url": "https://www.threads.com/@thesectortable/post/DhG8uEymSqC"
     }
   },
   "2026-12-18:top25_dow": {
     "facebook": {
       "at": "2026-12-18T18:37:19-05:00",
-      "id": "122115355251564173"
+      "id": "122115355251564173",
+      "url": "https://www.facebook.com/122115355251564173"
     },
     "instagram_feed": {
       "at": "2026-12-18T18:37:15-05:00",
-      "id": "18469604152137926"
+      "id": "18469604152137926",
+      "url": "https://www.instagram.com/p/DhG8wVgDktm/"
     },
     "threads": {
       "at": "2026-12-18T18:37:33-05:00",
-      "id": "17961080073278954"
+      "id": "17961080073278954",
+      "url": "https://www.threads.com/@thesectortable/post/DhG8yjjmerN"
     }
   },
   "2026-12-18:top25_nasdaq": {
     "facebook": {
       "at": "2026-12-18T18:37:50-05:00",
-      "id": "122115355647564173"
+      "id": "122115355647564173",
+      "url": "https://www.facebook.com/122115355647564173"
     },
     "instagram_feed": {
       "at": "2026-12-18T18:37:46-05:00",
-      "id": "18006616443032271"
+      "id": "18006616443032271",
+      "url": "https://www.instagram.com/p/DhG80S9Dnkp/"
     },
     "threads": {
       "at": "2026-12-18T18:38:05-05:00",
-      "id": "17971989993227933"
+      "id": "17971989993227933",
+      "url": "https://www.threads.com/@thesectortable/post/DhG82aEmSR7"
     }
   },
   "2026-12-18:top25_sp500": {
     "facebook": {
       "at": "2026-12-18T18:38:24-05:00",
-      "id": "122115356091564173"
+      "id": "122115356091564173",
+      "url": "https://www.facebook.com/122115356091564173"
     },
     "instagram_feed": {
       "at": "2026-12-18T18:38:20-05:00",
-      "id": "18152498527597335"
+      "id": "18152498527597335",
+      "url": "https://www.instagram.com/p/DhG84NADQre/"
     },
     "threads": {
       "at": "2026-12-18T18:38:37-05:00",
-      "id": "18147571252614472"
+      "id": "18147571252614472",
+      "url": "https://www.threads.com/@thesectortable/post/DhG86eGGVra"
     }
   },
   "2026-12-18:top25_tsx": {
     "facebook": {
       "at": "2026-12-18T18:38:56-05:00",
-      "id": "122115356529564173"
+      "id": "122115356529564173",
+      "url": "https://www.facebook.com/122115356529564173"
     },
     "instagram_feed": {
       "at": "2026-12-18T18:38:52-05:00",
-      "id": "17947701717373106"
+      "id": "17947701717373106",
+      "url": "https://www.instagram.com/p/DhG88J0Dvrb/"
     },
     "threads": {
       "at": "2026-12-18T18:39:10-05:00",
-      "id": "18490644499115551"
+      "id": "18490644499115551",
+      "url": "https://www.threads.com/@thesectortable/post/DhG8-ZbGVPy"
     }
   }
 }

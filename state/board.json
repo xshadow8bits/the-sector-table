@@ -25,9 +25,9 @@
       ],
       "key": "2026-12-18:season",
       "links": {
-        "facebook": null,
-        "instagram_feed": null,
-        "threads": null
+        "facebook": "https://www.facebook.com/122115354705564173",
+        "instagram_feed": "https://www.instagram.com/p/DhG8r1ejfpP/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhG8uEymSqC"
       },
       "name": "Is this month usually good?",
       "notes": [],
@@ -45,9 +45,9 @@
       ],
       "key": "2026-12-18:top25_dow",
       "links": {
-        "facebook": null,
-        "instagram_feed": null,
-        "threads": null
+        "facebook": "https://www.facebook.com/122115355251564173",
+        "instagram_feed": "https://www.instagram.com/p/DhG8wVgDktm/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhG8yjjmerN"
       },
       "name": "Dow top 25",
       "notes": [],
@@ -65,9 +65,9 @@
       ],
       "key": "2026-12-18:top25_nasdaq",
       "links": {
-        "facebook": null,
-        "instagram_feed": null,
-        "threads": null
+        "facebook": "https://www.facebook.com/122115355647564173",
+        "instagram_feed": "https://www.instagram.com/p/DhG80S9Dnkp/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhG82aEmSR7"
       },
       "name": "Nasdaq-100 top 25",
       "notes": [],
@@ -85,9 +85,9 @@
       ],
       "key": "2026-12-18:top25_sp500",
       "links": {
-        "facebook": null,
-        "instagram_feed": null,
-        "threads": null
+        "facebook": "https://www.facebook.com/122115356091564173",
+        "instagram_feed": "https://www.instagram.com/p/DhG84NADQre/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhG86eGGVra"
       },
       "name": "S&P 500 top 25",
       "notes": [],
@@ -105,9 +105,9 @@
       ],
       "key": "2026-12-18:top25_tsx",
       "links": {
-        "facebook": null,
-        "instagram_feed": null,
-        "threads": null
+        "facebook": "https://www.facebook.com/122115356529564173",
+        "instagram_feed": "https://www.instagram.com/p/DhG88J0Dvrb/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhG8-ZbGVPy"
       },
       "name": "TSX 60 top 25",
       "notes": [],
@@ -125,9 +125,9 @@
       ],
       "key": "2026-12-18:league",
       "links": {
-        "facebook": null,
-        "instagram_feed": null,
-        "threads": null
+        "facebook": "https://www.facebook.com/122115364089564173",
+        "instagram_feed": "https://www.instagram.com/p/DhHB0GQmX2p/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhHB2g4mI1Q"
       },
       "name": "Sector league",
       "notes": [],
@@ -363,5 +363,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-18T21:13-05:00"
+  "updated": "2026-12-18T21:28-05:00"
 }
