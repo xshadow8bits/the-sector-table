@@ -210,4 +210,5 @@ if __name__ == "__main__":
     try:
         commands[args[0]](args)
     except md.DataError as e:
-        sys.exit(f"STOPPED, nothing posted. Data problem: {e}")
+        print(f"::error::STOPPED, nothing posted. The next run tries again. Data problem: {e}", flush=True)
+        sys.exit(1)

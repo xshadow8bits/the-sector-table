@@ -27,7 +27,7 @@ const cap = (r, len) => new T.CapsuleGeometry(r, Math.max(.001, len - 2 * r), 20
 function tube(x, y, w, h, a, b, c, { vertical = false, light = false } = {}) {
   const rz = vertical ? 0 : Math.PI / 2, r = h / 200, at = (p, q) => vertical ? P(y, p - q) : P(p + q, y), L = w / 100;
   add(cap(r, L), light ? thin : G, ...at(x, w / 2), 0, rz); if (b < a) [a, b] = [b, a]; const fl = Math.max(.012, (b - a) * L);
-  const rr = Math.min(r * (light ? .86 : .56), fl / 2); add(rr < .05 && !light ? new RoundedBoxGeometry(vertical ? r * 1.1 : fl, vertical ? fl : r * 1.1, r * 1.1, 4, Math.min(.03, fl / 2.2)) : cap(rr, fl), lit(c, light ? .5 : .62), ...at(x, (a + b) / 2 * w), 0, rr < .05 && !light ? 0 : rz);
+  const rr = Math.min(r * (light ? .86 : .56), fl / 2), slim = !light && rr < r * .56 - 1e-6; add(slim /* a short fill keeps the full height */ ? new RoundedBoxGeometry(vertical ? r * 1.1 : fl, vertical ? fl : r * 1.1, r * 1.1, 4, Math.min(.03, fl / 2.2)) : cap(rr, fl), lit(c, light ? .5 : .62), ...at(x, (a + b) / 2 * w), 0, slim ? 0 : rz);
   if (!light) { const l = new T.PointLight(c, 1.5 * (b - a), 4); l.position.set(...at(x, (a + b) / 2 * w), -.9); S.add(l); }
 }
 const panel = (x, y, w, h, r = 26, o = {}) => add(new RoundedBoxGeometry(w / 100, h / 100, .24, 8, Math.min(r / 100, .119)), o.hot ? thinHot : thin, ...P(x + w / 2, y + h / 2), -.3);
