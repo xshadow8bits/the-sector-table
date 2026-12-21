@@ -185,11 +185,15 @@
         "posts/2026-12-21/top25_sp500_2026-12-21.jpg"
       ],
       "key": "2026-12-21:list",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122116669659564173",
+        "instagram_feed": "https://www.instagram.com/p/DhOo8RDie8y/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhOo-YrnOVy"
+      },
       "name": "S&P 500 top 25",
       "notes": [],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "18:15",
       "what": "The best stocks of the year",
       "why": ""
@@ -492,5 +496,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-21T17:51-05:00"
+  "updated": "2026-12-21T18:17-05:00"
 }
