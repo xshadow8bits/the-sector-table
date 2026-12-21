@@ -6,5 +6,17 @@
   "2026-12-18:season": {
     "job": "season",
     "why": ""
+  },
+  "2026-12-21:daily": {
+    "job": "distance",
+    "why": ""
+  },
+  "2026-12-21:list": {
+    "job": "top25_sp500",
+    "why": ""
+  },
+  "2026-12-21:pick": {
+    "job": "streak",
+    "why": "The S&P 500 went up 4 days in a row."
   }
 }
