@@ -165,11 +165,15 @@
         "posts/2026-12-21/streak_2026-12-21.jpg"
       ],
       "key": "2026-12-21:pick",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122116665489564173",
+        "instagram_feed": "https://www.instagram.com/p/DhOl41zlhIf/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhOl6WqGWvf"
+      },
       "name": "Streak counter",
       "notes": [],
       "slot": "Chart of the day",
-      "status": "waiting",
+      "status": "posted",
       "time": "17:45",
       "what": "Days up or down in a row",
       "why": "The S&P 500 went up 4 days in a row."
@@ -488,5 +492,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-21T17:32-05:00"
+  "updated": "2026-12-21T17:51-05:00"
 }
