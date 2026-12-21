@@ -100,5 +100,27 @@
       "id": "18490644499115551",
       "url": "https://www.threads.com/@thesectortable/post/DhG8-ZbGVPy"
     }
+  },
+  "2026-12-21:weather": {
+    "facebook": {
+      "at": "2026-12-21T17:33:04-05:00",
+      "id": "122116661463564173",
+      "url": "https://www.facebook.com/122116661463564173"
+    },
+    "instagram_feed": {
+      "at": "2026-12-21T17:33:01-05:00",
+      "id": "17925102207532718",
+      "url": "https://www.instagram.com/p/DhOjyyGjbwb/"
+    },
+    "instagram_story": {
+      "at": "2026-12-21T17:33:31-05:00",
+      "id": "18142868218640464",
+      "url": null
+    },
+    "threads": {
+      "at": "2026-12-21T17:33:21-05:00",
+      "id": "17997211374073320",
+      "url": "https://www.threads.com/@thesectortable/post/DhOj0qtmXdw"
+    }
   }
 }
