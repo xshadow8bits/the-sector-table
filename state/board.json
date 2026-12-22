@@ -266,11 +266,15 @@
         "posts/2026-12-22/top25_nasdaq_2026-12-22.jpg"
       ],
       "key": "2026-12-22:list",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122117045091564173",
+        "instagram_feed": "https://www.instagram.com/p/DhRNyUfD_Xj/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhRN0qHD13O"
+      },
       "name": "Nasdaq-100 top 25",
       "notes": [],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "18:15",
       "what": "The best stocks of the year",
       "why": ""
@@ -580,5 +584,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-22T17:50-05:00"
+  "updated": "2026-12-22T18:18-05:00"
 }
