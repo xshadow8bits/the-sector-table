@@ -31,17 +31,5 @@
       "feed"
     ],
     "time": "17:45"
-  },
-  "2026-12-23:weather": {
-    "caption": "Market weather for Wednesday, Dec 23, 2026.\n\nSunniest: Oil and gas +1.6% (Sunny)\nStormiest: Tech -1.1% (Storm)\nWhole market (S&P 500): +0.4%\n\n10 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
-    "images": [
-      "posts/2026-12-23/weather_2026-12-23.jpg"
-    ],
-    "job": "weather",
-    "kind": [
-      "feed",
-      "story"
-    ],
-    "time": "17:00"
   }
 }

@@ -306,7 +306,12 @@
         "posts/2026-12-23/weather_2026-12-23.jpg"
       ],
       "key": "2026-12-23:weather",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122117413767564173",
+        "instagram_feed": "https://www.instagram.com/p/DhTtYtcEmRL/",
+        "instagram_story": null,
+        "threads": "https://www.threads.com/@thesectortable/post/DhTtaJUCYXh"
+      },
       "name": "Market weather",
       "notes": [
         {
@@ -317,7 +322,7 @@
         }
       ],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "17:00",
       "what": "How each sector did today",
       "why": ""
@@ -652,5 +657,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-23T16:51-05:00"
+  "updated": "2026-12-23T17:32-05:00"
 }
