@@ -354,11 +354,15 @@
         "posts/2026-12-23/top25_dow_2026-12-23.jpg"
       ],
       "key": "2026-12-23:list",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122117424585564173",
+        "instagram_feed": "https://www.instagram.com/p/DhTyikpCRqZ/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhTyk1tFCWM"
+      },
       "name": "Dow top 25",
       "notes": [],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "18:15",
       "what": "The best stocks of the year",
       "why": ""
@@ -661,5 +665,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-23T17:50-05:00"
+  "updated": "2026-12-23T18:17-05:00"
 }
