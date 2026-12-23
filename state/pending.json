@@ -1,1 +1,47 @@
-{}
+{
+  "2026-12-23:daily": {
+    "caption": "If you put $1,000 in each of these on Jan 1, 2026:\n\nOil and gas stocks: $1,376\nAI stocks: $1,195\nCanadian banks: $1,175\nEveryday goods stocks: $1,138\nS&P 500: $1,077\nGold: $836\n\nBaskets split the $1,000 equally. Price change only, dividends not included.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-23/scoreboard_2026-12-23.jpg"
+    ],
+    "job": "scoreboard",
+    "kind": [
+      "feed"
+    ],
+    "time": "19:00"
+  },
+  "2026-12-23:list": {
+    "caption": "The top 25 stocks of the Dow Jones so far in 2026, at the close on Dec 23. Ranked by price change since Jan 1.\n\n1. Cisco Systems +70.2%\n2. Amgen +44.8%\n3. Chevron +36.8%\n4. Coca-Cola +33.9%\n5. Travelers Companies +32.1%\n6. Merck +31.0%\n7. Apple +26.0%\n8. Visa +25.7%\n9. Johnson & Johnson +23.8%\n10. Procter & Gamble +22.2%\n...\n\nBiggest climbs today:\nWalt Disney: up 2 to #11\nMcDonald's: up 2 to #23\nSherwin-Williams: up 1 to #16\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-23/top25_dow_2026-12-23.jpg"
+    ],
+    "job": "top25_dow",
+    "kind": [
+      "feed"
+    ],
+    "time": "18:15"
+  },
+  "2026-12-23:pick": {
+    "caption": "The sector league table, week 52. Ranked by price change since Jan 1.\n\n1. Oil and gas +37.6%\n2. Health care +16.1%\n3. Tech +15.9%\n...\n11. Media and telecom -0.9%\n\nTech rose 3 places this week after a +9.7% week.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-23/league_2026-12-23.jpg"
+    ],
+    "job": "league",
+    "kind": [
+      "feed"
+    ],
+    "time": "17:45"
+  },
+  "2026-12-23:weather": {
+    "caption": "Market weather for Wednesday, Dec 23, 2026.\n\nSunniest: Oil and gas +1.6% (Sunny)\nStormiest: Tech -1.1% (Storm)\nWhole market (S&P 500): +0.4%\n\n10 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
+    "images": [
+      "posts/2026-12-23/weather_2026-12-23.jpg"
+    ],
+    "job": "weather",
+    "kind": [
+      "feed",
+      "story"
+    ],
+    "time": "17:00"
+  }
+}
