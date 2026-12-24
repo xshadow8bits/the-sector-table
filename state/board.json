@@ -435,11 +435,15 @@
         "posts/2026-12-24/top25_tsx_2026-12-24.jpg"
       ],
       "key": "2026-12-24:list",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122117816241564173",
+        "instagram_feed": "https://www.instagram.com/p/DhWXUI7pHhF/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhWXWaUkR_K"
+      },
       "name": "TSX 60 top 25",
       "notes": [],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "18:15",
       "what": "The best Canadian stocks of the year",
       "why": ""
@@ -686,5 +690,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-24T17:51-05:00"
+  "updated": "2026-12-24T18:17-05:00"
 }
