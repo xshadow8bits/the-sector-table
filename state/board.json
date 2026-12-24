@@ -388,57 +388,65 @@
       "why": ""
     },
     {
-      "caption": "",
+      "caption": "Market weather for Thursday, Dec 24, 2026.\n\nSunniest: Media and telecom +1.2% (Sunny)\nStormiest: Tech +0.4% (Partly sunny)\nWhole market (S&P 500): +0.8%\n\n11 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-24",
-      "images": [],
+      "images": [
+        "posts/2026-12-24/weather_2026-12-24.jpg"
+      ],
       "key": "2026-12-24:weather",
       "links": {},
       "name": "Market weather",
       "notes": [],
       "slot": "",
-      "status": "planned",
+      "status": "waiting",
       "time": "17:00",
       "what": "How each sector did today",
       "why": ""
     },
     {
-      "caption": "",
+      "caption": "Mood meter, Dec 24, 2026: Calm.\n\nThe fear index (VIX) closed at 14.8. A week ago it was 20.4.\n1-year range: 14.2 to 35.9.\n\nThe VIX shows how big the market expects S&P 500 swings to be over the next 30 days.\nCalm below 15. Scared above 30.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-24",
-      "images": [],
+      "images": [
+        "posts/2026-12-24/mood_2026-12-24.jpg"
+      ],
       "key": "2026-12-24:pick",
       "links": {},
-      "name": "Chart of the day",
+      "name": "Mood meter",
       "notes": [],
-      "slot": "",
-      "status": "planned",
+      "slot": "Chart of the day",
+      "status": "waiting",
       "time": "17:45",
-      "what": "The script picks the most unusual chart after the close",
-      "why": ""
+      "what": "How nervous Wall Street is",
+      "why": "The fear index went from 20.4 to 14.8 in a week."
     },
     {
-      "caption": "",
+      "caption": "The top 25 stocks of the TSX 60 so far in 2026, at the close on Dec 24. Ranked by price change since Jan 1.\n\n1. Cenovus Energy +62.7%\n2. Suncor Energy +59.6%\n3. Pembina Pipeline +43.9%\n4. Canadian Natural +42.0%\n5. Imperial Oil +41.3%\n6. Power Corp +33.1%\n7. CPKC +32.2%\n8. TC Energy +30.6%\n9. CN Rail +30.2%\n10. Franco-Nevada +29.1%\n...\n\nBiggest climbs today:\nWheaton Precious Metals: up 2 to #14\nCanadian Natural: up 1 to #4\nPower Corp: up 1 to #6\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-24",
-      "images": [],
+      "images": [
+        "posts/2026-12-24/top25_tsx_2026-12-24.jpg"
+      ],
       "key": "2026-12-24:list",
       "links": {},
       "name": "TSX 60 top 25",
       "notes": [],
       "slot": "",
-      "status": "planned",
+      "status": "waiting",
       "time": "18:15",
       "what": "The best Canadian stocks of the year",
       "why": ""
     },
     {
-      "caption": "",
+      "caption": "Every trading day of 2026 so far, one square each.\n\nUp days: 125\nDown days: 122\nS&P 500 since Jan 1: +8.6%\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-24",
-      "images": [],
+      "images": [
+        "posts/2026-12-24/squares_2026-12-24.jpg"
+      ],
       "key": "2026-12-24:daily",
       "links": {},
       "name": "The year in squares",
       "notes": [],
       "slot": "",
-      "status": "planned",
+      "status": "waiting",
       "time": "19:00",
       "what": "Every trading day of the year",
       "why": ""
@@ -669,5 +677,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-24T00:08-05:00"
+  "updated": "2026-12-24T16:33-05:00"
 }
