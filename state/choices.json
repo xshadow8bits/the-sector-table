@@ -42,5 +42,17 @@
   "2026-12-23:pick": {
     "job": "league",
     "why": "Tech climbed 3 places in a week."
+  },
+  "2026-12-24:daily": {
+    "job": "squares",
+    "why": ""
+  },
+  "2026-12-24:list": {
+    "job": "top25_tsx",
+    "why": ""
+  },
+  "2026-12-24:pick": {
+    "job": "mood",
+    "why": "The fear index went from 20.4 to 14.8 in a week."
   }
 }
