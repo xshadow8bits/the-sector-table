@@ -415,11 +415,15 @@
         "posts/2026-12-24/mood_2026-12-24.jpg"
       ],
       "key": "2026-12-24:pick",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122117811537564173",
+        "instagram_feed": "https://www.instagram.com/p/DhWURpam_q0/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhWUTfUifRf"
+      },
       "name": "Mood meter",
       "notes": [],
       "slot": "Chart of the day",
-      "status": "waiting",
+      "status": "posted",
       "time": "17:45",
       "what": "How nervous Wall Street is",
       "why": "The fear index went from 20.4 to 14.8 in a week."
@@ -682,5 +686,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-24T17:32-05:00"
+  "updated": "2026-12-24T17:51-05:00"
 }
