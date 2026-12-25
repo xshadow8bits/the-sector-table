@@ -456,13 +456,14 @@
       ],
       "key": "2026-12-24:daily",
       "links": {
+        "facebook": "https://www.facebook.com/122117827773564173",
         "instagram_feed": "https://www.instagram.com/p/DhWchamj4fq/",
         "threads": "https://www.threads.com/@thesectortable/post/DhWci7mmO2t"
       },
       "name": "The year in squares",
       "notes": [],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "19:00",
       "what": "Every trading day of the year",
       "why": ""
@@ -693,5 +694,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-24T19:03-05:00"
+  "updated": "2026-12-24T19:20-05:00"
 }
