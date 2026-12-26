@@ -160,6 +160,11 @@ def cmd_due(argv):
             save(CHOICES, choices)
         pending[key] = {"job": job, "kind": entry["kind"], "caption": caption, "time": entry["time"],
                         "images": [p.relative_to(ROOT).as_posix() for p in images]}
+        if "story" in entry["kind"]:
+            try:
+                pending[key]["story"] = posts.story_image(images[0]).relative_to(ROOT).as_posix()
+            except Exception as e:  # the feed picture is used instead
+                print(f"::warning::{key}: no story picture ({type(e).__name__}: {e})", flush=True)
         print(f"Built {key} ({job}): {', '.join(pending[key]['images'])}", flush=True)
         save(PENDING, pending)
 
@@ -192,7 +197,8 @@ def cmd_publish(argv):
                 print(f"[dry run] {key} -> {target}: {urls}")
                 continue
             try:
-                done[target] = {"id": publish.send(target, urls, item["caption"]),
+                done[target] = {"id": publish.send(target, [base + item["story"]] if target == "instagram_story"
+                                                   and item.get("story") else urls, item["caption"]),
                                 "at": dt.datetime.now(NY).isoformat(timespec="seconds")}
                 print(f"Posted {key} -> {target}: {done[target]['id']}")
             except publish.PublishError as e:

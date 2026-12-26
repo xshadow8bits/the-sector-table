@@ -147,7 +147,7 @@ Jobs: `weather`, `league`, `scoreboard`, `cart`, `distance`, `squares`.
   Only `fetch_series()` in `market_data.py` must change.
 - X and TikTok are not included yet. X charges for its posting API.
   TikTok must approve an app before it can post publicly.
-- Stories use the same 4:5 image as the feed post. Instagram adds space above and below it.
+- Stories use a 1080 x 1920 version of the feed picture (`story_image` in `posts.py`).
 
 ## The 3D glass look
 

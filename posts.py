@@ -581,3 +581,29 @@ def _to_jpeg(png):
     Image.open(png).convert("RGB").save(jpg, "JPEG", quality=93, optimize=True, subsampling=0)
     png.unlink()
     return jpg
+
+
+def story_image(jpg):
+    """The feed picture (4:5) as a full story screen (1080 x 1920). The chart keeps its size in the
+    middle; its own background goes on above and below and gets darker toward the edges."""
+    import numpy as np
+    from PIL import Image
+    im = np.asarray(Image.open(jpg).convert("RGB")).astype(float)
+    h, w, _ = im.shape
+    pad = (round(w * 16 / 9) - h) // 2
+    dark = np.array([6, 8, 14.0])
+
+    def strip(rows):
+        row = rows.mean(axis=0)
+        wide = np.pad(row, ((60, 60), (0, 0)), mode="edge")
+        soft = np.stack([np.convolve(wide[:, c], np.ones(121) / 121, "valid") for c in range(3)], 1)
+        k = np.linspace(0, 1, pad)[:, None, None]  # 0 = next to the chart
+        near = np.clip(k / .25, 0, 1)
+        band = row * (1 - near) + soft * near
+        ease = (k * k * (3 - 2 * k)) * .85
+        return band * (1 - ease) + dark * ease + np.random.default_rng(1).normal(0, .7, (pad, w, 1))
+
+    full = np.concatenate([strip(im[:3])[::-1], im, strip(im[-3:])])
+    out = jpg.with_name(jpg.name.replace("_2", "_story_2", 1))
+    Image.fromarray(np.clip(full + .5, 0, 255).astype("uint8")).save(out, "JPEG", quality=93, subsampling=0)
+    return out
