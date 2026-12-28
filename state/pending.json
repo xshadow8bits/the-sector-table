@@ -31,18 +31,5 @@
       "feed"
     ],
     "time": "17:45"
-  },
-  "2026-12-28:weather": {
-    "caption": "Market weather for Monday, Dec 28, 2026.\n\nSunniest: Oil and gas +0.4% (Partly sunny)\nStormiest: Media and telecom -0.9% (Rain)\nWhole market (S&P 500): -0.2%\n\n4 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
-    "images": [
-      "posts/2026-12-28/weather_2026-12-28.jpg"
-    ],
-    "job": "weather",
-    "kind": [
-      "feed",
-      "story"
-    ],
-    "story": "posts/2026-12-28/weather_story_2026-12-28.jpg",
-    "time": "17:00"
   }
 }
