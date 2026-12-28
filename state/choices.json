@@ -54,5 +54,17 @@
   "2026-12-24:pick": {
     "job": "mood",
     "why": "The fear index went from 20.4 to 14.8 in a week."
+  },
+  "2026-12-28:daily": {
+    "job": "distance",
+    "why": ""
+  },
+  "2026-12-28:list": {
+    "job": "top25_sp500",
+    "why": ""
+  },
+  "2026-12-28:pick": {
+    "job": "everything",
+    "why": "Gold moved \u22121.1% today."
   }
 }
