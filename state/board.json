@@ -2,142 +2,6 @@
   "build_at": "16:30",
   "items": [
     {
-      "caption": "",
-      "date": "2026-12-18",
-      "images": [
-        "posts/2026-12-18/weather_2026-12-18.jpg"
-      ],
-      "key": "2026-12-18:weather",
-      "links": {},
-      "name": "Market weather",
-      "notes": [],
-      "slot": "",
-      "status": "missed",
-      "time": "17:00",
-      "what": "How each sector did today",
-      "why": ""
-    },
-    {
-      "caption": "",
-      "date": "2026-12-18",
-      "images": [
-        "posts/2026-12-18/season_2026-12-18.jpg"
-      ],
-      "key": "2026-12-18:season",
-      "links": {
-        "facebook": "https://www.facebook.com/122115354705564173",
-        "instagram_feed": "https://www.instagram.com/p/DhG8r1ejfpP/",
-        "threads": "https://www.threads.com/@thesectortable/post/DhG8uEymSqC"
-      },
-      "name": "Is this month usually good?",
-      "notes": [],
-      "slot": "",
-      "status": "posted",
-      "time": "18:36",
-      "what": "30 years of this month",
-      "why": ""
-    },
-    {
-      "caption": "",
-      "date": "2026-12-18",
-      "images": [
-        "posts/2026-12-18/top25_dow_2026-12-18.jpg"
-      ],
-      "key": "2026-12-18:top25_dow",
-      "links": {
-        "facebook": "https://www.facebook.com/122115355251564173",
-        "instagram_feed": "https://www.instagram.com/p/DhG8wVgDktm/",
-        "threads": "https://www.threads.com/@thesectortable/post/DhG8yjjmerN"
-      },
-      "name": "Dow top 25",
-      "notes": [],
-      "slot": "",
-      "status": "posted",
-      "time": "18:37",
-      "what": "The best stocks of the year",
-      "why": ""
-    },
-    {
-      "caption": "",
-      "date": "2026-12-18",
-      "images": [
-        "posts/2026-12-18/top25_nasdaq_2026-12-18.jpg"
-      ],
-      "key": "2026-12-18:top25_nasdaq",
-      "links": {
-        "facebook": "https://www.facebook.com/122115355647564173",
-        "instagram_feed": "https://www.instagram.com/p/DhG80S9Dnkp/",
-        "threads": "https://www.threads.com/@thesectortable/post/DhG82aEmSR7"
-      },
-      "name": "Nasdaq-100 top 25",
-      "notes": [],
-      "slot": "",
-      "status": "posted",
-      "time": "18:37",
-      "what": "The best stocks of the year",
-      "why": ""
-    },
-    {
-      "caption": "",
-      "date": "2026-12-18",
-      "images": [
-        "posts/2026-12-18/top25_sp500_2026-12-18.jpg"
-      ],
-      "key": "2026-12-18:top25_sp500",
-      "links": {
-        "facebook": "https://www.facebook.com/122115356091564173",
-        "instagram_feed": "https://www.instagram.com/p/DhG84NADQre/",
-        "threads": "https://www.threads.com/@thesectortable/post/DhG86eGGVra"
-      },
-      "name": "S&P 500 top 25",
-      "notes": [],
-      "slot": "",
-      "status": "posted",
-      "time": "18:38",
-      "what": "The best stocks of the year",
-      "why": ""
-    },
-    {
-      "caption": "",
-      "date": "2026-12-18",
-      "images": [
-        "posts/2026-12-18/top25_tsx_2026-12-18.jpg"
-      ],
-      "key": "2026-12-18:top25_tsx",
-      "links": {
-        "facebook": "https://www.facebook.com/122115356529564173",
-        "instagram_feed": "https://www.instagram.com/p/DhG88J0Dvrb/",
-        "threads": "https://www.threads.com/@thesectortable/post/DhG8-ZbGVPy"
-      },
-      "name": "TSX 60 top 25",
-      "notes": [],
-      "slot": "",
-      "status": "posted",
-      "time": "18:38",
-      "what": "The best Canadian stocks of the year",
-      "why": ""
-    },
-    {
-      "caption": "",
-      "date": "2026-12-18",
-      "images": [
-        "posts/2026-12-18/league_2026-12-18.jpg"
-      ],
-      "key": "2026-12-18:league",
-      "links": {
-        "facebook": "https://www.facebook.com/122115364089564173",
-        "instagram_feed": "https://www.instagram.com/p/DhHB0GQmX2p/",
-        "threads": "https://www.threads.com/@thesectortable/post/DhHB2g4mI1Q"
-      },
-      "name": "Sector league",
-      "notes": [],
-      "slot": "",
-      "status": "posted",
-      "time": "19:21",
-      "what": "Sectors ranked since Jan 1",
-      "why": ""
-    },
-    {
       "caption": "Market weather for Monday, Dec 21, 2026.\n\nSunniest: Media and telecom +1.1% (Sunny)\nStormiest: Everyday goods -2.1% (Storm)\nWhole market (S&P 500): +0.6%\n\n6 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-21",
       "images": [
@@ -317,7 +181,7 @@
         {
           "at": "2026-12-22T15:08:15Z",
           "n": 1,
-          "open": true,
+          "open": false,
           "text": "<img width=\"548\" height=\"847\" alt=\"image\" src=\"https://github.com/user-attachments/assets/036d838c-ea1e-4cdc-960e-14639f5e1405\" /> stories image are not fitting correctly."
         }
       ],
@@ -469,59 +333,67 @@
       "why": ""
     },
     {
-      "caption": "",
+      "caption": "Market weather for Monday, Dec 28, 2026.\n\nSunniest: Oil and gas +0.4% (Partly sunny)\nStormiest: Media and telecom -0.9% (Rain)\nWhole market (S&P 500): -0.2%\n\n4 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-28",
-      "images": [],
+      "images": [
+        "posts/2026-12-28/weather_2026-12-28.jpg"
+      ],
       "key": "2026-12-28:weather",
       "links": {},
       "name": "Market weather",
       "notes": [],
       "slot": "",
-      "status": "planned",
+      "status": "waiting",
       "time": "17:00",
       "what": "How each sector did today",
       "why": ""
     },
     {
-      "caption": "",
+      "caption": "The everything board, Dec 28, 2026.\n\nS&P 500: 7,419 (-0.2%)\n10-year US yield: 5.04% (+0.01 pts)\nGold: $3,608 (-1.1%)\nOil (WTI): $80.20 (-0.9%)\nBitcoin: $48,710 (-1.1%)\nUS dollar index: 106.42 (+0.3%)\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-28",
-      "images": [],
+      "images": [
+        "posts/2026-12-28/everything_2026-12-28.jpg"
+      ],
       "key": "2026-12-28:pick",
       "links": {},
-      "name": "Chart of the day",
+      "name": "Everything board",
       "notes": [],
-      "slot": "",
-      "status": "planned",
+      "slot": "Chart of the day",
+      "status": "waiting",
       "time": "17:45",
-      "what": "The script picks the most unusual chart after the close",
-      "why": ""
+      "what": "Stocks, gold, oil, Bitcoin and the dollar",
+      "why": "Gold moved \u22121.1% today."
     },
     {
-      "caption": "",
+      "caption": "The top 25 stocks of the S&P 500 so far in 2026, at the close on Dec 28. Ranked by price change since Jan 1.\n\n1. Moderna +696.3%\n2. Sandisk +195.6%\n3. Dell Technologies +184.1%\n4. Palo Alto Networks +171.5%\n5. Okta +167.1%\n6. Micron Technology +161.5%\n7. Fortinet +155.4%\n8. Bloom Energy +146.4%\n9. Advanced Micro Devices +126.1%\n10. Valero Energy +124.9%\n...\n\nBiggest climbs today:\nWestern Digital: up 2 to #15\nAdvanced Micro Devices: up 1 to #9\nValero Energy: up 1 to #10\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-28",
-      "images": [],
+      "images": [
+        "posts/2026-12-28/top25_sp500_2026-12-28.jpg"
+      ],
       "key": "2026-12-28:list",
       "links": {},
       "name": "S&P 500 top 25",
       "notes": [],
       "slot": "",
-      "status": "planned",
+      "status": "waiting",
       "time": "18:15",
       "what": "The best stocks of the year",
       "why": ""
     },
     {
-      "caption": "",
+      "caption": "How far is each sector below its highest close of the last 52 weeks?\n\nReal estate: -1.8%\nMedia and telecom: -2.6%\nEveryday goods: -3.7%\nHealth care: -4.4%\nShopping and cars: -4.8%\nBanks and finance: -5.4%\nMining and materials: -7.5%\nPower and water: -8.6%\nFactories and transport: -9.0%\nOil and gas: -11.0%\nTech: -17.2%\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-28",
-      "images": [],
+      "images": [
+        "posts/2026-12-28/distance_2026-12-28.jpg"
+      ],
       "key": "2026-12-28:daily",
       "links": {},
-      "name": "Everything board",
+      "name": "Distance from the top",
       "notes": [],
       "slot": "",
-      "status": "planned",
+      "status": "waiting",
       "time": "19:00",
-      "what": "Stocks, gold, oil, Bitcoin and the dollar",
+      "what": "How far each sector is below its high",
       "why": ""
     },
     {
@@ -691,8 +563,120 @@
       "time": "19:00",
       "what": "Days up or down in a row",
       "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2027-01-04",
+      "images": [],
+      "key": "2027-01-04:weather",
+      "links": {},
+      "name": "Market weather",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:00",
+      "what": "How each sector did today",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2027-01-04",
+      "images": [],
+      "key": "2027-01-04:pick",
+      "links": {},
+      "name": "Chart of the day",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:45",
+      "what": "The script picks the most unusual chart after the close",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2027-01-04",
+      "images": [],
+      "key": "2027-01-04:list",
+      "links": {},
+      "name": "S&P 500 top 25",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "18:15",
+      "what": "The best stocks of the year",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2027-01-04",
+      "images": [],
+      "key": "2027-01-04:daily",
+      "links": {},
+      "name": "Everything board",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "19:00",
+      "what": "Stocks, gold, oil, Bitcoin and the dollar",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2027-01-05",
+      "images": [],
+      "key": "2027-01-05:weather",
+      "links": {},
+      "name": "Market weather",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:00",
+      "what": "How each sector did today",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2027-01-05",
+      "images": [],
+      "key": "2027-01-05:pick",
+      "links": {},
+      "name": "Chart of the day",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:45",
+      "what": "The script picks the most unusual chart after the close",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2027-01-05",
+      "images": [],
+      "key": "2027-01-05:list",
+      "links": {},
+      "name": "Nasdaq-100 top 25",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "18:15",
+      "what": "The best stocks of the year",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2027-01-05",
+      "images": [],
+      "key": "2027-01-05:daily",
+      "links": {},
+      "name": "Podium of the day",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "19:00",
+      "what": "The biggest gains and drops",
+      "why": ""
     }
   ],
   "live": true,
-  "updated": "2026-12-25T23:52-05:00"
+  "updated": "2026-12-28T16:33-05:00"
 }
