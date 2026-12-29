@@ -360,7 +360,10 @@
         "posts/2026-12-29/cart_2026-12-29.jpg"
       ],
       "key": "2026-12-29:pick",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122119468155564173",
+        "threads": "https://www.threads.com/@thesectortable/post/DhjMVusAQRV"
+      },
       "name": "Shopping cart index",
       "notes": [],
       "slot": "Chart of the day",
@@ -683,5 +686,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-29T17:32-05:00"
+  "updated": "2026-12-29T17:51-05:00"
 }
