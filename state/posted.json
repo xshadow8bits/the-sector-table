@@ -466,11 +466,33 @@
       "url": "https://www.threads.com/@thesectortable/post/DhglZe4HDxR"
     }
   },
+  "2026-12-29:list": {
+    "facebook": {
+      "at": "2026-12-29T18:18:05-05:00",
+      "id": "122119472253564173",
+      "url": "https://www.facebook.com/122119472253564173"
+    },
+    "instagram_feed": {
+      "at": "2026-12-29T18:18:02-05:00",
+      "id": "17931558666205501",
+      "url": "https://www.instagram.com/p/DhjPTwfjxnO/"
+    },
+    "threads": {
+      "at": "2026-12-29T18:18:17-05:00",
+      "id": "18661033435001799",
+      "url": "https://www.threads.com/@thesectortable/post/DhjPVQoFurI"
+    }
+  },
   "2026-12-29:pick": {
     "facebook": {
       "at": "2026-12-29T17:51:55-05:00",
       "id": "122119468155564173",
       "url": "https://www.facebook.com/122119468155564173"
+    },
+    "instagram_feed": {
+      "at": "2026-12-29T18:18:26-05:00",
+      "id": "18003372669109653",
+      "url": "https://www.instagram.com/p/DhjPWufDWzV/"
     },
     "threads": {
       "at": "2026-12-29T17:52:09-05:00",

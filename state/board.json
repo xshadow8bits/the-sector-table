@@ -362,12 +362,13 @@
       "key": "2026-12-29:pick",
       "links": {
         "facebook": "https://www.facebook.com/122119468155564173",
+        "instagram_feed": "https://www.instagram.com/p/DhjPWufDWzV/",
         "threads": "https://www.threads.com/@thesectortable/post/DhjMVusAQRV"
       },
       "name": "Shopping cart index",
       "notes": [],
       "slot": "Chart of the day",
-      "status": "waiting",
+      "status": "posted",
       "time": "17:45",
       "what": "10 brands you buy from",
       "why": "Lululemon moved +8.7% in a week."
@@ -379,11 +380,15 @@
         "posts/2026-12-29/top25_nasdaq_2026-12-29.jpg"
       ],
       "key": "2026-12-29:list",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122119472253564173",
+        "instagram_feed": "https://www.instagram.com/p/DhjPTwfjxnO/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhjPVQoFurI"
+      },
       "name": "Nasdaq-100 top 25",
       "notes": [],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "18:15",
       "what": "The best stocks of the year",
       "why": ""
@@ -686,5 +691,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-29T17:51-05:00"
+  "updated": "2026-12-29T18:17-05:00"
 }
