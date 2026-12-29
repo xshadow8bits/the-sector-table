@@ -2,87 +2,6 @@
   "build_at": "16:30",
   "items": [
     {
-      "caption": "Market weather for Monday, Dec 21, 2026.\n\nSunniest: Media and telecom +1.1% (Sunny)\nStormiest: Everyday goods -2.1% (Storm)\nWhole market (S&P 500): +0.6%\n\n6 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
-      "date": "2026-12-21",
-      "images": [
-        "posts/2026-12-21/weather_2026-12-21.jpg"
-      ],
-      "key": "2026-12-21:weather",
-      "links": {
-        "facebook": "https://www.facebook.com/122116661463564173",
-        "instagram_feed": "https://www.instagram.com/p/DhOjyyGjbwb/",
-        "instagram_story": null,
-        "threads": "https://www.threads.com/@thesectortable/post/DhOj0qtmXdw"
-      },
-      "name": "Market weather",
-      "notes": [],
-      "slot": "",
-      "status": "posted",
-      "time": "17:00",
-      "what": "How each sector did today",
-      "why": ""
-    },
-    {
-      "caption": "Streak counter, Dec 21, 2026.\n\nThe S&P 500 rose 4 days in a row.\nLongest up streak in 2026: 9 days (May 20 to Jun 2).\nLongest down streak in 2026: 7 days (Nov 12 to Nov 20).\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
-      "date": "2026-12-21",
-      "images": [
-        "posts/2026-12-21/streak_2026-12-21.jpg"
-      ],
-      "key": "2026-12-21:pick",
-      "links": {
-        "facebook": "https://www.facebook.com/122116665489564173",
-        "instagram_feed": "https://www.instagram.com/p/DhOl41zlhIf/",
-        "threads": "https://www.threads.com/@thesectortable/post/DhOl6WqGWvf"
-      },
-      "name": "Streak counter",
-      "notes": [],
-      "slot": "Chart of the day",
-      "status": "posted",
-      "time": "17:45",
-      "what": "Days up or down in a row",
-      "why": "The S&P 500 went up 4 days in a row."
-    },
-    {
-      "caption": "The top 25 stocks of the S&P 500 so far in 2026, at the close on Dec 21. Ranked by price change since Jan 1.\n\n1. Moderna +733.0%\n2. Sandisk +209.5%\n3. Dell Technologies +182.6%\n4. Micron Technology +180.3%\n5. Palo Alto Networks +167.8%\n6. Okta +159.3%\n7. Fortinet +145.7%\n8. Bloom Energy +142.5%\n9. Advanced Micro Devices +135.8%\n10. SharkNinja +126.4%\n...\n\nBiggest climbs today:\nFortinet: up 2 to #7\nDell Technologies: up 1 to #3\nMarathon Petroleum: up 1 to #11\n\nNew in the top 25: Arista Networks\nDropped out: Texas Instruments\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
-      "date": "2026-12-21",
-      "images": [
-        "posts/2026-12-21/top25_sp500_2026-12-21.jpg"
-      ],
-      "key": "2026-12-21:list",
-      "links": {
-        "facebook": "https://www.facebook.com/122116669659564173",
-        "instagram_feed": "https://www.instagram.com/p/DhOo8RDie8y/",
-        "threads": "https://www.threads.com/@thesectortable/post/DhOo-YrnOVy"
-      },
-      "name": "S&P 500 top 25",
-      "notes": [],
-      "slot": "",
-      "status": "posted",
-      "time": "18:15",
-      "what": "The best stocks of the year",
-      "why": ""
-    },
-    {
-      "caption": "How far is each sector below its highest close of the last 52 weeks?\n\nMedia and telecom: -4.0%\nReal estate: -4.5%\nShopping and cars: -5.6%\nEveryday goods: -5.8%\nHealth care: -6.1%\nBanks and finance: -7.2%\nMining and materials: -9.4%\nPower and water: -10.2%\nFactories and transport: -10.6%\nOil and gas: -13.5%\nTech: -16.5%\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
-      "date": "2026-12-21",
-      "images": [
-        "posts/2026-12-21/distance_2026-12-21.jpg"
-      ],
-      "key": "2026-12-21:daily",
-      "links": {
-        "facebook": "https://www.facebook.com/122116684929564173",
-        "instagram_feed": "https://www.instagram.com/p/DhOuFJVmrn-/",
-        "threads": "https://www.threads.com/@thesectortable/post/DhOuHVklpCD"
-      },
-      "name": "Distance from the top",
-      "notes": [],
-      "slot": "",
-      "status": "posted",
-      "time": "19:00",
-      "what": "How far each sector is below its high",
-      "why": ""
-    },
-    {
       "caption": "Market weather for Tuesday, Dec 22, 2026.\n\nSunniest: Oil and gas +1.5% (Sunny)\nStormiest: Tech -2.3% (Storm)\nWhole market (S&P 500): -0.4%\n\n9 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-22",
       "images": [
@@ -692,8 +611,64 @@
       "time": "19:00",
       "what": "The biggest gains and drops",
       "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2027-01-06",
+      "images": [],
+      "key": "2027-01-06:weather",
+      "links": {},
+      "name": "Market weather",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:00",
+      "what": "How each sector did today",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2027-01-06",
+      "images": [],
+      "key": "2027-01-06:pick",
+      "links": {},
+      "name": "Chart of the day",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "17:45",
+      "what": "The script picks the most unusual chart after the close",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2027-01-06",
+      "images": [],
+      "key": "2027-01-06:list",
+      "links": {},
+      "name": "Dow top 25",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "18:15",
+      "what": "The best stocks of the year",
+      "why": ""
+    },
+    {
+      "caption": "",
+      "date": "2027-01-06",
+      "images": [],
+      "key": "2027-01-06:daily",
+      "links": {},
+      "name": "Mood meter",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "19:00",
+      "what": "How nervous Wall Street is",
+      "why": ""
     }
   ],
   "live": true,
-  "updated": "2026-12-28T21:47-05:00"
+  "updated": "2026-12-29T01:10-05:00"
 }
