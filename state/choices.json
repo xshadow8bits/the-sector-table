@@ -66,5 +66,17 @@
   "2026-12-28:pick": {
     "job": "everything",
     "why": "Gold moved \u22121.1% today."
+  },
+  "2026-12-29:daily": {
+    "job": "podium",
+    "why": ""
+  },
+  "2026-12-29:list": {
+    "job": "top25_nasdaq",
+    "why": ""
+  },
+  "2026-12-29:pick": {
+    "job": "cart",
+    "why": "Lululemon moved +8.7% in a week."
   }
 }
