@@ -400,11 +400,15 @@
         "posts/2026-12-28/distance_2026-12-28.jpg"
       ],
       "key": "2026-12-28:daily",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122119168011564173",
+        "instagram_feed": "https://www.instagram.com/p/DhgwQlgjdbo/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhgwSU0FsSk"
+      },
       "name": "Distance from the top",
       "notes": [],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "19:00",
       "what": "How far each sector is below its high",
       "why": ""
@@ -691,5 +695,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-28T18:36-05:00"
+  "updated": "2026-12-28T19:08-05:00"
 }
