@@ -333,59 +333,67 @@
       "why": ""
     },
     {
-      "caption": "",
+      "caption": "Market weather for Wednesday, Dec 30, 2026.\n\nSunniest: Health care -0.6% (Rain)\nStormiest: Mining and materials -1.7% (Storm)\nWhole market (S&P 500): -0.9%\n\n0 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-30",
-      "images": [],
+      "images": [
+        "posts/2026-12-30/weather_2026-12-30.jpg"
+      ],
       "key": "2026-12-30:weather",
       "links": {},
       "name": "Market weather",
       "notes": [],
       "slot": "",
-      "status": "planned",
+      "status": "waiting",
       "time": "17:00",
       "what": "How each sector did today",
       "why": ""
     },
     {
-      "caption": "",
+      "caption": "The everything board, Dec 30, 2026.\n\nS&P 500: 7,331 (-0.8%)\n10-year US yield: 5.06% (-0.01 pts)\nGold: $3,532 (-0.9%)\nOil (WTI): $77.07 (-2.4%)\nBitcoin: $48,859 (+1.7%)\nUS dollar index: 106.98 (+0.2%)\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-30",
-      "images": [],
+      "images": [
+        "posts/2026-12-30/everything_2026-12-30.jpg"
+      ],
       "key": "2026-12-30:pick",
       "links": {},
-      "name": "Chart of the day",
+      "name": "Everything board",
       "notes": [],
-      "slot": "",
-      "status": "planned",
+      "slot": "Chart of the day",
+      "status": "waiting",
       "time": "17:45",
-      "what": "The script picks the most unusual chart after the close",
-      "why": ""
+      "what": "Stocks, gold, oil, Bitcoin and the dollar",
+      "why": "Oil (WTI) moved \u22122.4% today."
     },
     {
-      "caption": "",
+      "caption": "The top 25 stocks of the Dow Jones so far in 2026, at the close on Dec 30. Ranked by price change since Jan 1.\n\n1. Cisco Systems +78.3%\n2. Amgen +44.5%\n3. Chevron +39.8%\n4. Coca-Cola +34.6%\n5. Travelers Companies +32.9%\n6. Merck +30.3%\n7. Visa +26.3%\n8. Apple +25.1%\n9. Johnson & Johnson +24.6%\n10. Procter & Gamble +21.3%\n...\n\nBiggest climbs today:\nAmazon: up 1 to #12\nIBM: up 1 to #19\nMicrosoft: up 1 to #21\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-30",
-      "images": [],
+      "images": [
+        "posts/2026-12-30/top25_dow_2026-12-30.jpg"
+      ],
       "key": "2026-12-30:list",
       "links": {},
       "name": "Dow top 25",
       "notes": [],
       "slot": "",
-      "status": "planned",
+      "status": "waiting",
       "time": "18:15",
       "what": "The best stocks of the year",
       "why": ""
     },
     {
-      "caption": "",
+      "caption": "If you put $1,000 in each of these on Jan 1, 2026:\n\nOil and gas stocks: $1,402\nCanadian banks: $1,180\nAI stocks: $1,167\nEveryday goods stocks: $1,134\nS&P 500: $1,070\nGold: $813\n\nBaskets split the $1,000 equally. Price change only, dividends not included.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-30",
-      "images": [],
+      "images": [
+        "posts/2026-12-30/scoreboard_2026-12-30.jpg"
+      ],
       "key": "2026-12-30:daily",
       "links": {},
-      "name": "Mood meter",
+      "name": "The $1,000 scoreboard",
       "notes": [],
       "slot": "",
-      "status": "planned",
+      "status": "waiting",
       "time": "19:00",
-      "what": "How nervous Wall Street is",
+      "what": "What $1,000 from Jan 1 is worth",
       "why": ""
     },
     {
@@ -670,5 +678,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-30T00:15-05:00"
+  "updated": "2026-12-30T16:33-05:00"
 }
