@@ -78,5 +78,17 @@
   "2026-12-29:pick": {
     "job": "cart",
     "why": "Lululemon moved +8.7% in a week."
+  },
+  "2026-12-30:daily": {
+    "job": "scoreboard",
+    "why": ""
+  },
+  "2026-12-30:list": {
+    "job": "top25_dow",
+    "why": ""
+  },
+  "2026-12-30:pick": {
+    "job": "everything",
+    "why": "Oil (WTI) moved \u22122.4% today."
   }
 }
