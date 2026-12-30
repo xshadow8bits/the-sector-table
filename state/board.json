@@ -342,12 +342,13 @@
       "links": {
         "facebook": "https://www.facebook.com/122119812081564173",
         "instagram_feed": "https://www.instagram.com/p/Dhl3oM2jcna/",
-        "instagram_story": null
+        "instagram_story": null,
+        "threads": "https://www.threads.com/@thesectortable/post/Dhl315Po4g_"
       },
       "name": "Market weather",
       "notes": [],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "17:00",
       "what": "How each sector did today",
       "why": ""
@@ -690,5 +691,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-30T18:47-05:00"
+  "updated": "2026-12-30T18:50-05:00"
 }
