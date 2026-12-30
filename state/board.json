@@ -400,11 +400,15 @@
         "posts/2026-12-29/podium_2026-12-29.jpg"
       ],
       "key": "2026-12-29:daily",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122119480155564173",
+        "instagram_feed": "https://www.instagram.com/p/DhjUdpsoBBe/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhjUfoRjq7H"
+      },
       "name": "Podium of the day",
       "notes": [],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "19:00",
       "what": "The biggest gains and drops",
       "why": ""
@@ -691,5 +695,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-29T18:35-05:00"
+  "updated": "2026-12-29T19:02-05:00"
 }
