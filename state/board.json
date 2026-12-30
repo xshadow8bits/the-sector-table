@@ -339,7 +339,11 @@
         "posts/2026-12-30/weather_2026-12-30.jpg"
       ],
       "key": "2026-12-30:weather",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122119812081564173",
+        "instagram_feed": "https://www.instagram.com/p/Dhl3oM2jcna/",
+        "instagram_story": null
+      },
       "name": "Market weather",
       "notes": [],
       "slot": "",
@@ -355,11 +359,15 @@
         "posts/2026-12-30/everything_2026-12-30.jpg"
       ],
       "key": "2026-12-30:pick",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122119811763564173",
+        "instagram_feed": "https://www.instagram.com/p/Dhl3k3JDVD_/",
+        "threads": "https://www.threads.com/@thesectortable/post/Dhl3mq_mT3a"
+      },
       "name": "Everything board",
       "notes": [],
       "slot": "Chart of the day",
-      "status": "waiting",
+      "status": "posted",
       "time": "17:45",
       "what": "Stocks, gold, oil, Bitcoin and the dollar",
       "why": "Oil (WTI) moved \u22122.4% today."
@@ -371,11 +379,15 @@
         "posts/2026-12-30/top25_dow_2026-12-30.jpg"
       ],
       "key": "2026-12-30:list",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122119811355564173",
+        "instagram_feed": "https://www.instagram.com/p/Dhl3hBQjQEl/",
+        "threads": "https://www.threads.com/@thesectortable/post/Dhl3jQfGSuv"
+      },
       "name": "Dow top 25",
       "notes": [],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "18:15",
       "what": "The best stocks of the year",
       "why": ""
@@ -678,5 +690,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-30T16:50-05:00"
+  "updated": "2026-12-30T18:47-05:00"
 }
