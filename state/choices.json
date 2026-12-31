@@ -90,5 +90,17 @@
   "2026-12-30:pick": {
     "job": "everything",
     "why": "Oil (WTI) moved \u22122.4% today."
+  },
+  "2026-12-31:daily": {
+    "job": "squares",
+    "why": ""
+  },
+  "2026-12-31:list": {
+    "job": "top25_tsx",
+    "why": ""
+  },
+  "2026-12-31:pick": {
+    "job": "streak",
+    "why": "The S&P 500 went down 4 days in a row."
   }
 }
