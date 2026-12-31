@@ -400,11 +400,15 @@
         "posts/2026-12-30/scoreboard_2026-12-30.jpg"
       ],
       "key": "2026-12-30:daily",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122119814079564173",
+        "instagram_feed": "https://www.instagram.com/p/Dhl5QY9GoRS/",
+        "threads": "https://www.threads.com/@thesectortable/post/Dhl5Sa0jh8a"
+      },
       "name": "The $1,000 scoreboard",
       "notes": [],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "19:00",
       "what": "What $1,000 from Jan 1 is worth",
       "why": ""
@@ -691,5 +695,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-30T18:50-05:00"
+  "updated": "2026-12-30T19:02-05:00"
 }
