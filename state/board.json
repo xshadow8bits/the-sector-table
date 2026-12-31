@@ -326,59 +326,67 @@
       "why": ""
     },
     {
-      "caption": "",
+      "caption": "Market weather for Thursday, Dec 31, 2026.\n\nSunniest: Oil and gas +0.1% (Cloudy)\nStormiest: Factories and transport -1.5% (Storm)\nWhole market (S&P 500): -0.8%\n\n1 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-31",
-      "images": [],
+      "images": [
+        "posts/2026-12-31/weather_2026-12-31.jpg"
+      ],
       "key": "2026-12-31:weather",
       "links": {},
       "name": "Market weather",
       "notes": [],
       "slot": "",
-      "status": "planned",
+      "status": "waiting",
       "time": "17:00",
       "what": "How each sector did today",
       "why": ""
     },
     {
-      "caption": "",
+      "caption": "Streak counter, Dec 31, 2026.\n\nThe S&P 500 fell 4 days in a row.\nLongest up streak in 2026: 9 days (May 20 to Jun 2).\nLongest down streak in 2026: 7 days (Nov 12 to Nov 20).\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-31",
-      "images": [],
+      "images": [
+        "posts/2026-12-31/streak_2026-12-31.jpg"
+      ],
       "key": "2026-12-31:pick",
       "links": {},
-      "name": "Chart of the day",
+      "name": "Streak counter",
       "notes": [],
-      "slot": "",
-      "status": "planned",
+      "slot": "Chart of the day",
+      "status": "waiting",
       "time": "17:45",
-      "what": "The script picks the most unusual chart after the close",
-      "why": ""
+      "what": "Days up or down in a row",
+      "why": "The S&P 500 went down 4 days in a row."
     },
     {
-      "caption": "",
+      "caption": "The top 25 stocks of the TSX 60 so far in 2026, at the close on Dec 31. Ranked by price change since Jan 1.\n\n1. Cenovus Energy +66.2%\n2. Suncor Energy +63.5%\n3. Imperial Oil +46.2%\n4. Canadian Natural +45.0%\n5. Pembina Pipeline +44.4%\n6. CPKC +30.7%\n7. Power Corp +30.2%\n8. CN Rail +29.8%\n9. TC Energy +29.0%\n10. Franco-Nevada +28.2%\n...\n\nBiggest climbs today:\nWheaton Precious Metals: up 7 to #15\nImperial Oil: up 1 to #3\nCanadian Natural: up 1 to #4\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-31",
-      "images": [],
+      "images": [
+        "posts/2026-12-31/top25_tsx_2026-12-31.jpg"
+      ],
       "key": "2026-12-31:list",
       "links": {},
       "name": "TSX 60 top 25",
       "notes": [],
       "slot": "",
-      "status": "planned",
+      "status": "waiting",
       "time": "18:15",
       "what": "The best Canadian stocks of the year",
       "why": ""
     },
     {
-      "caption": "",
+      "caption": "Every trading day of 2026 so far, one square each.\n\nUp days: 125\nDown days: 126\nS&P 500 since Jan 1: +6.1%\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-31",
-      "images": [],
+      "images": [
+        "posts/2026-12-31/squares_2026-12-31.jpg"
+      ],
       "key": "2026-12-31:daily",
       "links": {},
-      "name": "Streak counter",
+      "name": "The year in squares",
       "notes": [],
       "slot": "",
-      "status": "planned",
+      "status": "waiting",
       "time": "19:00",
-      "what": "Days up or down in a row",
+      "what": "Every trading day of the year",
       "why": ""
     },
     {
@@ -663,5 +671,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-31T00:19-05:00"
+  "updated": "2026-12-31T16:33-05:00"
 }
