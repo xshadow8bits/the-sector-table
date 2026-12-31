@@ -612,6 +612,23 @@
       "url": "https://www.threads.com/@thesectortable/post/Dhl315Po4g_"
     }
   },
+  "2026-12-31:pick": {
+    "facebook": {
+      "at": "2026-12-31T17:51:28-05:00",
+      "id": "122120125845564173",
+      "url": "https://www.facebook.com/122120125845564173"
+    },
+    "instagram_feed": {
+      "at": "2026-12-31T17:51:25-05:00",
+      "id": "17922245343471806",
+      "url": "https://www.instagram.com/p/DhoV2vVDn7P/"
+    },
+    "threads": {
+      "at": "2026-12-31T17:51:43-05:00",
+      "id": "17894262669476568",
+      "url": "https://www.threads.com/@thesectortable/post/DhoV4HEnJt0"
+    }
+  },
   "2026-12-31:weather": {
     "facebook": {
       "at": "2026-12-31T17:33:02-05:00",
