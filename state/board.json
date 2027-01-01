@@ -2,87 +2,6 @@
   "build_at": "16:30",
   "items": [
     {
-      "caption": "Market weather for Thursday, Dec 24, 2026.\n\nSunniest: Media and telecom +1.2% (Sunny)\nStormiest: Tech +0.4% (Partly sunny)\nWhole market (S&P 500): +0.8%\n\n11 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
-      "date": "2026-12-24",
-      "images": [
-        "posts/2026-12-24/weather_2026-12-24.jpg"
-      ],
-      "key": "2026-12-24:weather",
-      "links": {
-        "facebook": "https://www.facebook.com/122117808153564173",
-        "instagram_feed": "https://www.instagram.com/p/DhWSLLwIICV/",
-        "instagram_story": null,
-        "threads": "https://www.threads.com/@thesectortable/post/DhWSMr8iYBP"
-      },
-      "name": "Market weather",
-      "notes": [],
-      "slot": "",
-      "status": "posted",
-      "time": "17:00",
-      "what": "How each sector did today",
-      "why": ""
-    },
-    {
-      "caption": "Mood meter, Dec 24, 2026: Calm.\n\nThe fear index (VIX) closed at 14.8. A week ago it was 20.4.\n1-year range: 14.2 to 35.9.\n\nThe VIX shows how big the market expects S&P 500 swings to be over the next 30 days.\nCalm below 15. Scared above 30.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
-      "date": "2026-12-24",
-      "images": [
-        "posts/2026-12-24/mood_2026-12-24.jpg"
-      ],
-      "key": "2026-12-24:pick",
-      "links": {
-        "facebook": "https://www.facebook.com/122117811537564173",
-        "instagram_feed": "https://www.instagram.com/p/DhWURpam_q0/",
-        "threads": "https://www.threads.com/@thesectortable/post/DhWUTfUifRf"
-      },
-      "name": "Mood meter",
-      "notes": [],
-      "slot": "Chart of the day",
-      "status": "posted",
-      "time": "17:45",
-      "what": "How nervous Wall Street is",
-      "why": "The fear index went from 20.4 to 14.8 in a week."
-    },
-    {
-      "caption": "The top 25 stocks of the TSX 60 so far in 2026, at the close on Dec 24. Ranked by price change since Jan 1.\n\n1. Cenovus Energy +62.7%\n2. Suncor Energy +59.6%\n3. Pembina Pipeline +43.9%\n4. Canadian Natural +42.0%\n5. Imperial Oil +41.3%\n6. Power Corp +33.1%\n7. CPKC +32.2%\n8. TC Energy +30.6%\n9. CN Rail +30.2%\n10. Franco-Nevada +29.1%\n...\n\nBiggest climbs today:\nWheaton Precious Metals: up 2 to #14\nCanadian Natural: up 1 to #4\nPower Corp: up 1 to #6\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
-      "date": "2026-12-24",
-      "images": [
-        "posts/2026-12-24/top25_tsx_2026-12-24.jpg"
-      ],
-      "key": "2026-12-24:list",
-      "links": {
-        "facebook": "https://www.facebook.com/122117816241564173",
-        "instagram_feed": "https://www.instagram.com/p/DhWXUI7pHhF/",
-        "threads": "https://www.threads.com/@thesectortable/post/DhWXWaUkR_K"
-      },
-      "name": "TSX 60 top 25",
-      "notes": [],
-      "slot": "",
-      "status": "posted",
-      "time": "18:15",
-      "what": "The best Canadian stocks of the year",
-      "why": ""
-    },
-    {
-      "caption": "Every trading day of 2026 so far, one square each.\n\nUp days: 125\nDown days: 122\nS&P 500 since Jan 1: +8.6%\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
-      "date": "2026-12-24",
-      "images": [
-        "posts/2026-12-24/squares_2026-12-24.jpg"
-      ],
-      "key": "2026-12-24:daily",
-      "links": {
-        "facebook": "https://www.facebook.com/122117827773564173",
-        "instagram_feed": "https://www.instagram.com/p/DhWchamj4fq/",
-        "threads": "https://www.threads.com/@thesectortable/post/DhWci7mmO2t"
-      },
-      "name": "The year in squares",
-      "notes": [],
-      "slot": "",
-      "status": "posted",
-      "time": "19:00",
-      "what": "Every trading day of the year",
-      "why": ""
-    },
-    {
       "caption": "Market weather for Monday, Dec 28, 2026.\n\nSunniest: Oil and gas +0.4% (Partly sunny)\nStormiest: Media and telecom -0.9% (Rain)\nWhole market (S&P 500): -0.2%\n\n4 of 11 sectors went up today.\n\nFollow @thesectortable for the stock market in plain English, every market day.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #marketupdate #personalfinance",
       "date": "2026-12-28",
       "images": [
@@ -688,5 +607,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-31T20:13-05:00"
+  "updated": "2027-01-01T00:41-05:00"
 }
