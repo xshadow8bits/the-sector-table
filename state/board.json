@@ -326,6 +326,23 @@
       "why": ""
     },
     {
+      "caption": "The 10 best stocks of 2026.\n\nModerna finished first: +765%. Most of it came on one day, August 19, after good results for a skin cancer treatment. Sandisk was up more than 850% in June and finished fourth.\n\nThe whole S&P 500 rose about 6%, and about 2 in 5 stocks fell. In January, nobody knew this list.\n\nFollow @thesectortable for the stock market in plain English.\n\nFor information only. Not investment advice.\n.\n#stockmarket #investing #stocks #sp500 #2026",
+      "date": "2027-01-03",
+      "images": [
+        "docs/videos/best_stocks_2026.jpg"
+      ],
+      "key": "2027-01-03:video",
+      "links": {},
+      "name": "The 10 best stocks of 2026",
+      "notes": [],
+      "slot": "",
+      "status": "planned",
+      "time": "11:00",
+      "video": "https://xshadow8bits.github.io/the-sector-table/videos/best_stocks_2026.mp4",
+      "what": "Year video: the 10 best S&P 500 stocks, January to December",
+      "why": ""
+    },
+    {
       "caption": "",
       "date": "2027-01-04",
       "images": [],
@@ -607,5 +624,5 @@
     }
   ],
   "live": true,
-  "updated": "2027-01-01T00:41-05:00"
+  "updated": "2027-01-01T16:33-05:00"
 }
