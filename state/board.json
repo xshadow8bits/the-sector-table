@@ -393,11 +393,15 @@
         "posts/2026-12-31/squares_2026-12-31.jpg"
       ],
       "key": "2026-12-31:daily",
-      "links": {},
+      "links": {
+        "facebook": "https://www.facebook.com/122120138493564173",
+        "instagram_feed": "https://www.instagram.com/p/DhoeCvKHigI/",
+        "threads": "https://www.threads.com/@thesectortable/post/DhoeEQ0odK0"
+      },
       "name": "The year in squares",
       "notes": [],
       "slot": "",
-      "status": "waiting",
+      "status": "posted",
       "time": "19:00",
       "what": "Every trading day of the year",
       "why": ""
@@ -684,5 +688,5 @@
     }
   ],
   "live": true,
-  "updated": "2026-12-31T18:35-05:00"
+  "updated": "2026-12-31T19:02-05:00"
 }
