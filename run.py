@@ -128,9 +128,24 @@ def write_board(now, commands):
                              {i["key"]: i["caption"] for i in load(BOARD, {}).get("items", [])}, choices))
 
 
+def add_videos(now, posted, pending, skipped):
+    """Finished videos of today (videos.json). They need no prices, so weekends are fine."""
+    for v in cfg.VIDEOS:
+        key = f"{v['date']}:video"
+        if v["date"] != str(now.date()) or key in pending or key in skipped or all(
+                t in posted.get(key, {}) for t in publish.targets(["reel"])):
+            continue
+        pending[key] = {"job": "video", "kind": ["reel"], "caption": v["caption"], "time": v["time"],
+                        "images": [f"docs/videos/{v['file']}.jpg"],
+                        "urls": [cfg.VIDEO_BASE + v["file"] + x for x in (".mp4", ".jpg")]}
+        print(f"Added {key}: {v['name']}", flush=True)
+        save(PENDING, pending)
+
+
 def cmd_due(argv):
     now = now_ny(argv)
     posted, pending, skipped = load(POSTED, {}), load(PENDING, {}), load(SKIPPED, {})
+    add_videos(now, posted, pending, skipped)
     jobs = due_jobs(now, posted, pending, skipped)
     clean_old_images(now.date())
     if not jobs:
@@ -188,7 +203,7 @@ def cmd_publish(argv):
         if choice != "approve" and f"{now:%H:%M}" < item.get("time", "00:00"):
             print(f"Waiting until {item['time']} ET: {key}")
             continue
-        urls = [base + p for p in item["images"]]
+        urls = item.get("urls") or [base + p for p in item["images"]]
         done = posted.setdefault(key, {})
         for target in publish.targets(item["kind"]):
             if target in done:

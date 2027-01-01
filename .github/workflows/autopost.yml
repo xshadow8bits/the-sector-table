@@ -8,6 +8,7 @@ on:
   schedule:
     - cron: "*/30 20-23 * * 1-5"   # backup: 20:00-23:59 UTC, Mon-Fri
     - cron: "*/30 0-1 * * 2-6"     # backup: 00:00-01:59 UTC, the next UTC day
+    - cron: "7,37 15-20 * * 0,6"   # backup for the weekend videos (videos.json), 11 AM New York time
   issues:
     types: [opened]                # an approval or a hold from the schedule page (review.py)
   workflow_dispatch:               # cron-job.org, or the "Run workflow" button

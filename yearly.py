@@ -185,7 +185,7 @@ def short_name(name):
         name = name[4:]
     name = name.split(" Common Stock")[0]
     for cut in [" Corporation", " Corp.", " Corp", " Incorporated", ", Inc.", " Inc.", " Inc",
-                " Limited", " Ltd.", " Ltd", " plc", " Company", " Co.", " Holdings",
+                " Limited", " Ltd.", " Ltd", " plc", ", PBC", " Company", " Co.", " Holdings",
                 " Group", " (The)", " Class A", " Class B", " Class C"]:
         name = name.replace(cut, "")
     return name.strip(" ,&")

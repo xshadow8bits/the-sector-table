@@ -114,11 +114,12 @@ def check():
             "Connection OK. Nothing was posted."]
 
 
-def instagram_reel(url, caption):
+def instagram_reel(url, caption, cover=None):
     """Video as a Reel, also shown in the main feed. Video processing can take minutes."""
     ig = os.environ["IG_USER_ID"]
     cid = _call("POST", f"{ig}/media", {"media_type": "REELS", "video_url": url,
-                                         "caption": caption, "share_to_feed": "true"})["id"]
+                                         "caption": caption, "share_to_feed": "true",
+                                         **({"cover_url": cover} if cover else {})})["id"]
     _wait_ready(cid, timeout=600)
     return _call("POST", f"{ig}/media_publish", {"creation_id": cid})["id"]
 
@@ -308,7 +309,7 @@ def send(target, urls, caption):
     if target == "facebook":
         return facebook(urls, caption)
     if target == "instagram_reel":
-        return instagram_reel(urls[0], caption)
+        return instagram_reel(urls[0], caption, urls[1] if len(urls) > 1 else None)
     if target == "facebook_video":
         return facebook_video(urls[0], caption)
     if target == "youtube_short":

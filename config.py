@@ -1,4 +1,7 @@
 """Everything you can change without touching the code."""
+import json
+from pathlib import Path
+
 
 BRAND = {
     "name": "The Sector Table",
@@ -150,6 +153,11 @@ PERIODS = ["month", "quarter", "half", "year"]
 if POST_VIDEOS:
     SCHEDULE += [{"job": f"{p}_{k}", "days": [0, 1, 2, 3, 4], "time": "19:00", "kind": ["reel"],
                   "when": f"end_of_{p}"} for p in PERIODS for k in INDEXES]
+# Finished videos with a fixed date, any day of the week: videos.json. One per day, job name "video".
+# "file" is the name of docs/videos/NAME.mp4 and NAME.jpg (cover). They are served by GitHub Pages,
+# because Pages sends them as video/mp4 (raw.githubusercontent.com does not).
+VIDEOS = json.loads(Path(__file__).with_name("videos.json").read_text(encoding="utf-8"))
+VIDEO_BASE = "https://xshadow8bits.github.io/the-sector-table/videos/"
 # A due post is still sent if the scheduled run starts late, up to this many minutes.
 LATE_WINDOW_MIN = 120
 

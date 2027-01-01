@@ -53,10 +53,6 @@
    "Albemarle Corporation"
   ],
   [
-   "ARE",
-   "Alexandria Real Estate Equities"
-  ],
-  [
    "ALGN",
    "Align Technology"
   ],
@@ -387,6 +383,10 @@
   [
    "CHTR",
    "Charter Communications"
+  ],
+  [
+   "LNG",
+   "Cheniere Energy"
   ],
   [
    "CVX",
@@ -1281,10 +1281,6 @@
    "Morgan Stanley"
   ],
   [
-   "MOS",
-   "Mosaic Company (The)"
-  ],
-  [
    "MSI",
    "Motorola Solutions"
   ],
@@ -1575,6 +1571,10 @@
   [
    "ROK",
    "Rockwell Automation"
+  ],
+  [
+   "ROIV",
+   "Roivant Sciences"
   ],
   [
    "ROL",
@@ -2035,16 +2035,20 @@
    "Space Exploration Technologies Corp. Class A Common Stock"
   ],
   [
+   "ANT",
+   "Anthropic, PBC Class A Common Stock"
+  ],
+  [
+   "AVGO",
+   "Broadcom Inc. Common Stock"
+  ],
+  [
    "META",
    "Meta Platforms, Inc. Class A Common Stock"
   ],
   [
    "GOOGL",
    "Alphabet Inc. Class A Common Stock"
-  ],
-  [
-   "AVGO",
-   "Broadcom Inc. Common Stock"
   ],
   [
    "GOOG",
@@ -2059,28 +2063,28 @@
    "Walmart Inc. Common Stock"
   ],
   [
-   "MU",
-   "Micron Technology, Inc."
-  ],
-  [
    "AMD",
    "Advanced Micro Devices"
   ],
   [
-   "ASML",
-   "ASML Holding NV"
+   "MU",
+   "Micron Technology, Inc."
   ],
   [
    "CSCO",
    "Cisco Systems, Inc. Common Stock (DE)"
   ],
   [
-   "COST",
-   "Costco Wholesale Corp"
+   "ASML",
+   "ASML Holding NV"
   ],
   [
    "PLTR",
    "Palantir Technologies Inc. Class A Common Stock"
+  ],
+  [
+   "COST",
+   "Costco Wholesale Corp"
   ],
   [
    "PANW",
@@ -2091,36 +2095,36 @@
    "Intel Corp"
   ],
   [
-   "AMGN",
-   "Amgen Inc"
-  ],
-  [
-   "NFLX",
-   "NetFlix Inc"
+   "CRWD",
+   "CrowdStrike Holdings, Inc. Class A Common Stock"
   ],
   [
    "TXN",
    "Texas Instruments Incorporated"
   ],
   [
-   "AMAT",
-   "Applied Materials Inc"
+   "NFLX",
+   "NetFlix Inc"
   ],
   [
-   "CRWD",
-   "CrowdStrike Holdings, Inc. Class A Common Stock"
+   "AMGN",
+   "Amgen Inc"
   ],
   [
    "LIN",
    "Linde plc Ordinary Share"
   ],
   [
-   "LRCX",
-   "Lam Research Corp"
+   "AMAT",
+   "Applied Materials Inc"
   ],
   [
    "SHOP",
    "Shopify Inc. Class A subordinate voting shares"
+  ],
+  [
+   "LRCX",
+   "Lam Research Corp"
   ],
   [
    "GILD",
@@ -2131,16 +2135,16 @@
    "PepsiCo, Inc."
   ],
   [
-   "KLAC",
-   "KLA Corporation Common Stock"
+   "ARM",
+   "Arm Holdings plc American Depositary Shares"
   ],
   [
    "TMUS",
    "T-Mobile US, Inc."
   ],
   [
-   "ARM",
-   "Arm Holdings plc American Depositary Shares"
+   "KLAC",
+   "KLA Corporation Common Stock"
   ],
   [
    "QCOM",
@@ -2155,68 +2159,72 @@
    "Applovin Corporation Class A Common Stock"
   ],
   [
-   "ISRG",
-   "Intuitive Surgical Inc."
+   "FTNT",
+   "Fortinet, Inc."
   ],
   [
-   "VRTX",
-   "Vertex Pharmaceuticals Inc"
+   "ISRG",
+   "Intuitive Surgical Inc."
   ],
   [
    "MRVL",
    "Marvell Technology, Inc. Common Stock"
   ],
   [
-   "FTNT",
-   "Fortinet, Inc."
-  ],
-  [
-   "PDD",
-   "PDD Holdings Inc. American Depositary Shares"
-  ],
-  [
-   "ADP",
-   "Automatic Data Processing"
-  ],
-  [
    "STX",
    "Seagate Technology Holdings PLC Ordinary Shares (Ireland)"
   ],
   [
-   "SBUX",
-   "Starbucks Corp"
+   "VRTX",
+   "Vertex Pharmaceuticals Inc"
   ],
   [
    "WDC",
    "Western Digital Corp."
   ],
   [
-   "BKNG",
-   "Booking Holdings Inc. Common Stock"
+   "ADP",
+   "Automatic Data Processing"
   ],
   [
-   "ABNB",
-   "Airbnb, Inc. Class A Common Stock"
+   "PDD",
+   "PDD Holdings Inc. American Depositary Shares"
+  ],
+  [
+   "SBUX",
+   "Starbucks Corp"
+  ],
+  [
+   "BKNG",
+   "Booking Holdings Inc. Common Stock"
   ],
   [
    "REGN",
    "Regeneron Pharmaceuticals Inc"
   ],
   [
-   "MAR",
-   "Marriott International Class A Common Stock"
+   "ABNB",
+   "Airbnb, Inc. Class A Common Stock"
   ],
   [
-   "SNDK",
-   "Sandisk Corporation Common Stock"
+   "MRNA",
+   "Moderna, Inc. Common Stock"
+  ],
+  [
+   "MAR",
+   "Marriott International Class A Common Stock"
   ],
   [
    "CMCSA",
    "Comcast Corp"
   ],
   [
-   "MRNA",
-   "Moderna, Inc. Common Stock"
+   "SNDK",
+   "Sandisk Corporation Common Stock"
+  ],
+  [
+   "CEG",
+   "Constellation Energy Corporation Common Stock"
   ],
   [
    "CSX",
@@ -2227,80 +2235,88 @@
    "Cintas Corp"
   ],
   [
-   "SNPS",
-   "Synopsys Inc"
-  ],
-  [
    "MNST",
    "Monster Beverage Corporation"
-  ],
-  [
-   "CDNS",
-   "Cadence Design Systems"
-  ],
-  [
-   "CEG",
-   "Constellation Energy Corporation Common Stock"
-  ],
-  [
-   "ADBE",
-   "Adobe Inc."
   ],
   [
    "MDLZ",
    "Mondelez International, Inc. Class A"
   ],
   [
-   "DASH",
-   "DoorDash, Inc. Class A Common Stock"
+   "ADBE",
+   "Adobe Inc."
   ],
   [
-   "INTU",
-   "Intuit Inc"
+   "HLT",
+   "Hilton Worldwide Holdings Inc. Common Stock"
+  ],
+  [
+   "SNPS",
+   "Synopsys Inc"
+  ],
+  [
+   "GM",
+   "General Motors Company Common Stock"
+  ],
+  [
+   "DASH",
+   "DoorDash, Inc. Class A Common Stock"
   ],
   [
    "MELI",
    "Mercado Libre, Inc"
   ],
   [
-   "ORLY",
-   "O'Reilly Automotive, Inc."
-  ],
-  [
-   "HON",
-   "Honeywell International, Inc."
-  ],
-  [
-   "AEP",
-   "American Electric Power Company, Inc."
+   "CDNS",
+   "Cadence Design Systems"
   ],
   [
    "DDOG",
    "Datadog, Inc. Class A Common Stock"
   ],
   [
+   "INTU",
+   "Intuit Inc"
+  ],
+  [
+   "HON",
+   "Honeywell International, Inc."
+  ],
+  [
+   "ORLY",
+   "O'Reilly Automotive, Inc."
+  ],
+  [
    "MPWR",
    "Monolithic Power Systems, Inc."
   ],
   [
-   "ROST",
-   "Ross Stores Inc"
+   "AEP",
+   "American Electric Power Company, Inc."
   ],
   [
    "NXPI",
    "NXP Semiconductors N.V."
   ],
   [
+   "ROST",
+   "Ross Stores Inc"
+  ],
+  [
+   "KMB",
+   "Kimberly-Clark Corp."
+  ],
+  [
    "FAST",
    "Fastenal Co"
   ],
   [
-   "PCAR",
-   "Paccar Inc"
-  ],
-  [
    "IDXX",
    "Idexx Laboratories Inc"
+  ],
+  [
+   "PCAR",
+   "Paccar Inc"
   ],
   [
    "LITE",
@@ -2311,12 +2327,20 @@
    "Honeywell Aerospace Inc. Common Stock"
   ],
   [
+   "XEL",
+   "Xcel Energy, Inc."
+  ],
+  [
    "CCEP",
    "Coca-Cola Europacific Partners plc Ordinary Shares"
   ],
   [
-   "XEL",
-   "Xcel Energy, Inc."
+   "FANG",
+   "Diamondback Energy, Inc."
+  ],
+  [
+   "BKR",
+   "Baker Hughes Company"
   ],
   [
    "KDP",
@@ -2327,36 +2351,24 @@
    "Autodesk Inc"
   ],
   [
-   "FANG",
-   "Diamondback Energy, Inc."
+   "PYPL",
+   "PayPal Holdings, Inc. Common Stock"
   ],
   [
    "ROP",
    "Roper Technologies, Inc. Common Stock"
   ],
   [
-   "PYPL",
-   "PayPal Holdings, Inc. Common Stock"
+   "EXC",
+   "Exelon Corporation"
   ],
   [
    "TRI",
    "Thomson Reuters Corporation Common Shares"
   ],
   [
-   "EXC",
-   "Exelon Corporation"
-  ],
-  [
-   "BKR",
-   "Baker Hughes Company"
-  ],
-  [
    "FER",
    "Ferrovial N.V. Ordinary Shares"
-  ],
-  [
-   "TTWO",
-   "Take-Two Interactive Software Inc"
   ],
   [
    "PAYX",
@@ -2367,36 +2379,32 @@
    "Workday, Inc. Class A Common Stock"
   ],
   [
-   "RKLB",
-   "Rocket Lab Corporation Common Stock"
+   "TTWO",
+   "Take-Two Interactive Software Inc"
   ],
   [
    "GEHC",
    "GE HealthCare Technologies Inc. Common Stock"
   ],
   [
-   "TER",
-   "Teradyne, Inc. Common Stock"
+   "MDLN",
+   "Medline Inc. Class A common stock"
   ],
   [
-   "ODFL",
-   "Old Dominion Freight Line"
-  ],
-  [
-   "ALAB",
-   "Astera Labs, Inc. Common Stock"
+   "RKLB",
+   "Rocket Lab Corporation Common Stock"
   ],
   [
    "AXON",
    "Axon Enterprise, Inc. Common Stock"
   ],
   [
-   "MCHP",
-   "Microchip Technology Inc"
+   "ALAB",
+   "Astera Labs, Inc. Common Stock"
   ],
   [
-   "DXCM",
-   "DexCom, Inc."
+   "TER",
+   "Teradyne, Inc. Common Stock"
   ],
   [
    "CPRT",
@@ -2409,14 +2417,6 @@
   [
    "NBIS",
    "Nebius Group N.V. Class A Ordinary Shares"
-  ],
-  [
-   "ALNY",
-   "Alnylam Pharmaceuticals, Inc."
-  ],
-  [
-   "CRWV",
-   "CoreWeave, Inc. Class A Common Stock"
   ]
  ],
  "Dow Jones": [
@@ -2433,60 +2433,60 @@
    "Amgen Inc"
   ],
   [
-   "V",
-   "VISA Inc."
-  ],
-  [
    "MSFT",
    "Microsoft Corp"
+  ],
+  [
+   "V",
+   "VISA Inc."
   ],
   [
    "TRV",
    "The Travelers Companies, Inc."
   ],
   [
-   "SHW",
-   "The Sherwin-Williams Company"
-  ],
-  [
    "UNH",
    "UNITEDHEALTH GROUP INCORPORATED (Delaware)"
-  ],
-  [
-   "HD",
-   "Home Depot, Inc."
   ],
   [
    "AAPL",
    "Apple Inc."
   ],
   [
-   "AXP",
-   "American Express Company"
+   "SHW",
+   "The Sherwin-Williams Company"
+  ],
+  [
+   "HD",
+   "Home Depot, Inc."
   ],
   [
    "JPM",
    "JPMorgan Chase & Co."
   ],
   [
-   "MCD",
-   "McDonald's Corporation"
+   "AXP",
+   "American Express Company"
   ],
   [
-   "IBM",
-   "International Business Machines Corporation"
+   "MCD",
+   "McDonald's Corporation"
   ],
   [
    "GOOGL",
    "Alphabet Inc. Class A Common Stock"
   ],
   [
-   "JNJ",
-   "Johnson & Johnson"
+   "IBM",
+   "International Business Machines Corporation"
   ],
   [
    "AMZN",
    "Amazon.Com Inc"
+  ],
+  [
+   "JNJ",
+   "Johnson & Johnson"
   ],
   [
    "HON",
@@ -2505,32 +2505,32 @@
    "Procter & Gamble Company"
   ],
   [
-   "CRM",
-   "Salesforce, Inc."
-  ],
-  [
    "BA",
    "Boeing Company"
+  ],
+  [
+   "CRM",
+   "Salesforce, Inc."
   ],
   [
    "MRK",
    "Merck & Co., Inc."
   ],
   [
-   "DIS",
-   "The Walt Disney Company"
-  ],
-  [
    "NVDA",
    "Nvidia Corp"
   ],
   [
-   "WMT",
-   "Walmart Inc. Common Stock"
-  ],
-  [
    "CSCO",
    "Cisco Systems, Inc. Common Stock (DE)"
+  ],
+  [
+   "DIS",
+   "The Walt Disney Company"
+  ],
+  [
+   "WMT",
+   "Walmart Inc. Common Stock"
   ],
   [
    "KO",

@@ -148,6 +148,7 @@ Jobs: `weather`, `league`, `scoreboard`, `cart`, `distance`, `squares`.
 - X and TikTok are not included yet. X charges for its posting API.
   TikTok must approve an app before it can post publicly.
 - Stories use a 1080 x 1920 version of the feed picture (`story_image` in `posts.py`).
+- Finished videos go in `docs/videos/` (NAME.mp4 and NAME.jpg as the cover) with one entry in `videos.json` (date, time, caption). They go out on that date, also on weekends.
 
 ## The 3D glass look
 
